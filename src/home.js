@@ -149,7 +149,7 @@
       var n = blocks[k](); if (n) wrap.appendChild(n);
     });
     if (!land) { var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row); }
-    setContent(wrap); if (land) glide(wrap); if (used.topics) randomCats(host, feedData.cats);
+    setContent(wrap); if (land) { glide(wrap); wheelGlide(); } if (used.topics) randomCats(host, feedData.cats);
   }
 
   /* =====================================================================

@@ -2,18 +2,34 @@
 /* =====================================================================
    LANDING PAGE (src/landing.js)
    ===================================================================== */
-.cm-land{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(34px,6vh,76px) 20px clamp(26px,4.5vh,52px);background:radial-gradient(60% 75% at 50% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 72%)}
-.cm-land h1{font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.06;letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
-.cm-land .nb{white-space:nowrap}
+html.lenis{scroll-behavior:auto!important}
 html.landing .cm-rail-r{display:none!important} /* its lists would repeat the posts above */
-.cm-land p{color:var(--muted);font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.55;max-width:600px;text-wrap:balance}
-.cm-land .cm-hero2-act{justify-content:center;margin-top:6px}
+
+/* dashed guide lines with a small square where they meet, as on profile.cybertechmind.com */
+html.landing .cm-content{--g:color-mix(in srgb,var(--text) 24%,transparent);max-width:1320px;margin:0 auto;border:dashed var(--g);border-width:0 1px}
+.cm-land,.cm-shows,.cm-lmore,html.landing .cm-content>.cm-aboutauthor{position:relative}
+.cm-land::after,.cm-shows::after,html.landing .cm-content>.cm-aboutauthor::after{content:"";position:absolute;z-index:1;left:-4px;right:-4px;bottom:-4px;height:8px;pointer-events:none;
+  background:linear-gradient(var(--bg),var(--bg)) 1px 1px/6px 6px no-repeat,linear-gradient(var(--sq),var(--sq)) 0 0/8px 8px no-repeat,linear-gradient(var(--bg),var(--bg)) calc(100% - 1px) 1px/6px 6px no-repeat,linear-gradient(var(--sq),var(--sq)) 100% 0/8px 8px no-repeat,repeating-linear-gradient(90deg,var(--g) 0 4px,transparent 4px 7px) 0 3px/100% 1px no-repeat;--sq:color-mix(in srgb,var(--text) 45%,var(--bg))}
+
+/* the headline stays dark in the light view too, as the portrait is */
+.cm-land{display:flex;align-items:center;min-height:540px;background:#000;color:#fafafa;isolation:isolate}
+.cm-land-tx{--text:#fafafa;--muted:#b4b4bd;--line:#34343a;--link:#b7a3ff;position:relative;display:grid;justify-items:start;gap:18px;width:min(650px,56%);padding:44px 0 44px 40px}
+.cm-land-pic{position:absolute;z-index:-1;right:0;bottom:0;width:min(800px,60%);height:100%;object-fit:cover;object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.cm-land h1{font-size:clamp(2rem,3.65vw,3.3rem);line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
+.cm-land .nb{white-space:nowrap}
+.cm-land-dot{color:#22cdee}
+.cm-land p{color:var(--muted);font-size:clamp(1.02rem,1.4vw,1.2rem);line-height:1.55;max-width:470px}
+.cm-land .cm-hero2-act{margin-top:4px}
 .cm-land .cm-btn{padding:13px 24px}
-.cm-land-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:36px;max-width:820px;margin-top:10px}
-.cm-land-t .cm-chip2{padding:7px 14px;font-size:.88rem}
+.cm-land .cm-btn:not(.ghost){background:#fafafa;color:#09090b}
+.cm-land-t{display:flex;flex-wrap:wrap;gap:8px;min-height:76px;max-width:520px;margin-top:8px}
+.cm-land-t .cm-chip2{padding:6px 13px;font-size:.86rem;background:rgba(0,0,0,.5);color:var(--text);border-color:var(--line)}
+.cm-land:not(.pic){justify-content:center}
+.cm-land:not(.pic) .cm-land-tx{justify-items:center;text-align:center;width:min(820px,100%);padding:44px 20px}
+.cm-land:not(.pic) .cm-land-t{justify-content:center}
 .cm-land-h{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.025em}
-.cm-shows,.cm-lmore{max-width:1240px;margin:0 auto}
-.cm-loading>.cm-show{max-width:1240px;margin-left:auto;margin-right:auto}
+.cm-shows,.cm-lmore{padding:clamp(40px,5vw,64px) 40px 36px}
+.cm-loading>.cm-show{margin:0 40px}
 
 /* the whole picture, in a frame of one size, so nothing moves while it loads */
 .cm-whole{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--text) 6%,transparent);isolation:isolate}
@@ -36,7 +52,6 @@ html.landing .cm-rail-r{display:none!important} /* its lists would repeat the po
 .cm-show:hover .cm-cover,.cm-lcard:hover .cm-cover{color:var(--link)}
 .cm-show:hover .cm-whole img,.cm-lcard:hover .cm-whole img{transform:scale(1.015)}
 
-.cm-lmore{padding-top:clamp(20px,4vw,48px)}
 .cm-lmore .cm-fchips{padding:16px 0 24px}
 .cm-lmore .cm-fchips .cm-chip2{padding:7px 14px;font-size:.88rem}
 .cm-lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 28px}
@@ -44,7 +59,8 @@ html.landing .cm-rail-r{display:none!important} /* its lists would repeat the po
 .cm-lcard-tx{display:flex;flex-direction:column;gap:7px}
 .cm-lcard h3{font-size:1.16rem;line-height:1.32}
 .cm-lmore .cm-actions-row{margin:44px 0 36px}
-.is-home .cm-content>.cm-aboutauthor,.is-home .cm-content>.cm-connect,.is-home .cm-content>.cm-newsstrip{max-width:1240px;margin-left:auto;margin-right:auto}
+html.landing .cm-content>.cm-aboutauthor{margin:0;padding:52px 40px}
+html.landing .cm-content>:is(.cm-connect,.cm-newsstrip,.cm-panel,.cm-ad){margin:40px}
 
 /* only opacity and transform, so the browser moves ready-made layers and never lays out the page again */
 .cm-glide{opacity:0;transform:translateY(34px)}
@@ -54,14 +70,32 @@ html.landing .cm-rail-r{display:none!important} /* its lists would repeat the po
 @media (min-width:1000px){.cm-lcard.cm-glide.in:nth-child(3n+2){transition-delay:.08s}.cm-lcard.cm-glide.in:nth-child(3n){transition-delay:.16s}}
 @media print{.cm-glide{opacity:1;transform:none}}
 
+@media (max-width:1199px){
+  .cm-land-pic{width:56%;object-position:22% 50%}
+  .cm-land-tx{width:50%}
+  .cm-land-t{min-height:118px}
+}
 @media (max-width:999px){
   .cm-show{grid-template-columns:1fr;gap:18px;padding:22px 0}
   .cm-lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
 }
 @media (max-width:640px){
-  .cm-land{padding:34px 4px 30px;gap:14px}
   .cm-land-t .cm-chip2,.cm-lmore .cm-fchips .cm-chip2{min-height:40px}
   .cm-lgrid{grid-template-columns:1fr}
+  /* phone: the portrait on top, the text over its dark lower edge, topics in one row to swipe */
+  html.landing .cm-content{border:0}
+  html.landing .cm-shell{padding-left:0;padding-right:0}
+  .cm-land.pic{display:block;min-height:0;margin:0 -16px;padding-top:min(63vw,335px)}
+  .cm-land-pic{top:0;bottom:auto;right:0;width:100%;height:min(66vw,350px);object-position:20% 20%;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .cm-land-tx,.cm-land:not(.pic) .cm-land-tx{width:100%;gap:14px;padding:0 16px 30px}
+  .cm-land-t{flex-wrap:nowrap;min-height:42px;max-width:none;width:calc(100% + 32px);margin:4px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .cm-land-t .cm-chip2{flex:none}
+  .cm-shows,.cm-lmore{padding:34px 0 20px}
+  .cm-loading>.cm-show{margin:0}
+  html.landing .cm-content>.cm-aboutauthor{padding:30px 0}
+  html.landing .cm-content>:is(.cm-connect,.cm-newsstrip,.cm-panel,.cm-ad){margin:28px 0}
+  .cm-shows::after,html.landing .cm-content>.cm-aboutauthor::after{left:0;right:0}
+  .cm-land::after{display:none}
   .cm-whole,.cm-show-sk{border-radius:14px}
   .cm-show-tx{gap:10px}
 }

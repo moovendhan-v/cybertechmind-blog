@@ -33,14 +33,20 @@
   function landHero() {
     if (ds.showHero === 'no') return null;
     if (heroNode) return heroNode;
-    var s = heroNode = el('section', 'cm-land');
+    var pic = ds.heroImage || '', box = heroNode = el('section', 'cm-land' + (pic ? ' pic' : '')), s = el('div', 'cm-land-tx');
+    if (pic) {
+      var im = el('img', 'cm-land-pic'); im.alt = ''; im.width = 1100; im.height = 681; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
+      if (/-1100\.webp$/.test(pic)) { im.sizes = '(min-width:1000px) 800px, 100vw'; im.srcset = pic.replace('-1100.', '-700.') + ' 700w, ' + pic + ' 1100w'; }
+      im.src = pic; box.appendChild(im);
+    }
+    box.appendChild(s);
     s.appendChild(el('span', 'cm-hero2-k', 'Hands-on tech guides'));
-    s.appendChild(keepWords('h1', ds.heroTitle || 'Learn cybersecurity, AWS and full-stack by doing'));
+    var h1 = keepWords('h1', (ds.heroTitle || 'Learn cybersecurity, AWS and full-stack by doing').replace(/\.$/, '')); h1.appendChild(el('b', 'cm-land-dot', '.')); s.appendChild(h1);
     s.appendChild(keepWords('p', ds.heroSub || 'Practical, tested tutorials with copy-paste code, diagrams and cheat sheets.'));
     var act = el('div', 'cm-hero2-act'), a1 = el('a', 'cm-btn', 'Start reading'), a2 = el('a', 'cm-btn ghost', 'All articles');
     a1.href = '#cm-latest'; a2.href = '/search'; act.appendChild(a1); act.appendChild(a2); s.appendChild(act);
     var t = el('nav', 'cm-land-t'); t.id = 'cm-topics'; t.setAttribute('aria-label', 'Topics'); s.appendChild(t);
-    return s;
+    return box;
   }
   function landHeroTopics(ents, cats) {
     var s = landHero(), box = s && $('#cm-topics', s); if (!box) return s;
@@ -93,6 +99,22 @@
     s.appendChild(chips); s.appendChild(grid); draw();
     var row = el('div', 'cm-actions-row'), all = el('a', 'cm-btn', 'View all articles'); all.href = '/search'; row.appendChild(all); s.appendChild(row);
     return s;
+  }
+
+  /* ---------- the page glides under the mouse wheel. Fetched only after everything else has loaded ---------- */
+  function wheelGlide() {
+    if (ds.smoothScroll === false || ds.smoothScroll === 'no' || !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    var go = function () {
+      var sc = d.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js'; sc.async = true; sc.crossOrigin = 'anonymous';
+      sc.integrity = 'sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D';
+      sc.onload = function () {
+        if (!window.Lenis) return;
+        new window.Lenis({ autoRaf: true, lerp: .13, anchors: true, allowNestedScroll: true, virtualScroll: function (x) { return !x.event.defaultPrevented; }, prevent: function () { return getComputedStyle(B).overflowY === 'hidden' || getComputedStyle(root).overflowY === 'hidden'; } });
+      };
+      d.head.appendChild(sc);
+    };
+    var later = function () { (window.requestIdleCallback || setTimeout)(go, { timeout: 2500 }); };
+    if (d.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
 
   /* ---------- blocks glide in while scrolling. Nothing on the first screen waits, and the scroll itself stays the browser's own ---------- */
