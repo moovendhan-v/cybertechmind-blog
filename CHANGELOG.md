@@ -70,3 +70,4 @@
 - Calm articles use the whole page: the table of contents is now a few small lines at the left edge, and opens when pointed at.
 - Topic, search and "all articles" pages use the whole page with large cards (`"listColumns": "full"`), and pages such as About look like the articles (`"pageColumns": "calm"`).
 - All Contact links open the blog's own contact page.
+- The caption of the top picture stays with the picture, tables are easier to read on phones, and the footer of short pages no longer jumps.

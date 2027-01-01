@@ -681,7 +681,13 @@
     var top1 = body && adUnit('post-top'); if (top1) body.insertAdjacentElement('beforebegin', top1);
     if (hero && body) {
       var first = body.querySelector('img'), key = function (u) { return (u || '').replace(/\/(?:s|w|h)\d+[^/]*\//, '/').replace(/=.*$/, ''); };
-      if (first && key(first.src) === key(hero.src)) { (first.closest('.separator') || first.closest('a') || first).remove(); }
+      if (first && key(first.src) === key(hero.src)) {
+        // the picture moves to the top: its caption and its description go with it
+        var ff = first.closest('figure'), fc = ff && ff.querySelector('figcaption');
+        if (first.alt) hero.alt = first.alt;
+        if (fc) { var hc = el('p', 'cm-herocap'); while (fc.firstChild) hc.appendChild(fc.firstChild); hero.closest('.cm-hero').after(hc); }
+        (ff || first.closest('.separator') || first.closest('a') || first).remove();
+      }
     }
 
     tocFor(body);

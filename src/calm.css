@@ -78,5 +78,11 @@ html.listfull .cm-pager{margin:52px 0 30px}
   html.listfull .cm-rail-l,html.listfull [data-act="sidebar"]{display:none!important}
 }
 @media (max-width:720px){html.listfull .cm-listing-head{margin-bottom:22px}}
-/* the footer waits below the first screen until the page is filled */
-.cm-content.cm-loading{min-height:100vh}
+/* the footer starts below the first screen, also on short pages, so it never jumps */
+.cm-content.cm-loading,html:is(.calm,.listfull) .cm-content{min-height:100vh}
+
+/* the caption of the picture at the top */
+.cm-hero:has(+.cm-herocap){margin-bottom:12px!important}
+.cm-herocap{margin:0 0 32px;color:var(--muted);font-size:.88rem;line-height:1.5;text-align:center}
+/* phones: long code in a table wraps, so that the other columns stay on the screen */
+@media (max-width:720px){.cm-body .cm-tablewrap :is(td,th){min-width:6.5em;padding:10px 12px}.cm-body .cm-tablewrap code{white-space:normal;overflow-wrap:anywhere}}
