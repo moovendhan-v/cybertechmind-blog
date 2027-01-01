@@ -65,3 +65,4 @@
 - The topic menu shows only what fits, the other topics are in "More", so nothing overlaps while scrolling.
 - Focus mode uses the full screen. Esc, F or "Exit focus" ends it, and a new page starts in the normal view.
 - New home page: one headline, the newest posts as big rows, whole pictures, and blocks that glide in while scrolling. The old one stays as `"homeStyle": "classic"`.
+- Fonts of Md2Magic (Archivo, Geist, Geist Mono) and its darker background. The home page has the portrait and the guide lines of the profile site (`heroImage` in `cm-config-brand`; blank = no portrait), and glides under the mouse wheel (`smoothScroll`).

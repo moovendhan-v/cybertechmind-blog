@@ -30,8 +30,10 @@
   </b:if>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
-  <noscript><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/></noscript>
+  <link as='font' crossorigin='anonymous' href='https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2' rel='preload' type='font/woff2'/>
+  <link as='font' crossorigin='anonymous' href='https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XA35FckqWY8Q-2trydOxI.woff2' rel='preload' type='font/woff2'/>
+  <link href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+  <noscript><link href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap' rel='stylesheet'/></noscript>
   <script>
     //<![CDATA[
     (function(){var h=document.documentElement;h.classList.add('js');var d=h.getAttribute('data-theme')||'dark',t=null;try{t=localStorage.getItem('cmTheme')}catch(e){}
@@ -71,6 +73,7 @@
   "showFooter": true,
   "sidebarDefault": "collapsed",
   "homeStyle": "landing",
+  "smoothScroll": true,
   "homeColumns": "none",
   "listColumns": "both",
   "postColumns": "both",
@@ -90,7 +93,8 @@
 {
   "logoShape": "round",
   "heroTitle": "Learn cybersecurity, AWS and full-stack by doing",
-  "heroSub": "Practical, tested tutorials with copy-paste code, diagrams and cheat sheets."
+  "heroSub": "Practical, tested tutorials with copy-paste code, diagrams and cheat sheets.",
+  "heroImage": "https://cdn.jsdelivr.net/gh/moovendhan-v/cybertechmind-blog@main/assets/hero-1100.webp"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>

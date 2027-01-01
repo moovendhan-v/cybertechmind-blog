@@ -14,7 +14,7 @@ body.find-open{overflow:hidden}
 .cm-find-top .cm-i{width:20px;height:20px;color:var(--muted)}
 .cm-find-top input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:1.08rem}
 .cm-find-esc{border:0;background:none;padding:0;cursor:pointer}
-.cm-find kbd{font:600 .72rem ui-monospace,Menlo,monospace;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--muted)}
+.cm-find kbd{font:600 .72rem 'Geist Mono',ui-monospace,Menlo,monospace;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--muted)}
 .cm-find-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .cm-fsel{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--muted)}
 .cm-fsel .cm-i{width:15px;height:15px}

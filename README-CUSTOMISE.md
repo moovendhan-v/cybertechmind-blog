@@ -32,6 +32,7 @@ Two rules for `src/`: never use `maxwidgets` on a `b:section` and give every `b:
 | Setting | Choices |
 | --- | --- |
 | `homeStyle` | `landing` (one headline, big rows with whole pictures) or `classic` (the magazine view before January 2027; set `homeColumns` to `both` too, and add `topics` to `homeOrder`) |
+| `smoothScroll` | `true` or `false`: the home page glides under the mouse wheel |
 | `homeColumns`, `listColumns`, `postColumns` | `both`, `left`, `right`, `none`: the side columns on that kind of page (computer only) |
 | `cardStyle` | `cards`, `list` (picture beside the text), `compact` (no pictures) |
 | `cardsPerRow` | `2`, `3`, `4` |
