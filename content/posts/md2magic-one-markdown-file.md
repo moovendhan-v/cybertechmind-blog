@@ -136,7 +136,7 @@ Md2Magic also brings together smaller tools, which work alone too:
 
 ## Watch it in action
 
-https://youtu.be/2PVrCLR6hVQ
+[Watch the film on YouTube](https://youtu.be/2PVrCLR6hVQ) (3:30 minutes). It shows the page, the tour and the live traffic.
 
 ## Start with one file
 

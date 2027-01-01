@@ -337,8 +337,7 @@ async function save(publish) {
   if (/!\[Uploading [^\]]*\]\(\)/.test(doc.body)) return note('Wait until the picture is uploaded, or remove its line.', 'bad');
   const name = nameOf(doc), path = open.path || `content/${open.kind}/${name}.md`;
   if (!open.path && files.some((f) => f.path === path)) { $('more').open = true; $('slug').focus(); return note(`You already have "${name}". Choose another address.`, 'bad'); }
-  const where = open.kind === 'pages' ? `/p/${name}.html` : `/${new Date().getFullYear()}/${String(new Date().getMonth() + 1).padStart(2, '0')}/${name}.html`;
-  if (publish && wasDraft && !await ask('Publish now?', `Everyone can then read "${title}" at www.cybertechmind.com${where}. The address cannot change later.`, 'Publish')) return;
+  if (publish && wasDraft && !await ask('Publish now?', `Everyone can then read "${title}" on your blog. Its address ends with /${name}.html and cannot change later.`, 'Publish')) return;
   // the file name is the address; only an older draft with a new address needs the setting
   doc.set.slug = wasDraft && path.endsWith(`/${name}.md`) ? '' : doc.set.slug && slugOf(doc.set.slug);
   doc.set.draft = wasDraft && !publish ? 'true' : '';

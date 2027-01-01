@@ -61,3 +61,4 @@
 - New: `AGENTS.md`, so AI tools write drafts and never publish by themselves.
 - Lists in posts show bullets again, and line numbers stay beside their code line.
 - The editor takes a finished `.md` file together with its pictures.
+- Posts with pictures from GitHub get their first picture in lists and at the top, also when they have a video.
