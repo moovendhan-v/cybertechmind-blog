@@ -13,7 +13,7 @@ VARS = [
   ("logoShape","Logo shape round or square","string","round"),
   ("faviconUrl","Favicon URL png or ico (blank = Blogger default)","string","https://profile.cybertechmind.com/favicon-32x32.png"),
   ("footerText","Footer text","string","All rights reserved."),
-  ("contactUrl","Contact button URL","string","https://profile.cybertechmind.com"),
+  ("contactUrl","Contact button URL","string","/p/contact.html"),
   ("contactLabel","Contact button label","string","Contact us"),
  ]),
  ("Colors & type", [
@@ -53,9 +53,9 @@ VARS = [
   ("showToc","Post: table of contents (yes / no)","string","yes"),
  ]),
  ("Links (Label|URL; separate links with a semicolon)", [
-  ("menuLinks","Header menu","string","Articles|/search;About|/p/about-us.html;Contact|https://profile.cybertechmind.com"),
+  ("menuLinks","Header menu","string","Articles|/search;About|/p/about-us.html;Contact|/p/contact.html"),
   ("socialLinks","Social icons (name X / GitHub / LinkedIn / YouTube / Facebook / Instagram / Telegram / Website)","string","GitHub|https://github.com/moovendhan-v;LinkedIn|https://www.linkedin.com/in/moovendhanv;YouTube|https://www.youtube.com/@CyberTechMind"),
-  ("footerLinks","Footer links","string","Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|https://profile.cybertechmind.com"),
+  ("footerLinks","Footer links","string","Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|/p/contact.html"),
  ]),
  ("Post blocks", [
   ("codeDefault","Code windows start open or preview or closed","string","open"),
