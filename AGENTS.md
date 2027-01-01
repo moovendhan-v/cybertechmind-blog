@@ -23,7 +23,7 @@ draft: true
 Start with the problem the reader has. Then use ## headings.
 ```
 
-- Write simple, direct English. No filler. Prefer labels that other posts already use.
+- Write simple, direct English. No filler. Use one to five of these labels: API Design, AWS, Backend, Developer Tools, GitHub, Markdown, Node.js, PostgreSQL, React, Security. Ask before you add a new one.
 - Give every code block a language. Everything else a post can hold is in `MARKDOWN-GUIDE.md`.
 - Pictures go in `content/images/`. Use them like this: `![what it shows](../images/name.webp)`.
 - Check your work: `python3 tools/blogger_sync.py --check`

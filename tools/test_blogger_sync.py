@@ -129,6 +129,23 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.run_sync()[0], {'content/posts/old.md': 'updated'})
         self.assertIn('pipe', self.post('Old one')['content'])
 
+    def test_topics_of_an_imported_post(self):
+        text = '---\ntitle: Old one\nlabels: A, B\nurl: /2025/01/old.html\n---\n\nold\n\n---\n\nlabels: in the text\n'
+        text = text.replace('\n---\n\nold', '\nimported: %s\n---\n\nold' % bs.import_mark(text))
+        self.post('Old one')['labels'] = ['B', 'A']
+        self.put('content/posts/old.md', text)
+        self.assertEqual((self.run_sync()[0], DB['log']), ({'content/posts/old.md': 'same as on the blog'}, []))
+        new = text.replace('labels: A, B', 'labels: C')
+        self.put('content/posts/old.md', new)
+        self.assertEqual(self.run_sync()[0], {'content/posts/old.md': 'topics updated'})
+        self.assertEqual(DB['log'], [('PATCH', '/v3/blogs/7/posts/1')])
+        p = self.post('Old one')
+        self.assertEqual((p['labels'], p['content'], p['status']), (['C'], '<p>old</p>', 'LIVE'))
+        self.run_sync()
+        self.assertEqual(DB['log'], [])
+        self.put('content/posts/old.md', new.replace('in the text', 'changed'))      # the text itself still counts
+        self.assertEqual(self.run_sync()[0], {'content/posts/old.md': 'updated'})
+
     def test_draft_then_publish(self):
         self.put('content/posts/d.md', '---\ntitle: Later\ndraft: true\n---\nText\n')
         self.assertEqual(self.run_sync()[0]['content/posts/d.md'], 'saved as draft')

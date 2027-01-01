@@ -1,8 +1,8 @@
 ---
 title: AWS Emulator Is Here: Local AWS With No Account, No Deploy, and No Bill
-labels: AWS, aws emulator
+labels: AWS, Developer Tools
 url: /2026/11/aws-emulator-is-here-local-aws-with-no.html
-imported: 990199dc53d89b98
+imported: 64354c2be1cad971
 ---
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjs82MfJHl77Ce6fd6k8Q9p_XXu9XDL8alm8oLMB3lbbKUw9Bj3WKCdN0Qn3eMgcVOPC9V7siaOIZ14e-BfeNet8TULIELBe27Cn6f6qRPgMbftzfO028yJOk4EUGtYIV_FV2c1durXY6H-4cotmswoxYlgyIXDWzrEFn4cBiHDmeRRNyoLKjiAd5KWbWgv/w640-h360/AWS%20Emulator_%20Test%20Locally.png)

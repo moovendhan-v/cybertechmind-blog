@@ -111,7 +111,7 @@ function show(f, kind = 'posts') {
   } else if (kept) {
     note('This is your text from last time. It is not saved yet.', 'warn', ['Throw it away', forget]);
   } else if (f && start.set.imported) {
-    note('This post still looks the way you made it in Blogger. Your first update gives it the style of your theme.');
+    note('This post still looks the way you made it in Blogger. Your first change to the text gives it the style of your theme. A change of the labels alone leaves the text as it is.');
   }
   $('side').classList.remove('open');
   drawList();

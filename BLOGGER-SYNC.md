@@ -48,7 +48,7 @@ Your text. **Bold**, lists, tables and code blocks all work.
 
 ## Posts that were already on the blog
 
-They were copied into `content/` on January 1, 2027. Each has an `imported:` line: as long as you do not edit the file, the blog keeps its original. After your first edit, the file replaces the whole post. Leave the `imported:` and `url:` lines as they are.
+They were copied into `content/` on January 1, 2027. Each has an `imported:` line: as long as you do not edit the file, the blog keeps its original. If you change only the `labels:`, only the topics change on the blog. After any other edit, the file replaces the whole post. Leave the `imported:` and `url:` lines as they are.
 
 To connect a post that you wrote in Blogger later, copy its text into a new file and add its address:
 
