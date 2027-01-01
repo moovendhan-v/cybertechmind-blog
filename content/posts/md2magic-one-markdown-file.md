@@ -122,7 +122,7 @@ Md2Magic also brings together smaller tools, which work alone too:
 | --- | --- |
 | [md2docs](https://md2docs.cybertechmind.com/) | Word and PDF files ([guide](/2026/07/markdown-to-word-pdf.html)) |
 | [md2slides](https://md2slides.cybertechmind.com/) | Slides ([guide](/2026/10/markdown-to-slides-github.html)) |
-| [md2arch](https://md2arch.cybertechmind.com/) | Architecture diagrams |
+| [md2arch](https://md2arch.cybertechmind.com/) | Architecture diagrams ([guide](/2026/12/architecture-diagram-as-code.html)) |
 | [md2db](https://md2db.cybertechmind.com/) | Database docs from SQL or DBML |
 | [md2api](https://md2api.cybertechmind.com/) | API docs from an OpenAPI file |
 | [md2video](https://md2video.cybertechmind.com/) | Videos with a voice |
