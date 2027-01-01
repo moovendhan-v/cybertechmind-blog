@@ -49,3 +49,4 @@
 - Page layout: side columns per kind of page, three card styles, two to four cards per row, home page blocks in any order.
 - Ads: one AdSense unit number fills all chosen places; new box between the articles of a list.
 - Phones show the real home page again (Blogger adds `?m=1`, which the theme took for a list).
+- Search window: topics stand in one row that slides sideways, "All topics" opens the full list, and topics matching your words come first. The text preview shows only while you search.
