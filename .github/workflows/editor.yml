@@ -1,0 +1,23 @@
+name: Editor
+
+on:
+  push:
+    branches: [main]
+    paths: ['editor/**', 'src/**', 'md2blog.py', '.github/workflows/editor.yml']
+  pull_request:
+    paths: ['editor/**', 'src/**', 'md2blog.py', '.github/workflows/editor.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # the tests need nothing but Node and Python, which are there already
+      - run: npm test
+        working-directory: editor

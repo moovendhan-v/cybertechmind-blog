@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Write | CyberTechMind</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="door" class="door" hidden>
+  <img src="icon.svg" alt="" width="56" height="56">
+  <h1>Write for your blog</h1>
+  <p>Only the owner of this blog can sign in.</p>
+  <p id="doorNote" class="bad" role="alert" hidden></p>
+  <a class="btn main" href="/login">Sign in with GitHub</a>
+</main>
+
+<div id="app" class="app" hidden>
+  <aside id="side" class="side" aria-label="Posts and pages">
+    <div class="sidehead">
+      <strong>CyberTechMind</strong>
+      <button id="closeSide" class="btn icon phone" aria-label="Close the list">✕</button>
+    </div>
+    <div class="new">
+      <button id="newPost" class="btn main">New post</button>
+      <button id="newPage" class="btn">New page</button>
+    </div>
+    <input id="find" type="search" placeholder="Search your posts" aria-label="Search your posts">
+    <nav id="list"></nav>
+    <button id="out" class="btn quiet">Sign out</button>
+  </aside>
+
+  <section class="desk">
+    <header class="bar">
+      <button id="openSide" class="btn icon phone" aria-label="Show all posts">☰</button>
+      <span id="state" class="state"></span>
+      <div class="tabs phone" role="group" aria-label="View">
+        <button id="tabWrite" aria-pressed="true">Write</button><button id="tabSee" aria-pressed="false">Preview</button>
+      </div>
+      <span class="gap"></span>
+      <a id="live" class="btn quiet" target="_blank" rel="noopener" hidden>Open on blog</a>
+      <button id="ai" class="btn">Use AI</button>
+      <button id="draft" class="btn">Save draft</button>
+      <button id="publish" class="btn main">Publish</button>
+    </header>
+
+    <div id="note" class="note" role="status" hidden></div>
+
+    <div class="split">
+      <div id="write" class="write">
+        <label class="sr" for="title">Title</label>
+        <textarea id="title" class="title" rows="1" placeholder="Title"></textarea>
+        <details id="more">
+          <summary>Topics, Google text and address <span id="tips"></span></summary>
+          <label>Topics, separated by commas<input id="labels" placeholder="AWS, Security" autocomplete="off"></label>
+          <div id="topics" class="topics" aria-label="Topics you already use"></div>
+          <label>Description for Google and shared links <small id="descCount"></small><textarea id="description" rows="2"></textarea></label>
+          <label id="slugRow">Address <small>It cannot change after publishing.</small><input id="slug" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+          <label>Other settings <small>For example: level, time, tested, stack, series</small><textarea id="other" rows="3" spellcheck="false"></textarea></label>
+          <ul id="checks" class="checks"></ul>
+        </details>
+        <div class="tools" role="toolbar" aria-label="Formatting">
+          <button id="picture" class="pic">Picture</button>
+          <button data-do="h2" title="Heading">H2</button><button data-do="h3" title="Small heading">H3</button>
+          <button data-do="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-do="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+          <button data-do="link" title="Link (Ctrl+K)">Link</button><button data-do="ul" title="List">List</button><button data-do="ol" title="Numbered list">1. List</button>
+          <button data-do="code" title="Code">Code</button><button data-do="table" title="Table">Table</button><button data-do="tip" title="Tip box">Tip</button>
+          <input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" multiple hidden>
+        </div>
+        <label class="sr" for="body">Text</label>
+        <textarea id="body" class="body" placeholder="Write here. Paste or drop a picture anywhere in the text."></textarea>
+        <p id="count" class="count"></p>
+      </div>
+      <iframe id="see" class="see" src="/preview" sandbox="allow-scripts" title="Preview of the post"></iframe>
+    </div>
+  </section>
+</div>
+
+<dialog id="ask">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <div class="row"><button id="askNo" class="btn">Cancel</button><button id="askYes" class="btn main"></button></div>
+</dialog>
+
+<dialog id="aiBox" class="wide">
+  <h2>Use any AI</h2>
+  <p>Copy the prompt into Claude, ChatGPT or Gemini, then paste the answer back here. Nothing is published until you press Publish.</p>
+  <label>What should it do?
+    <select id="aiTask">
+      <option value="write">Write a first draft</option>
+      <option value="improve">Improve this text</option>
+      <option value="google">Write a better title, description and topics</option>
+      <option value="check">Check the facts and the code</option>
+    </select>
+  </label>
+  <label>Your notes<textarea id="aiNotes" rows="3" placeholder="What is the post about? Who is it for?"></textarea></label>
+  <button id="aiCopy" class="btn main">Copy prompt</button>
+  <label>Answer of the AI<textarea id="aiAnswer" rows="6" spellcheck="false"></textarea></label>
+  <div class="row"><button id="aiClose" class="btn">Close</button><button id="aiUse" class="btn main">Use this answer</button></div>
+</dialog>
+</body>
+</html>

@@ -1,3 +1,7 @@
 __pycache__/
 client_secret*.json
 .DS_Store
+editor/public/gen/
+editor/node_modules/
+editor/.wrangler/
+editor/.dev.vars

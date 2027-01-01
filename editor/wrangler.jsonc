@@ -1,0 +1,20 @@
+{
+  // The private page for writing blog posts. How to set it up: README.md in this folder.
+  "name": "blog-editor",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node build.mjs" },
+  "assets": { "directory": "public", "binding": "ASSETS" },
+  "routes": [{ "pattern": "write.cybertechmind.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    // Only this GitHub account gets in. It is the account's number, because a name can be given to someone else.
+    "OWNER_ID": "96030910",
+    "REPO": "moovendhan-v/cybertechmind-blog"
+  },
+  // Secrets, set in the Cloudflare dashboard: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITHUB_TOKEN
+  "keep_vars": true,
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

@@ -9,6 +9,8 @@ content/
   images/    pictures for your posts
 ```
 
+You can also write on a private page instead of in files: see `editor/README.md`.
+
 ## A new post
 
 Save this as `content/posts/secure-s3-terraform.md`:
@@ -61,7 +63,7 @@ url: /2025/09/github-oidc-aws-terraform.html
 
 1. Open <https://console.cloud.google.com/projectcreate>, sign in with the Google account that owns the blog, and create a project.
 2. Open <https://console.cloud.google.com/apis/library/blogger.googleapis.com> and click **Enable**.
-3. Open <https://console.cloud.google.com/auth/overview>, click **Get started**, and choose **External**. Then open **Audience** and click **Publish app**. Without this, the login stops working after 7 days.
+3. Open <https://console.cloud.google.com/auth/overview>, click **Get started**, and choose **External**. Open **Branding** and fill in the app name, your emails, the home page `https://www.cybertechmind.com`, the privacy link `https://www.cybertechmind.com/p/privacy-policy.html` and the authorized domain `cybertechmind.com`. Add no logo. Then open **Audience** and click **Publish app**. Without this, the login is refused or stops working after 7 days.
 4. Open <https://console.cloud.google.com/auth/clients>, click **Create client**, choose **Desktop app**, and download the JSON file.
 5. In the folder of this repository, on your computer, run:
 
@@ -69,7 +71,7 @@ url: /2025/09/github-oidc-aws-terraform.html
    python3 tools/blogger_login.py ~/Downloads/client_secret_*.json
    ```
 
-   Google says that it has not verified the app. It is your own app: click **Advanced**, then **Go to ...**, and allow access.
+   If the file is somewhere else, change the path. Google says that it has not verified the app. It is your own app: click **Advanced**, then **Go to ...**, and allow access.
    With the GitHub CLI the three secrets are saved by themselves. Without it, copy them to Settings > Secrets and variables > Actions.
 6. Delete the downloaded file. Never put these values into a file here or into a chat.
 

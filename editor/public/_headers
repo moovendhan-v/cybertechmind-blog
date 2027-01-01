@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/preview
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/highlight.js/ https://cdn.jsdelivr.net/npm/mermaid@11.4.0/; style-src 'self' 'unsafe-inline'; img-src data: https:; font-src data: https:; frame-src https://www.youtube.com https://player.vimeo.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
