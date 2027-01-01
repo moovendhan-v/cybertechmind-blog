@@ -69,3 +69,4 @@
 - Calm articles (`"postColumns": "calm"`): a centred column with larger text, only the table of contents beside it, the share buttons at the end, and a menu that leaves while reading.
 - Calm articles use the whole page: the table of contents is now a few small lines at the left edge, and opens when pointed at.
 - Topic, search and "all articles" pages use the whole page with large cards (`"listColumns": "full"`), and pages such as About look like the articles (`"pageColumns": "calm"`).
+- All Contact links open the blog's own contact page.

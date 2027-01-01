@@ -22,4 +22,4 @@ I build cloud infrastructure, APIs and developer tools. You can see my work on [
 
 ## Contact
 
-Did you find a mistake, or is there a topic you would like to read about? Write to me through [my profile](https://profile.cybertechmind.com).
+Did you find a mistake, or is there a topic you would like to read about? Write to me on the [contact page](/p/contact.html).

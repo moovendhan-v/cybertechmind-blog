@@ -57,7 +57,7 @@
 <Variable name="logoShape" description="Logo shape round or square" type="string" default="round" value="round"/>
 <Variable name="faviconUrl" description="Favicon URL png or ico blank Blogger default" type="string" default="https://profile.cybertechmind.com/favicon-32x32.png" value="https://profile.cybertechmind.com/favicon-32x32.png"/>
 <Variable name="footerText" description="Footer text" type="string" default="All rights reserved." value="All rights reserved."/>
-<Variable name="contactUrl" description="Contact button URL" type="string" default="https://profile.cybertechmind.com" value="https://profile.cybertechmind.com"/>
+<Variable name="contactUrl" description="Contact button URL" type="string" default="/p/contact.html" value="/p/contact.html"/>
 <Variable name="contactLabel" description="Contact button label" type="string" default="Contact us" value="Contact us"/>
 </Group>
 <Group description="Colors type">
@@ -97,9 +97,9 @@
 <Variable name="showToc" description="Post table of contents yes no" type="string" default="yes" value="yes"/>
 </Group>
 <Group description="Links Label URL separate links with a semicolon">
-<Variable name="menuLinks" description="Header menu" type="string" default="Articles|/search;About|/p/about-us.html;Contact|https://profile.cybertechmind.com" value="Articles|/search;About|/p/about-us.html;Contact|https://profile.cybertechmind.com"/>
+<Variable name="menuLinks" description="Header menu" type="string" default="Articles|/search;About|/p/about-us.html;Contact|/p/contact.html" value="Articles|/search;About|/p/about-us.html;Contact|/p/contact.html"/>
 <Variable name="socialLinks" description="Social icons name X GitHub LinkedIn YouTube Facebook Instagram Telegram Website" type="string" default="GitHub|https://github.com/moovendhan-v;LinkedIn|https://www.linkedin.com/in/moovendhanv;YouTube|https://www.youtube.com/@CyberTechMind" value="GitHub|https://github.com/moovendhan-v;LinkedIn|https://www.linkedin.com/in/moovendhanv;YouTube|https://www.youtube.com/@CyberTechMind"/>
-<Variable name="footerLinks" description="Footer links" type="string" default="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|https://profile.cybertechmind.com" value="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|https://profile.cybertechmind.com"/>
+<Variable name="footerLinks" description="Footer links" type="string" default="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|/p/contact.html" value="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|/p/contact.html"/>
 </Group>
 <Group description="Post blocks">
 <Variable name="codeDefault" description="Code windows start open or preview or closed" type="string" default="open" value="open"/>
@@ -1935,7 +1935,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
           <svg class='cm-ic-moon' fill='none' height='19' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='19'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.800z'/></svg>
           <svg class='cm-ic-sun' fill='none' height='19' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24' width='19'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400'/></svg>
         </button>
-        <a class='cm-btn cm-cta' expr:href='data:skin.vars.contactUrl' rel='noopener' target='_blank'><data:skin.vars.contactLabel/></a>
+        <a class='cm-btn cm-cta' expr:href='data:skin.vars.contactUrl'><data:skin.vars.contactLabel/></a>
       </div>
     </div>
     <!-- second row: category mega menu + main menu links -->
@@ -1955,7 +1955,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
               <b:widget-setting name='text-1'>About</b:widget-setting>
               <b:widget-setting name='link-1'>/p/about-us.html</b:widget-setting>
               <b:widget-setting name='text-2'>Contact</b:widget-setting>
-              <b:widget-setting name='link-2'>https://profile.cybertechmind.com</b:widget-setting>
+              <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main' var='this'>
               <div class='widget-content'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></div>
@@ -2302,7 +2302,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
               <b:widget-setting name='text-1'>About</b:widget-setting>
               <b:widget-setting name='link-1'>/p/about-us.html</b:widget-setting>
               <b:widget-setting name='text-2'>Contact</b:widget-setting>
-              <b:widget-setting name='link-2'>https://profile.cybertechmind.com</b:widget-setting>
+              <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main' var='this'>
               <b:include name='widget-title'/>
@@ -2346,7 +2346,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
         <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-3' name='Footer: column 3' showaddelement='yes'>
           <b:widget id='Text152' locked='false' title='Stay in touch' type='Text' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[Did you find a mistake, or is there a topic you would like to read about? <a href="https://profile.cybertechmind.com">Write to me</a>.]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[Did you find a mistake, or is there a topic you would like to read about? <a href="/p/contact.html">Write to me</a>.]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <b:include name='widget-title'/>
