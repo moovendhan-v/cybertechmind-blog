@@ -64,3 +64,4 @@
 - Posts with pictures from GitHub get their first picture in lists and at the top, also when they have a video.
 - The topic menu shows only what fits, the other topics are in "More", so nothing overlaps while scrolling.
 - Focus mode uses the full screen. Esc, F or "Exit focus" ends it, and a new page starts in the normal view.
+- New home page: one headline, the newest posts as big rows, whole pictures, and blocks that glide in while scrolling. The old one stays as `"homeStyle": "classic"`.

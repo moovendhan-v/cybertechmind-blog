@@ -122,7 +122,7 @@
   function buildHome() {
     homeWanted = false;
     var ents = feedData.ents; if (!ents.length) return;
-    var wrap = el('div', 'cm-content');
+    var wrap = el('div', 'cm-content'), land = isLanding();
     var feat = el('section', 'cm-panel cm-feature'), side = el('div', 'cm-hlist'), main = el('div', 'cm-fmain');
     var fk = el('div', 'cm-fkick'); fk.appendChild(el('span', 'cm-live')); fk.appendChild(document.createTextNode('Latest post')); main.appendChild(fk);
     main.appendChild(bigFromEntry(ents[0]));
@@ -131,8 +131,8 @@
     feat.appendChild(main); feat.appendChild(side);
     var host = el('div', 'cm-cats'), slot = function (fill) { var w = el('div', 'cm-slot'), end = el('div'); w.appendChild(end); fill(w, end); return w; };
     var blocks = {
-      latest: function () { return feat; },
-      intro: function () { return heroBlock(ents, feedData.cats); },
+      latest: function () { return land ? landLatest(ents) : feat; },
+      intro: function () { return land ? landHeroTopics(ents, feedData.cats) : heroBlock(ents, feedData.cats); },
       'continue': continueBlock,
       start: function () { return slot(startHereBlock); },
       ad: function () { return adHasGadget('home') ? $('.cm-ad-home') : adUnit('home'); },
@@ -140,7 +140,7 @@
       community: function () { return connectBlock('home'); },
       newsletter: newsStrip,
       series: function () { return slot(seriesBlock); },
-      articles: function () { return ents.length > 5 ? latestBlock(ents) : null; },
+      articles: function () { return land ? landArticles(ents) : ents.length > 5 ? latestBlock(ents) : null; },
       topics: function () { return host; }
     };
     var used = {};
@@ -148,8 +148,8 @@
       if (!blocks.hasOwnProperty(k) || used[k]) return; used[k] = 1;
       var n = blocks[k](); if (n) wrap.appendChild(n);
     });
-    var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row);
-    setContent(wrap); if (used.topics) randomCats(host, feedData.cats);
+    if (!land) { var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row); }
+    setContent(wrap); if (land) glide(wrap); if (used.topics) randomCats(host, feedData.cats);
   }
 
   /* =====================================================================

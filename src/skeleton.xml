@@ -70,12 +70,13 @@
   "showHeaderCategories": true,
   "showFooter": true,
   "sidebarDefault": "collapsed",
-  "homeColumns": "both",
+  "homeStyle": "landing",
+  "homeColumns": "none",
   "listColumns": "both",
   "postColumns": "both",
   "cardStyle": "cards",
   "cardsPerRow": 3,
-  "homeOrder": "latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics"
+  "homeOrder": "intro, latest, continue, start, ad, author, community, newsletter, series, articles"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>

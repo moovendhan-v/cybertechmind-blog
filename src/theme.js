@@ -48,7 +48,8 @@
   function leadText(html) {
     var dd = new DOMParser().parseFromString(html || '', 'text/html');
     [].forEach.call(dd.querySelectorAll('.cm-pinfo,pre,h1,h2,h3,h4,blockquote,table,figure,script,style,ul,ol'), function (n) { n.remove(); });
-    var p = dd.querySelector('p'); return ((p ? p.textContent : dd.body.textContent) || '').replace(/\s+/g, ' ').trim();
+    var say = function (n) { return (n.textContent || '').replace(/\s+/g, ' ').trim(); }, p = [].filter.call(dd.querySelectorAll('p'), say)[0];
+    return say(p || dd.body);
   }
   function isSeries(l) { return /^series\s*:/i.test(l); }
   function realLabels(a) { return a.filter(function (l) { return !isSeries(l); }); }
@@ -296,6 +297,7 @@
       var hero = sk('', '100%', '0'); hero.style.aspectRatio = '16/9'; hero.style.borderRadius = '16px'; hero.style.margin = '12px 0 30px'; w.appendChild(hero);
       for (var i = 0; i < 7; i++) { var l = sk('', i % 3 === 2 ? '72%' : '100%', '14px'); l.style.margin = '0 0 14px'; w.appendChild(l); }
     } else if (isHome && !qs('page') && !/[?&](q|updated-max|max-results|start)=/.test(location.search)) {
+      if (isLanding()) { landSkeleton(w); return w; }
       var f = el('section', 'cm-panel cm-feature'), big = el('div', 'cm-big'); var im = sk('', '100%', '0'); im.style.aspectRatio = '16/8.4'; big.appendChild(im); big.appendChild(sk('', '80%', '26px')); big.appendChild(sk('', '100%', '12px')); big.appendChild(sk('', '60%', '12px'));
       var hl = el('div', 'cm-hlist'); hl.appendChild(skRows(4)); f.appendChild(big); f.appendChild(hl); w.appendChild(f); w.appendChild(skPanel(3)); w.appendChild(skPanel(3));
     } else {
