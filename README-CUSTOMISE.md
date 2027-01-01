@@ -16,9 +16,9 @@ Every box takes any gadget, and as many as you like. The Layout page shows them 
 
 | Row | Boxes |
 | --- | --- |
-| Theme settings | Columns and footer, Brand and intro, Community and profiles |
+| Theme settings | Page layout, Brand and intro, Community and profiles, Ads |
 | Header | Logo, Menu, Below the header |
-| Home page | Intro, Featured post, Below the latest post |
+| Home page and lists | Intro, Featured post, Below the latest post, Between the articles of a list |
 | All pages | Posts, Sidebar, Left column |
 | Inside a post | Before, inside and after the text, Below related posts, Right column |
 | Footer | Above the footer, Columns 1 to 3, Copyright line, Menu |
@@ -26,6 +26,25 @@ Every box takes any gadget, and as many as you like. The Layout page shows them 
 Gadgets with a crossed-out eye (ads, subscribe form, intro, search) are ready but hidden. Click the eye to show one.
 
 Two rules for `src/`: never use `maxwidgets` on a `b:section` and give every `b:widget` a `version='2'`, otherwise Blogger may print no gadget at all, not even the post. In `layout-mode.css` never use `calc()`: Blogger drops it.
+
+### Page layout (Layout > Theme settings > Page layout)
+
+| Setting | Choices |
+| --- | --- |
+| `homeColumns`, `listColumns`, `postColumns` | `both`, `left`, `right`, `none`: the side columns on that kind of page (computer only) |
+| `cardStyle` | `cards`, `list` (picture beside the text), `compact` (no pictures) |
+| `cardsPerRow` | `2`, `3`, `4` |
+| `homeOrder` | The blocks of the home page, in your order. Leave a word out to hide that block: `latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics` |
+
+### Ads (Layout > Theme settings > Ads)
+
+Put the number of one responsive AdSense display unit in `adSlot`. The theme then shows it in all `adPlaces`: `header, home, list, post-top, post-middle, post-end, right, footer`. Without a number nothing shows.
+
+- `adEveryParagraphs`, `adMaxInPost`: an ad after every N paragraphs in a post, and how many at most.
+- `adEveryCards`: an ad after every N articles in a list (two at most).
+- Never shown on About and other pages, on errors or in search results, and never beside a code block.
+- The space is kept free before the ad arrives, and an ad is asked for shortly before the reader reaches it.
+- A box on the Layout page with its own visible gadget wins over the automatic ad in that place.
 
 Empty areas take no space, and the defaults (text logo, variable menu, default credits) are used until you add a gadget.
 

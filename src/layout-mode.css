@@ -16,15 +16,15 @@ body#layout .widget{margin:8px 0;border-radius:6px}
 body#layout .widget-content{width:auto;max-width:none;max-height:none}
 /* settings: blue, its gadgets side by side */
 body#layout #theme-options{clear:both!important;border-top-color:#1a73e8!important}
-body#layout #theme-options .widget{float:left;width:32%;margin:8px .6%;box-sizing:border-box}
+body#layout #theme-options .widget{float:left;width:48.8%;margin:8px .6%;box-sizing:border-box}
 /* header: green */
 body#layout #header-logo{clear:both!important;width:38%!important}
 body#layout #main-menu{width:58%!important}
 body#layout #header-logo,body#layout #main-menu,body#layout #ad-header{border-top-color:#188038!important}
 body#layout #ad-header{clear:both!important}
-/* home page: purple, three across */
+/* home page and lists: purple, four across */
 body#layout #hero-section{clear:both!important}
-body#layout #hero-section,body#layout #featured-post,body#layout #ad-home{width:31.3%!important;min-height:330px;border-top-color:#8430ce!important}
+body#layout #hero-section,body#layout #featured-post,body#layout #ad-home,body#layout #ad-in-list{width:23%!important;min-height:330px;border-top-color:#8430ce!important}
 /* posts and sidebar, as on the blog */
 body#layout #main{clear:both!important;width:64.6%!important;min-height:330px;border-top-color:#1a73e8!important}
 body#layout #sidebar{width:31.3%!important;min-height:330px;border-top-color:#188038!important}

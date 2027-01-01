@@ -66,7 +66,7 @@
       root_.appendChild(panel); document.body.appendChild(root_);
 
       qIn.addEventListener('input', function () {
-        state.q = qIn.value; clearTimeout(typeT);
+        state.q = qIn.value; clearTimeout(typeT); if (idx) drawChips();
         var q = state.q.trim();
         if (!idx || q.length < 2) { reqId++; run(true); return; }
         skeletonList('Searching\u2026');
@@ -77,7 +77,7 @@
       selYear.addEventListener('change', function () { state.year = selYear.value; run(true); });
       selSort.addEventListener('change', function () { state.sort = selSort.value; run(true); });
       selSeries.addEventListener('change', function () { state.series = selSeries.value; run(true); });
-      clearBtn.addEventListener('click', function () { state.cats = []; state.author = ''; state.scope = 'all'; state.year = ''; state.series = ''; state.sort = 'rel'; syncControls(); run(true); });
+      clearBtn.addEventListener('click', function () { state.cats = []; state.author = ''; state.scope = 'all'; state.year = ''; state.series = ''; state.sort = 'rel'; syncControls(); run(true); qIn.focus(); });
       root_.addEventListener('keydown', onKey);
     }
 
@@ -95,21 +95,40 @@
       fillFilters.cats = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a] || (a < b ? -1 : 1); }).map(function (n) { return [n, cats[n]]; });
       drawChips();
     }
-    var chipsOpen = false, CHIP_LIMIT = 8;
-    function drawChips() {
-      chipsEl.textContent = ''; var cats = fillFilters.cats || [];
-      var list = chipsOpen ? cats : cats.filter(function (c, i) { return i < CHIP_LIMIT || state.cats.indexOf(c[0]) >= 0; });
-      list.forEach(function (c) {
-        var b = el('button', 'cm-chip2' + (state.cats.indexOf(c[0]) >= 0 ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(state.cats.indexOf(c[0]) >= 0));
+    /* topics: one row that slides sideways; "All topics" opens the whole list. The order changes only when the
+       words or the view change, so a topic does not jump away under the pointer. */
+    var chipsOpen = false, chipOrder = null, strip = null;
+    function orderChips() {
+      var q = state.q.trim().toLowerCase(), rank = function (c) { return state.cats.indexOf(c[0]) >= 0 ? 0 : q.length > 1 && c[0].toLowerCase().indexOf(q) >= 0 ? 1 : 2; };
+      chipOrder = (fillFilters.cats || []).map(function (c, i) { return [c, rank(c), i]; }).sort(function (a, b) { return a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[0]; });
+    }
+    function edges() {
+      if (!strip) return; var max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle('more-l', !chipsOpen && strip.scrollLeft > 4); strip.classList.toggle('more-r', !chipsOpen && strip.scrollLeft < max - 4);
+    }
+    function drawChips(keep) {
+      var cats = fillFilters.cats || [], left = keep && strip ? strip.scrollLeft : 0, top = keep && strip ? strip.scrollTop : 0;
+      if (!keep || !chipOrder) orderChips();
+      chipsEl.textContent = ''; chipsEl.hidden = !cats.length; chipsEl.classList.toggle('open', chipsOpen);
+      strip = el('div', 'cm-find-strip'); strip.id = 'cm-find-topics';
+      chipOrder.forEach(function (c) {
+        var on = state.cats.indexOf(c[0]) >= 0, b = el('button', 'cm-chip2' + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
         b.appendChild(el('span', '', c[0])); b.appendChild(el('small', '', String(c[1])));
-        b.addEventListener('click', function () { var i = state.cats.indexOf(c[0]); if (i >= 0) state.cats.splice(i, 1); else state.cats.push(c[0]); drawChips(); run(true); });
-        chipsEl.appendChild(b);
+        b.addEventListener('click', function () {
+          var i = state.cats.indexOf(c[0]); if (i >= 0) state.cats.splice(i, 1); else state.cats.push(c[0]);
+          b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', String(i < 0)); run(true);
+        });
+        strip.appendChild(b);
       });
-      if (cats.length > list.length || (chipsOpen && cats.length > CHIP_LIMIT)) {
-        var mb = el('button', 'cm-chip2 more', chipsOpen ? 'Show less' : '+' + (cats.length - list.length) + ' more'); mb.type = 'button';
-        mb.addEventListener('click', function () { chipsOpen = !chipsOpen; drawChips(); }); chipsEl.appendChild(mb);
+      strip.addEventListener('scroll', edges, { passive: true });
+      /* a mouse wheel moves the row sideways */
+      strip.addEventListener('wheel', function (e) { if (chipsOpen || Math.abs(e.deltaX) > Math.abs(e.deltaY) || strip.scrollWidth <= strip.clientWidth) return; e.preventDefault(); strip.scrollLeft += e.deltaY; }, { passive: false });
+      chipsEl.appendChild(strip);
+      if (cats.length > 6) {
+        var mb = el('button', 'cm-find-topics', chipsOpen ? 'Show less' : 'All ' + cats.length + ' topics'); mb.type = 'button'; mb.setAttribute('aria-expanded', String(chipsOpen)); mb.setAttribute('aria-controls', 'cm-find-topics');
+        mb.addEventListener('click', function () { chipsOpen = !chipsOpen; drawChips(); $('.cm-find-topics', chipsEl).focus(); }); chipsEl.appendChild(mb);
       }
-      chipsEl.hidden = !cats.length;
+      strip.scrollLeft = left; strip.scrollTop = top; edges();
     }
 
     /* ---------- live server search (merges fresh hits into the index) ---------- */
@@ -183,8 +202,8 @@
       var im = el('span', 'cm-res-img'); if (p.thumb) { var i = el('img'); i.src = bigImg(p.thumb, 128, 128); i.alt = ''; i.loading = 'lazy'; i.width = 56; i.height = 56; im.appendChild(i); }
       var tx = el('span', 'cm-res-tx'), t = el('span', 'cm-res-t'); t.appendChild(hl(p.title, toks));
       var meta = el('span', 'cm-res-m'); meta.appendChild(document.createTextNode([p.au, fmtDate(p.e.published.$t), p.mins + ' min read'].filter(Boolean).join(' · ')));
-      var sn = el('span', 'cm-res-s'); sn.appendChild(hl(snippet(p, toks), toks));
-      tx.appendChild(t); tx.appendChild(meta); tx.appendChild(sn);
+      tx.appendChild(t); tx.appendChild(meta);
+      if (toks.length) { var sn = el('span', 'cm-res-s'); sn.appendChild(hl(snippet(p, toks), toks)); tx.appendChild(sn); }
       if (p.labels.length) { var lb = el('span', 'cm-res-l'); p.labels.slice(0, 3).forEach(function (l) { lb.appendChild(el('em', '', l)); }); tx.appendChild(lb); }
       a.appendChild(im); a.appendChild(tx); a.appendChild(ico(P.ret, 'cm-res-go'));
       a.addEventListener('click', function () { saveRecent(state.q); });
@@ -213,7 +232,7 @@
       var rec = recents();
       if (rec.length) {
         var h = el('div', 'cm-find-h'); h.appendChild(el('span', '', 'Recent searches')); var clr = el('button', '', 'Clear'); clr.type = 'button'; clr.addEventListener('click', function () { try { localStorage.removeItem(RK); } catch (e) {} run(true); }); h.appendChild(clr); listEl.appendChild(h);
-        var rl = el('div', 'cm-find-recent'); rec.forEach(function (q) { var b = el('button', 'cm-chip2'); b.type = 'button'; b.appendChild(ico(P.clock)); b.appendChild(el('span', '', q)); b.addEventListener('click', function () { qIn.value = q; state.q = q; run(true); qIn.focus(); }); rl.appendChild(b); }); listEl.appendChild(rl);
+        var rl = el('div', 'cm-find-recent'); rec.forEach(function (q) { var b = el('button', 'cm-chip2'); b.type = 'button'; b.appendChild(ico(P.clock)); b.appendChild(el('span', '', q)); b.addEventListener('click', function () { qIn.value = q; state.q = q; drawChips(); run(true); qIn.focus(); }); rl.appendChild(b); }); listEl.appendChild(rl);
       }
       var h2 = el('div', 'cm-find-h'); h2.appendChild(el('span', '', 'Latest posts')); listEl.appendChild(h2);
       idx.slice().sort(function (a, b) { return b.date - a.date; }).slice(0, 6).forEach(function (p) { listEl.appendChild(row(p, [])); });
@@ -236,7 +255,7 @@
 
     /* ---------- open / close ---------- */
     function openIt(prefill) {
-      if (!root_) build(); lastFocus = d.activeElement; open = true; root_.hidden = false; B.classList.add('find-open');
+      if (!root_) build(); lastFocus = d.activeElement; open = true; root_.hidden = false; B.classList.add('find-open'); chipsOpen = false;
       requestAnimationFrame(function () { root_.classList.add('on'); });
       if (typeof prefill === 'string') { qIn.value = prefill; state.q = prefill; }
       skeletonList(); qIn.focus();

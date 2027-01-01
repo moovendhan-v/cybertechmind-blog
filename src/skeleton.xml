@@ -61,7 +61,7 @@
   <!-- THEME OPTIONS: paste or edit the JSON in the gadget below (Layout page). See README-CUSTOMISE.md for every key. -->
   <div class='cm-opts cm-lay'>
     <b:section class='cm-opts-s' id='theme-options' name='Theme settings' showaddelement='yes'>
-      <b:widget id='HTML151' locked='true' title='Columns and footer' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML151' locked='true' title='Page layout' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config">
 {
@@ -69,7 +69,13 @@
   "showRightRail": true,
   "showHeaderCategories": true,
   "showFooter": true,
-  "sidebarDefault": "collapsed"
+  "sidebarDefault": "collapsed",
+  "homeColumns": "both",
+  "listColumns": "both",
+  "postColumns": "both",
+  "cardStyle": "cards",
+  "cardsPerRow": 3,
+  "homeOrder": "latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -101,6 +107,23 @@
   "connectPlaces": "home,post,footer",
   "twitter": "",
   "authorSameAs": ""
+}
+</script>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main' var='this'>
+          <data:content/>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML154' locked='true' title='Ads' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-ads">
+{
+  "adClient": "ca-pub-4317494005550320",
+  "adSlot": "",
+  "adPlaces": "home, list, post-middle, post-end, right, footer",
+  "adEveryParagraphs": 6,
+  "adMaxInPost": 3,
+  "adEveryCards": 6
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -259,6 +282,19 @@
     <div class='cm-ad cm-ad-home cm-lay'>
       <b:section class='cm-adsec' id='ad-home' name='Home: below the latest post' showaddelement='yes'>
         <b:widget id='HTML162' locked='false' title='Ad' type='HTML' version='2' visible='false'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <b:if cond='data:content != &quot;&quot;'><div class='widget-content'><data:content/></div></b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    <!-- AD SLOT: between the cards of a list (moved by JS) -->
+    <div class='cm-ad cm-ad-list cm-lay'>
+      <b:section class='cm-adsec' id='ad-in-list' name='Lists: between the articles' showaddelement='yes'>
+        <b:widget id='HTML170' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>

@@ -939,6 +939,43 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-foot-col .Text a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 
 /* =====================================================================
+   LAYOUT CHOICES (Layout > Theme settings > Page layout) AND ADS
+   ===================================================================== */
+.cm-slot{display:contents}
+@media (min-width:1241px){
+  html.col-no-l .cm-shell{grid-template-columns:minmax(0,1fr) 300px}
+  html.col-no-r .cm-shell{grid-template-columns:var(--sbw) minmax(0,1fr)}
+  html.col-no-l.col-no-r .cm-shell{grid-template-columns:minmax(0,1fr)}
+  html.col-no-l .cm-rail-l,html.col-no-l [data-act="sidebar"],html.col-no-r .cm-rail-r{display:none!important}
+}
+@media (min-width:1025px){
+  html[data-per="2"] .cm-panel>.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-per="4"] .cm-panel>.cm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-per] .cm-panel>.cm-grid>.cm-post:nth-child(n){border-left:1px solid var(--line);border-top:0}
+  html[data-per="2"] .cm-panel>.cm-grid>.cm-post:nth-child(2n+1),html[data-per="4"] .cm-panel>.cm-grid>.cm-post:nth-child(4n+1){border-left:0}
+  html[data-per="2"] .cm-panel>.cm-grid>.cm-post:nth-child(n+3),html[data-per="4"] .cm-panel>.cm-grid>.cm-post:nth-child(n+5){border-top:1px solid var(--line)}
+}
+html[data-cards="compact"] .cm-panel>.cm-grid>.cm-post>.cm-img{display:none}
+@media (min-width:721px){
+  html[data-cards="list"] .cm-panel>.cm-grid{grid-template-columns:1fr}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post:nth-child(n){display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:24px;row-gap:8px;align-content:start;border-left:0;border-top:1px solid var(--line)}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post:first-child{border-top:0}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post>*{grid-column:2}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post>.cm-img{grid-column:1;grid-row:1/span 5;align-self:start}
+}
+/* the space is kept free before the ad arrives, so the text does not jump */
+.cm-auto{display:block;position:relative;box-sizing:border-box;width:100%;min-height:298px;margin:28px 0;padding-top:18px;text-align:center;overflow:hidden;clear:both}
+.cm-auto::before{content:"Advertisement";position:absolute;top:0;left:0;right:0;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cm-auto-header,.cm-auto-footer{max-width:970px;min-height:118px;margin:16px auto}
+.cm-auto-post-top,.cm-auto-post-end{max-width:var(--read);margin:28px auto}
+.cm-auto-right{min-height:268px;margin:0}
+.cm-panel>.cm-auto{padding:30px 16px 16px;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-panel>.cm-auto::before{top:10px}
+.cm-auto:has(ins[data-ad-status="unfilled"]){display:none}
+:root.focus .cm-auto{display:none}
+body:not(.pt-index) .cm-ad-list,main>.cm-ad-list{display:none}
+
+/* =====================================================================
    19. POST BLOCKS (code windows, mermaid, callouts, figures, slider, tables)
    ===================================================================== */
 :root{
@@ -1268,14 +1305,25 @@ body.find-open{overflow:hidden}
 .cm-fsel:focus-within{border-color:var(--accent)}
 .cm-find-clear{margin-left:auto;border:0;background:none;color:var(--link);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
 .cm-find-clear:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.cm-find-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);max-height:34vh;overflow:auto;scrollbar-width:thin}
+.cm-find-top,.cm-find-filters,.cm-find-chips,.cm-find-foot{flex:none}
+.cm-find-chips{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.cm-find-chips[hidden]{display:none}
+.cm-find-strip{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;overscroll-behavior:contain;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.cm-find-strip::-webkit-scrollbar{display:none}
+.cm-find-strip.more-l{--l:32px}
+.cm-find-strip.more-r{--r:32px}
+.cm-find-strip .cm-chip2{flex:none;white-space:nowrap}
+.cm-find-topics{flex:none;border:0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--link);font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.cm-find-topics:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.cm-find-chips.open{align-items:flex-start}
+.cm-find-chips.open .cm-find-strip{flex-wrap:wrap;overflow:hidden auto;max-height:min(232px,32vh);scrollbar-width:thin;-webkit-mask-image:none;mask-image:none}
 .cm-chip2{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
 .cm-chip2 small{color:var(--muted);font-size:.72rem}
 .cm-chip2 .cm-i{width:13px;height:13px;color:var(--muted)}
 .cm-chip2:hover{border-color:var(--accent)}
 .cm-chip2.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .cm-chip2.on small{color:rgba(255,255,255,.8)}
-.cm-find-list{flex:1;min-height:120px;overflow:auto;padding:8px;scrollbar-width:thin}
+.cm-find-list{flex:1 1 auto;min-height:120px;overflow:auto;padding:8px;scrollbar-width:thin}
 .cm-find-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .cm-find-h button{border:0;background:none;color:var(--link);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
 .cm-find-recent{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px}
@@ -1288,7 +1336,7 @@ body.find-open{overflow:hidden}
 .cm-res-t{font-weight:650;font-size:.97rem;line-height:1.35}
 .cm-res-m{font-size:.78rem;color:var(--muted)}
 .cm-res-s{font-size:.85rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cm-res-l{display:flex;gap:6px;margin-top:3px}
+.cm-res-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
 .cm-res-l em{font-style:normal;font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
 .cm-res-go{flex:none;align-self:center;width:16px;height:16px;color:var(--muted);opacity:0}
 .cm-res.sel .cm-res-go,.cm-res:hover .cm-res-go{opacity:1}
@@ -1305,6 +1353,8 @@ body.find-open{overflow:hidden}
   .cm-find-panel{max-height:100%;height:100%;border-radius:0;border:0}
   .cm-find-keys{display:none}
   .cm-fsel select{max-width:130px}
+  .cm-find-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cm-fsel,.cm-find-clear{flex:none}
   .cm-res-img{width:48px;height:48px}
 }
 
@@ -1328,8 +1378,6 @@ body.find-open{overflow:hidden}
 .cm-sb .cm-ad{margin:auto 0;padding:14px 0;text-align:center;overflow:hidden;max-width:100%}
 .cm-sb .cm-ad .widget{min-height:0}
 :root[data-sb="min"] .cm-sb .cm-ad{display:none}
-.cm-chip2.more{border-style:dashed;color:var(--link);font-weight:600}
-.cm-chip2.more:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 
 /* =====================================================================
    22. READING MODE: sepia, focus, reading controls, progress, engagement
@@ -1526,15 +1574,15 @@ body#layout .widget{margin:8px 0;border-radius:6px}
 body#layout .widget-content{width:auto;max-width:none;max-height:none}
 /* settings: blue, its gadgets side by side */
 body#layout #theme-options{clear:both!important;border-top-color:#1a73e8!important}
-body#layout #theme-options .widget{float:left;width:32%;margin:8px .6%;box-sizing:border-box}
+body#layout #theme-options .widget{float:left;width:48.8%;margin:8px .6%;box-sizing:border-box}
 /* header: green */
 body#layout #header-logo{clear:both!important;width:38%!important}
 body#layout #main-menu{width:58%!important}
 body#layout #header-logo,body#layout #main-menu,body#layout #ad-header{border-top-color:#188038!important}
 body#layout #ad-header{clear:both!important}
-/* home page: purple, three across */
+/* home page and lists: purple, four across */
 body#layout #hero-section{clear:both!important}
-body#layout #hero-section,body#layout #featured-post,body#layout #ad-home{width:31.3%!important;min-height:330px;border-top-color:#8430ce!important}
+body#layout #hero-section,body#layout #featured-post,body#layout #ad-home,body#layout #ad-in-list{width:23%!important;min-height:330px;border-top-color:#8430ce!important}
 /* posts and sidebar, as on the blog */
 body#layout #main{clear:both!important;width:64.6%!important;min-height:330px;border-top-color:#1a73e8!important}
 body#layout #sidebar{width:31.3%!important;min-height:330px;border-top-color:#188038!important}
@@ -1555,7 +1603,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   <!-- THEME OPTIONS: paste or edit the JSON in the gadget below (Layout page). See README-CUSTOMISE.md for every key. -->
   <div class='cm-opts cm-lay'>
     <b:section class='cm-opts-s' id='theme-options' name='Theme settings' showaddelement='yes'>
-      <b:widget id='HTML151' locked='true' title='Columns and footer' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML151' locked='true' title='Page layout' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config">
 {
@@ -1563,7 +1611,13 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   "showRightRail": true,
   "showHeaderCategories": true,
   "showFooter": true,
-  "sidebarDefault": "collapsed"
+  "sidebarDefault": "collapsed",
+  "homeColumns": "both",
+  "listColumns": "both",
+  "postColumns": "both",
+  "cardStyle": "cards",
+  "cardsPerRow": 3,
+  "homeOrder": "latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -1595,6 +1649,23 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   "connectPlaces": "home,post,footer",
   "twitter": "",
   "authorSameAs": ""
+}
+</script>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main' var='this'>
+          <data:content/>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML154' locked='true' title='Ads' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-ads">
+{
+  "adClient": "ca-pub-4317494005550320",
+  "adSlot": "",
+  "adPlaces": "home, list, post-middle, post-end, right, footer",
+  "adEveryParagraphs": 6,
+  "adMaxInPost": 3,
+  "adEveryCards": 6
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -1753,6 +1824,19 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     <div class='cm-ad cm-ad-home cm-lay'>
       <b:section class='cm-adsec' id='ad-home' name='Home: below the latest post' showaddelement='yes'>
         <b:widget id='HTML162' locked='false' title='Ad' type='HTML' version='2' visible='false'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <b:if cond='data:content != &quot;&quot;'><div class='widget-content'><data:content/></div></b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    <!-- AD SLOT: between the cards of a list (moved by JS) -->
+    <div class='cm-ad cm-ad-list cm-lay'>
+      <b:section class='cm-adsec' id='ad-in-list' name='Lists: between the articles' showaddelement='yes'>
+        <b:widget id='HTML170' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -2103,6 +2187,10 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     Object.keys(CFG).forEach(function (k) { var v = CFG[k]; if (v === true) v = 'yes'; else if (v === false) v = 'no'; ds[alias[k] || k] = String(v); });
     var off = function (v) { return v === 'no' || v === 'false' || v === '0'; };
     R.classList.toggle('no-lsb', off(ds.showLsb)); R.classList.toggle('no-rrail', off(ds.showRrail)); R.classList.toggle('no-footer', off(ds.showFooter)); R.classList.toggle('no-subnav', off(ds.showSubnav));
+    var kind = B.classList.contains('pt-item') ? 'post' : B.classList.contains('is-home') ? 'home' : B.classList.contains('pt-index') ? 'list' : 'page', cols = CFG[kind + 'Columns'];
+    if (/^(left|right|none)$/.test(cols || '')) { R.classList.toggle('col-no-l', cols !== 'left'); R.classList.toggle('col-no-r', cols !== 'right'); }
+    if (/^(list|compact)$/.test(CFG.cardStyle || '')) R.setAttribute('data-cards', CFG.cardStyle);
+    if (/^[24]$/.test(String(CFG.cardsPerRow))) R.setAttribute('data-per', CFG.cardsPerRow);
     var setText = function (sel, t) { $$(sel).forEach(function (n) { n.textContent = t; }); };
     if (CFG.brandName) { setText('.cm-logo span', CFG.brandName); setText('.cm-footname', CFG.brandName); }
     if (CFG.tagline) setText('.cm-footbrand p', CFG.tagline);
@@ -2297,7 +2385,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       root_.appendChild(panel); document.body.appendChild(root_);
 
       qIn.addEventListener('input', function () {
-        state.q = qIn.value; clearTimeout(typeT);
+        state.q = qIn.value; clearTimeout(typeT); if (idx) drawChips();
         var q = state.q.trim();
         if (!idx || q.length < 2) { reqId++; run(true); return; }
         skeletonList('Searching\u2026');
@@ -2308,7 +2396,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       selYear.addEventListener('change', function () { state.year = selYear.value; run(true); });
       selSort.addEventListener('change', function () { state.sort = selSort.value; run(true); });
       selSeries.addEventListener('change', function () { state.series = selSeries.value; run(true); });
-      clearBtn.addEventListener('click', function () { state.cats = []; state.author = ''; state.scope = 'all'; state.year = ''; state.series = ''; state.sort = 'rel'; syncControls(); run(true); });
+      clearBtn.addEventListener('click', function () { state.cats = []; state.author = ''; state.scope = 'all'; state.year = ''; state.series = ''; state.sort = 'rel'; syncControls(); run(true); qIn.focus(); });
       root_.addEventListener('keydown', onKey);
     }
 
@@ -2326,21 +2414,40 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       fillFilters.cats = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a] || (a < b ? -1 : 1); }).map(function (n) { return [n, cats[n]]; });
       drawChips();
     }
-    var chipsOpen = false, CHIP_LIMIT = 8;
-    function drawChips() {
-      chipsEl.textContent = ''; var cats = fillFilters.cats || [];
-      var list = chipsOpen ? cats : cats.filter(function (c, i) { return i < CHIP_LIMIT || state.cats.indexOf(c[0]) >= 0; });
-      list.forEach(function (c) {
-        var b = el('button', 'cm-chip2' + (state.cats.indexOf(c[0]) >= 0 ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(state.cats.indexOf(c[0]) >= 0));
+    /* topics: one row that slides sideways; "All topics" opens the whole list. The order changes only when the
+       words or the view change, so a topic does not jump away under the pointer. */
+    var chipsOpen = false, chipOrder = null, strip = null;
+    function orderChips() {
+      var q = state.q.trim().toLowerCase(), rank = function (c) { return state.cats.indexOf(c[0]) >= 0 ? 0 : q.length > 1 && c[0].toLowerCase().indexOf(q) >= 0 ? 1 : 2; };
+      chipOrder = (fillFilters.cats || []).map(function (c, i) { return [c, rank(c), i]; }).sort(function (a, b) { return a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[0]; });
+    }
+    function edges() {
+      if (!strip) return; var max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle('more-l', !chipsOpen && strip.scrollLeft > 4); strip.classList.toggle('more-r', !chipsOpen && strip.scrollLeft < max - 4);
+    }
+    function drawChips(keep) {
+      var cats = fillFilters.cats || [], left = keep && strip ? strip.scrollLeft : 0, top = keep && strip ? strip.scrollTop : 0;
+      if (!keep || !chipOrder) orderChips();
+      chipsEl.textContent = ''; chipsEl.hidden = !cats.length; chipsEl.classList.toggle('open', chipsOpen);
+      strip = el('div', 'cm-find-strip'); strip.id = 'cm-find-topics';
+      chipOrder.forEach(function (c) {
+        var on = state.cats.indexOf(c[0]) >= 0, b = el('button', 'cm-chip2' + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
         b.appendChild(el('span', '', c[0])); b.appendChild(el('small', '', String(c[1])));
-        b.addEventListener('click', function () { var i = state.cats.indexOf(c[0]); if (i >= 0) state.cats.splice(i, 1); else state.cats.push(c[0]); drawChips(); run(true); });
-        chipsEl.appendChild(b);
+        b.addEventListener('click', function () {
+          var i = state.cats.indexOf(c[0]); if (i >= 0) state.cats.splice(i, 1); else state.cats.push(c[0]);
+          b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', String(i < 0)); run(true);
+        });
+        strip.appendChild(b);
       });
-      if (cats.length > list.length || (chipsOpen && cats.length > CHIP_LIMIT)) {
-        var mb = el('button', 'cm-chip2 more', chipsOpen ? 'Show less' : '+' + (cats.length - list.length) + ' more'); mb.type = 'button';
-        mb.addEventListener('click', function () { chipsOpen = !chipsOpen; drawChips(); }); chipsEl.appendChild(mb);
+      strip.addEventListener('scroll', edges, { passive: true });
+      /* a mouse wheel moves the row sideways */
+      strip.addEventListener('wheel', function (e) { if (chipsOpen || Math.abs(e.deltaX) > Math.abs(e.deltaY) || strip.scrollWidth <= strip.clientWidth) return; e.preventDefault(); strip.scrollLeft += e.deltaY; }, { passive: false });
+      chipsEl.appendChild(strip);
+      if (cats.length > 6) {
+        var mb = el('button', 'cm-find-topics', chipsOpen ? 'Show less' : 'All ' + cats.length + ' topics'); mb.type = 'button'; mb.setAttribute('aria-expanded', String(chipsOpen)); mb.setAttribute('aria-controls', 'cm-find-topics');
+        mb.addEventListener('click', function () { chipsOpen = !chipsOpen; drawChips(); $('.cm-find-topics', chipsEl).focus(); }); chipsEl.appendChild(mb);
       }
-      chipsEl.hidden = !cats.length;
+      strip.scrollLeft = left; strip.scrollTop = top; edges();
     }
 
     /* ---------- live server search (merges fresh hits into the index) ---------- */
@@ -2414,8 +2521,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var im = el('span', 'cm-res-img'); if (p.thumb) { var i = el('img'); i.src = bigImg(p.thumb, 128, 128); i.alt = ''; i.loading = 'lazy'; i.width = 56; i.height = 56; im.appendChild(i); }
       var tx = el('span', 'cm-res-tx'), t = el('span', 'cm-res-t'); t.appendChild(hl(p.title, toks));
       var meta = el('span', 'cm-res-m'); meta.appendChild(document.createTextNode([p.au, fmtDate(p.e.published.$t), p.mins + ' min read'].filter(Boolean).join(' · ')));
-      var sn = el('span', 'cm-res-s'); sn.appendChild(hl(snippet(p, toks), toks));
-      tx.appendChild(t); tx.appendChild(meta); tx.appendChild(sn);
+      tx.appendChild(t); tx.appendChild(meta);
+      if (toks.length) { var sn = el('span', 'cm-res-s'); sn.appendChild(hl(snippet(p, toks), toks)); tx.appendChild(sn); }
       if (p.labels.length) { var lb = el('span', 'cm-res-l'); p.labels.slice(0, 3).forEach(function (l) { lb.appendChild(el('em', '', l)); }); tx.appendChild(lb); }
       a.appendChild(im); a.appendChild(tx); a.appendChild(ico(P.ret, 'cm-res-go'));
       a.addEventListener('click', function () { saveRecent(state.q); });
@@ -2444,7 +2551,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var rec = recents();
       if (rec.length) {
         var h = el('div', 'cm-find-h'); h.appendChild(el('span', '', 'Recent searches')); var clr = el('button', '', 'Clear'); clr.type = 'button'; clr.addEventListener('click', function () { try { localStorage.removeItem(RK); } catch (e) {} run(true); }); h.appendChild(clr); listEl.appendChild(h);
-        var rl = el('div', 'cm-find-recent'); rec.forEach(function (q) { var b = el('button', 'cm-chip2'); b.type = 'button'; b.appendChild(ico(P.clock)); b.appendChild(el('span', '', q)); b.addEventListener('click', function () { qIn.value = q; state.q = q; run(true); qIn.focus(); }); rl.appendChild(b); }); listEl.appendChild(rl);
+        var rl = el('div', 'cm-find-recent'); rec.forEach(function (q) { var b = el('button', 'cm-chip2'); b.type = 'button'; b.appendChild(ico(P.clock)); b.appendChild(el('span', '', q)); b.addEventListener('click', function () { qIn.value = q; state.q = q; drawChips(); run(true); qIn.focus(); }); rl.appendChild(b); }); listEl.appendChild(rl);
       }
       var h2 = el('div', 'cm-find-h'); h2.appendChild(el('span', '', 'Latest posts')); listEl.appendChild(h2);
       idx.slice().sort(function (a, b) { return b.date - a.date; }).slice(0, 6).forEach(function (p) { listEl.appendChild(row(p, [])); });
@@ -2467,7 +2574,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
     /* ---------- open / close ---------- */
     function openIt(prefill) {
-      if (!root_) build(); lastFocus = d.activeElement; open = true; root_.hidden = false; B.classList.add('find-open');
+      if (!root_) build(); lastFocus = d.activeElement; open = true; root_.hidden = false; B.classList.add('find-open'); chipsOpen = false;
       requestAnimationFrame(function () { root_.classList.add('on'); });
       if (typeof prefill === 'string') { qIn.value = prefill; state.q = prefill; }
       skeletonList(); qIn.focus();
@@ -3308,7 +3415,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var by = el('div', 'cm-author'); by.appendChild(sk('', '46px', '46px')); by.firstChild.style.borderRadius = '50%'; var bt = el('div'); bt.style.flex = '1'; bt.appendChild(sk('', '160px', '14px')); bt.appendChild(sk('', '110px', '12px')); bt.lastChild.style.marginTop = '8px'; by.appendChild(bt); w.appendChild(by);
       var hero = sk('', '100%', '0'); hero.style.aspectRatio = '16/9'; hero.style.borderRadius = '16px'; hero.style.margin = '12px 0 30px'; w.appendChild(hero);
       for (var i = 0; i < 7; i++) { var l = sk('', i % 3 === 2 ? '72%' : '100%', '14px'); l.style.margin = '0 0 14px'; w.appendChild(l); }
-    } else if (isHome && !qs('page') && !location.search) {
+    } else if (isHome && !qs('page') && !/[?&](q|updated-max|max-results|start)=/.test(location.search)) {
       var f = el('section', 'cm-panel cm-feature'), big = el('div', 'cm-big'); var im = sk('', '100%', '0'); im.style.aspectRatio = '16/8.4'; big.appendChild(im); big.appendChild(sk('', '80%', '26px')); big.appendChild(sk('', '100%', '12px')); big.appendChild(sk('', '60%', '12px'));
       var hl = el('div', 'cm-hlist'); hl.appendChild(skRows(4)); f.appendChild(big); f.appendChild(hl); w.appendChild(f); w.appendChild(skPanel(3)); w.appendChild(skPanel(3));
     } else {
@@ -3400,7 +3507,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function clearRows(b) { $$('.cm-row', b).forEach(function (n) { n.remove(); }); }
   function rightRail() {
     var right = el('aside', 'cm-rail cm-rail-r'), st = el('div', 'cm-sticky');
-    st.appendChild(box('Recent posts', 'cm-recent')); st.appendChild(box('Recommended', 'cm-reco'));
+    st.appendChild(box('Recent posts', 'cm-recent')); var adr2 = adUnit('right'); if (adr2) st.appendChild(adr2); st.appendChild(box('Recommended', 'cm-reco'));
     var adr = $('.cm-ad-sr'); if (adr) st.appendChild(adr);
     var sbw = $('#cm-sidebar'); if (sbw) st.appendChild(sbw);
     right.appendChild(st); return right;
@@ -3590,7 +3697,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     var opts = ['All'].concat(order, topL);
     function matches(e) { if (cur === 'All') return true; if (levelOf(e) === cur) return true; return (e.category || []).some(function (c) { return c.term === cur; }); }
     function draw() {
-      grid.textContent = ''; var list = ents.filter(matches).slice(0, 9);
+      grid.textContent = ''; var list = ents.filter(matches).slice(0, /^[24]$/.test(String(CFG.cardsPerRow)) ? 8 : 9);
       if (!list.length) grid.appendChild(el('p', 'cm-muted', 'No posts match this filter yet.')).style.padding = '30px';
       list.forEach(function (e) { grid.appendChild(cardFromEntry(e)); });
       $$('button', chips).forEach(function (b) { b.classList.toggle('on', b.textContent === cur); b.setAttribute('aria-pressed', String(b.textContent === cur)); });
@@ -3630,19 +3737,28 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     main.appendChild(bigFromEntry(ents[0]));
     side.appendChild(el('div', 'cm-fkick', 'Also new'));
     var pg = el('div', 'cm-nlist'); ents.slice(1, 5).forEach(function (e) { pg.appendChild(portraitCard(e)); }); side.appendChild(pg);
-    feat.appendChild(main); feat.appendChild(side); wrap.appendChild(feat);
-    var hero = heroBlock(ents, feedData.cats); if (hero) wrap.appendChild(hero);
-    var cont = continueBlock(); if (cont) wrap.appendChild(cont);
-    var anchor = el('div'); wrap.appendChild(anchor); startHereBlock(wrap, anchor);
-    var adh = $('.cm-ad-home'); if (adh) wrap.appendChild(adh);
-    if (ds.showBannerHome !== 'no') { var ab = authorStrip(); if (ab) wrap.appendChild(ab); }
-    var cb = connectBlock('home'); if (cb) wrap.appendChild(cb);
-    var ns = newsStrip(); if (ns) wrap.appendChild(ns);
-    var sAnchor = el('div'); wrap.appendChild(sAnchor); seriesBlock(wrap, sAnchor);
-    if (ents.length > 5) wrap.appendChild(latestBlock(ents));
-    var host = el('div', 'cm-cats'); wrap.appendChild(host);
+    feat.appendChild(main); feat.appendChild(side);
+    var host = el('div', 'cm-cats'), slot = function (fill) { var w = el('div', 'cm-slot'), end = el('div'); w.appendChild(end); fill(w, end); return w; };
+    var blocks = {
+      latest: function () { return feat; },
+      intro: function () { return heroBlock(ents, feedData.cats); },
+      'continue': continueBlock,
+      start: function () { return slot(startHereBlock); },
+      ad: function () { return adHasGadget('home') ? $('.cm-ad-home') : adUnit('home'); },
+      author: function () { return ds.showBannerHome !== 'no' ? authorStrip() : null; },
+      community: function () { return connectBlock('home'); },
+      newsletter: newsStrip,
+      series: function () { return slot(seriesBlock); },
+      articles: function () { return ents.length > 5 ? latestBlock(ents) : null; },
+      topics: function () { return host; }
+    };
+    var used = {};
+    (ds.homeOrder || 'latest,intro,continue,start,ad,author,community,newsletter,series,articles,topics').toLowerCase().split(/[\s,]+/).forEach(function (k) {
+      if (!blocks.hasOwnProperty(k) || used[k]) return; used[k] = 1;
+      var n = blocks[k](); if (n) wrap.appendChild(n);
+    });
     var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row);
-    setContent(wrap); randomCats(host, feedData.cats);
+    setContent(wrap); if (used.topics) randomCats(host, feedData.cats);
   }
 
   /* =====================================================================
@@ -3700,6 +3816,55 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     var b = $('.cm-foot-bottom', f); if (b) f.insertBefore(r, b); else f.appendChild(r);
   }
   connectFooter();
+
+  /* =====================================================================
+     ADS: one AdSense unit, shown in the places you choose.
+     Settings (Layout > Theme settings > Ads): adClient, adSlot, adPlaces,
+     adEveryParagraphs, adMaxInPost, adEveryCards. Without a slot nothing shows.
+     A place that has its own gadget (Layout) keeps that gadget instead.
+     ===================================================================== */
+  var AD_BOX = { header: 'ad-header', home: 'ad-home', list: 'ad-in-list', 'post-top': 'post-ads-1', 'post-middle': 'ad-in-article', 'post-end': 'ad-end-post', right: 'ad-side-right', footer: 'ad-footer' };
+  var AD_FORMAT = { header: 'horizontal', footer: 'horizontal', right: 'rectangle' };
+  function adNumber(key, dflt, min, max) { var n = parseInt(ds[key], 10); return isNaN(n) ? dflt : Math.min(max, Math.max(min, n)); }
+  function adHasGadget(place) { return !!$('#' + AD_BOX[place] + ' .widget-content'); }
+  function adOn(place) {
+    if (!/^ca-pub-\d{10,20}$/.test(ds.adClient || '') || !/^\d{6,20}$/.test(ds.adSlot || '')) return false;
+    /* no ads next to little or no content: pages like About, errors and search results */
+    if (isStatic || B.classList.contains('pt-error_page') || qs('q')) return false;
+    return (ds.adPlaces || '').toLowerCase().split(/[\s,]+/).indexOf(place) >= 0 && !adHasGadget(place);
+  }
+  function adFill(ins) {
+    if (ins.getAttribute('data-asked')) return; ins.setAttribute('data-asked', '1');
+    if (!$('script[src*="adsbygoogle.js"]')) { var s = el('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ds.adClient; d.head.appendChild(s); }
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  }
+  /* ads far below are asked for shortly before the reader gets there, so they do not slow down the start */
+  var adWatch = window.IntersectionObserver ? new IntersectionObserver(function (list) {
+    list.forEach(function (x) { if (x.isIntersecting && x.target.offsetWidth) { adWatch.unobserve(x.target); adFill(x.target); } });
+  }, { rootMargin: '600px 0px' }) : null;
+  function adUnit(place) {
+    if (!adOn(place)) return null;
+    var box = el('aside', 'cm-auto cm-auto-' + place), ins = el('ins', 'adsbygoogle'); box.setAttribute('aria-label', 'Advertisement');
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', ds.adClient); ins.setAttribute('data-ad-slot', ds.adSlot);
+    ins.setAttribute('data-ad-format', AD_FORMAT[place] || 'auto'); ins.setAttribute('data-full-width-responsive', place === 'right' ? 'false' : 'true');
+    box.appendChild(ins); if (adWatch) adWatch.observe(ins); else setTimeout(function () { adFill(ins); }, 0);
+    return box;
+  }
+  function adAfter(place, node) { var a = node && adUnit(place); if (a) node.insertAdjacentElement('afterend', a); return a; }
+  /* header and footer: beside their own boxes, on every page with content */
+  ['header', 'footer'].forEach(function (p) { var s = $('#' + AD_BOX[p]); adAfter(p, s && s.closest('.cm-ad')); });
+  /* inside a post: after every Nth real paragraph, never beside code and never close to the end */
+  function adsInPost(body) {
+    var every = adNumber('adEveryParagraphs', 6, 3, 30), max = adNumber('adMaxInPost', 3, 0, 6), done = 0, since = 0;
+    if (!max || !adOn('post-middle')) return;
+    var busy = function (n) { return n && /cm-win|cm-mermaid|cm-pinfo|cm-callout|cm-auto|cm-ad/.test(n.className || ''); };
+    var ps = $$(':scope > p, :scope > div, :scope > ul, :scope > ol', body).filter(function (p) { return !busy(p) && p.textContent.trim().length > 60; });
+    ps.slice(0, -2).forEach(function (p) {
+      since++; if (since < every || done >= max || busy(p.nextElementSibling) || busy(p.previousElementSibling)) return;
+      if (adAfter('post-middle', p)) { done++; since = 0; }
+    });
+  }
 
   /* =====================================================================
      SEO: per-page title/description/robots/Open Graph/Twitter, JSON-LD
@@ -3831,7 +3996,14 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var wrap = el('div', 'cm-content'), head = el('div', 'cm-listing-head'); head.appendChild(el('h1', '', title)); wrap.appendChild(head);
       var panel = el('section', 'cm-panel'), grid = el('div', 'cm-grid'); panel.appendChild(el('h2', 'cm-sr', 'Articles')); panel.appendChild(grid); wrap.appendChild(panel);
       if (!ents.length) { seoPage({ title: title, noindex: true }); var np = el('p', 'cm-muted', 'No posts found.'); np.style.padding = '40px'; grid.appendChild(np); setContent(wrap); fillCats(); return; }
-      ents.forEach(function (e) { grid.appendChild(cardFromEntry(e)); });
+      var per = Math.max(1, parseInt(CFG.cardsPerRow, 10) || 3), step = Math.ceil(adNumber('adEveryCards', 6, 3, 12) / per) * per, listBox = $('.cm-ad-list'), ads = 0;
+      ents.forEach(function (e, i) {
+        if (i && i % step === 0 && ents.length - i > 1 && ads < 2) {
+          var la = !ads && adHasGadget('list') ? listBox : adUnit('list');
+          if (la) { ads++; panel.appendChild(la); grid = el('div', 'cm-grid'); panel.appendChild(grid); }
+        }
+        grid.appendChild(cardFromEntry(e));
+      });
       seoList(title, ents, page, /^\/search\/label\//.test(path));
       var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0, pager = el('nav', 'cm-pager'); pager.setAttribute('aria-label', 'Pagination');
       var base = location.pathname + location.search.replace(/[?&]page=\d+/, '').replace(/^&/, '?'), sep = base.indexOf('?') < 0 ? '?' : '&';
@@ -3892,7 +4064,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
         var bq = el('blockquote', '', '[!SECURITY] ' + ds.secNotice), pi = body.querySelector('.cm-pinfo');
         if (pi) pi.after(bq); else body.insertBefore(bq, body.firstChild);
       }
-      var ae = $('.cm-ad-end'); if (ae) art.appendChild(ae);
+      var ae = $('.cm-ad-end'); if (ae) art.appendChild(ae); var ae2 = adUnit('post-end'); if (ae2) art.appendChild(ae2);
       if (cats.length) { var tg2 = el('div', 'cm-tags'); cats.forEach(function (c) { var a = el('a', '', c); a.href = '/search/label/' + encodeURIComponent(c); a.rel = 'tag'; tg2.appendChild(a); }); art.appendChild(tg2); }
       art.appendChild(authorBox(an));
       var cnb = connectBlock('post'); if (cnb) art.appendChild(cnb);
@@ -3961,6 +4133,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     }
     enhanceBody(body);
     var pa1 = $('.cm-ad-pa1'); if (pa1 && body) body.insertAdjacentElement('beforebegin', pa1);
+    var top1 = body && adUnit('post-top'); if (top1) body.insertAdjacentElement('beforebegin', top1);
     if (hero && body) {
       var first = body.querySelector('img'), key = function (u) { return (u || '').replace(/\/(?:s|w|h)\d+[^/]*\//, '/').replace(/=.*$/, ''); };
       if (first && key(first.src) === key(hero.src)) { (first.closest('.separator') || first.closest('a') || first).remove(); }
@@ -3995,6 +4168,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       if (pick) pick.insertAdjacentElement('afterend', adIn);
     }
 
+    if (body) adsInPost(body);
     var u = encodeURIComponent(location.href.split('#')[0]), tt = encodeURIComponent(($('.cm-title') || {}).textContent || '');
     var NETS = [['X', 'x', 'https://twitter.com/intent/tweet?url=' + u + '&text=' + tt], ['Facebook', 'facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u], ['LinkedIn', 'linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u], ['Telegram', 'telegram', 'https://t.me/share/url?url=' + u + '&text=' + tt]];
     $$('.cm-share').forEach(function (share) {
@@ -4157,7 +4331,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   if (isItem) renderItem();
   else if (B.classList.contains('pt-error_page')) renderNotFound();
   else if (isStatic) renderStatic();
-  else if (isHome && !qs('page') && !location.search) renderHome();
+  else if (isHome && !qs('page') && !/[?&](q|updated-max|max-results|start)=/.test(location.search)) renderHome();
   else renderList();
 })();
 
