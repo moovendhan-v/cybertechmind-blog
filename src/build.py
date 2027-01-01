@@ -92,6 +92,7 @@ VARS = [
   ("communityUrl","Community link Discord or GitHub Discussions (blank = hidden)","string",""),
   ("communityLabel","Community button label","string","Ask in the community"),
   ("followersApi","Followers relay URL (blank = Blogger box)","string",""),
+  ("followersStart","Followers shown until they are counted","string","3"),
  ]),
  ("Newsletter", [
   ("showNewsletter","Show newsletter panel (yes / no)","string","yes"),

@@ -759,35 +759,39 @@
       if (total > MAX) faces.appendChild(el('span', 'cm-join-av cm-join-more', '+' + (total - MAX)));
       cnt.textContent = total + (total === 1 ? ' reader follows' : ' readers follow') + ' this blog';
     }
-    /* no relay: Blogger's own followers box, cropped to "Followers (N)" + one row of avatars and
-       masked into circles (its layout: 14px title, 32px photos every 38px from y=20, 8 per row at 320px) */
-    function frame() {
-      var cs = getComputedStyle(d.documentElement), t = cs.getPropertyValue('--muted').trim() || '#9aa3b2', a = cs.getPropertyValue('--accent').trim() || '#6728FF';
-      var c = btoa('\x3a' + String.fromCharCode(t.length) + t + '\x42' + String.fromCharCode(a.length) + a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      var crop = el('div', 'cm-join-crop'), f = el('iframe', 'cm-join-frame'); f.title = 'Followers'; f.width = 320; f.height = 120; f.scrolling = 'no';
-      f.src = 'https://www.blogger.com/followers/frame/' + id + '?colors=' + c + '&pageSize=21&hl=en&origin=' + encodeURIComponent(location.origin);
-      f.onload = function () { sec.classList.add('is-ready'); };
-      crop.appendChild(f); faces.textContent = ''; cnt.textContent = ''; faces.appendChild(crop); sec.classList.add('is-frame');
-    }
-    /* no relay, upgraded: work out the follower count from two frame heights (one avatar per row at 40px
-       wide = 54 + 42n; all in one row at 4000px = 82), then show each avatar in its own cropped frame */
-    var stacked = -1, SLOTS = 6;
+    /* no relay: the faces from Blogger's own followers box, in one frame that is cut to a row of circles
+       (its layout: 32px photos every 38px from y=20, 8 per row at 320px). The row has its final size and place
+       before anything loads, because the number is known: the last count, or "followersStart" in the theme. */
+    var shownN = -1, near = false, SLOTS = 6;
     function frameUrl(size) { return 'https://www.blogger.com/followers/frame/' + id + '?pageSize=' + size + '&hl=en&origin=' + encodeURIComponent(location.origin); }
-    function stack(n) {
-      if (stacked === n) return;
-      stacked = n; sec.classList.remove('is-frame'); faces.textContent = '';
-      try { localStorage.setItem('cmFollowersN', String(n)); } catch (e) {}
-      if (n < 1) { cnt.textContent = 'Be the first to follow this blog'; return; }
-      for (var i = 0; i < Math.min(n, SLOTS); i++) {
-        var a = el('span', 'cm-join-av cm-join-sk'), f = el('iframe', 'cm-join-slot'); a.setAttribute('role', 'listitem');
-        f.title = 'Follower ' + (i + 1); f.width = 320; f.height = 120; f.scrolling = 'no'; f.tabIndex = -1;
-        f.style.left = 'calc(' + (-i * 38) + 'px * var(--s))'; f.src = frameUrl(21);
-        f.onload = (function (s) { return function () { s.classList.remove('cm-join-sk'); }; })(a);
-        a.appendChild(f); faces.appendChild(a);
-      }
-      if (n > SLOTS) faces.appendChild(el('span', 'cm-join-av cm-join-more', '+' + (n - SLOTS)));
-      cnt.textContent = (n >= 100 ? '100+' : n) + (n === 1 ? ' reader follows' : ' readers follow') + ' this blog';
+    function fill() {
+      var row = $('.cm-join-row', faces); if (!near || !row || $('iframe', row)) return;
+      var f = el('iframe', 'cm-join-frame'); f.title = 'Followers'; f.width = 320; f.height = 120; f.scrolling = 'no'; f.tabIndex = -1;
+      f.onload = function () { row.classList.add('on'); }; f.src = frameUrl(21); row.appendChild(f);
     }
+    function stack(n) {
+      if (isNaN(n)) { faces.hidden = true; return; }      /* not known yet: only the title and the button */
+      if (shownN === n) return; shownN = n; faces.textContent = ''; faces.hidden = n < 1;
+      cnt.textContent = n < 1 ? 'Be the first to follow this blog' : (n >= 100 ? '100+' : n) + (n === 1 ? ' reader follows' : ' readers follow') + ' this blog';
+      if (n < 1) return;
+      var row = el('div', 'cm-join-row'); row.style.setProperty('--n', Math.min(n, SLOTS)); faces.appendChild(row); fill();
+    }
+    function frame() {
+      var known = null, at = 0; try { known = localStorage.getItem('cmFollowersN'); at = +localStorage.getItem('cmFollowersAt') || 0; } catch (e) {}
+      stack(/^\d+$/.test(known || '') ? +known : parseInt(ds.followersStart, 10));
+      var go = function () {
+        if (near) return; near = true; fill();
+        if (Date.now() - at < 864e5) return;      /* counting again once a day is enough */
+        if (window.gapi && gapi.load) return probe();
+        var gs = el('script'); gs.src = 'https://apis.google.com/js/platform.js'; gs.async = true; gs.onload = probe; d.head.appendChild(gs);
+      };
+      if (!window.IntersectionObserver) return go();
+      var io = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '1200px 0px' });
+      /* not before the page has its content: until then this section is still near the top */
+      var begin = function () { if (begin) { begin = null; window.removeEventListener('scroll', start); io.observe(sec); } }, start = function () { if (begin) begin(); };
+      setTimeout(start, 3000); window.addEventListener('scroll', start, { passive: true });
+    }
+    /* the number comes from two frame heights: one face per row at 40px wide = 54 + 42n, all in one row at 4000px = 82 */
     function probe() {
       if (!(window.gapi && gapi.load)) return;
       gapi.load('gapi.iframes', function () {
@@ -801,23 +805,16 @@
               hs[w] = parseFloat(o.height); if (!(40 in hs && 4000 in hs)) return;
               var x = (hs[40] - hs[4000] + 28) / 42, n = Math.round(x);
               frs.forEach(function (f) { try { f.close(); } catch (e) {} }); $$('.cm-join-probe', sec).forEach(function (h) { h.remove(); });
-              if (isFinite(x) && Math.abs(x - n) < 0.25 && n >= 0 && n <= 100) stack(n);
+              if (!(isFinite(x) && Math.abs(x - n) < 0.25 && n >= 0 && n <= 100)) return;
+              try { localStorage.setItem('cmFollowersN', String(n)); localStorage.setItem('cmFollowersAt', String(Date.now())); } catch (e) {}
+              stack(n);
             } }
           });
           frs.push(fr);
         });
       });
     }
-    if (!api) {
-      /* placeholders until the count is known (or the remembered count, instantly); Blogger's box only if counting fails */
-      var known = null; try { known = localStorage.getItem('cmFollowersN'); } catch (e) {}
-      if (known !== null && /^\d+$/.test(known)) stack(+known);
-      setTimeout(function () { if (stacked < 0) frame(); }, 6000);
-      new MutationObserver(function () { if (stacked < 0 && sec.classList.contains('is-frame')) frame(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      if (window.gapi && gapi.load) probe();
-      else { var gs = el('script'); gs.src = 'https://apis.google.com/js/platform.js'; gs.async = true; gs.onload = probe; gs.onerror = function () { if (stacked < 0) frame(); }; d.head.appendChild(gs); }
-      return;
-    }
+    if (!api) return frame();
     var cb = 'cmFollowers' + Date.now(), s = el('script');
     window[cb] = function (o) { done = true; try { delete window[cb]; } catch (e) {} s.remove(); render(o); };
     s.onerror = function () { if (!done) { done = true; frame(); } };

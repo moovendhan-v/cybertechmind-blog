@@ -134,6 +134,7 @@
 <Variable name="communityUrl" description="Community link Discord or GitHub Discussions blank hidden" type="string" default="" value=""/>
 <Variable name="communityLabel" description="Community button label" type="string" default="Ask in the community" value="Ask in the community"/>
 <Variable name="followersApi" description="Followers relay URL blank Blogger box" type="string" default="" value=""/>
+<Variable name="followersStart" description="Followers shown until they are counted" type="string" default="3" value="3"/>
 </Group>
 <Group description="Newsletter">
 <Variable name="showNewsletter" description="Show newsletter panel yes no" type="string" default="yes" value="yes"/>
@@ -564,19 +565,16 @@ body.is-home .cm-home-only{display:block}
 .cm-join-count:empty{display:none}
 .cm-join-btn{display:inline-flex;align-items:center;justify-content:center;min-width:160px;padding:10px 28px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1rem;text-decoration:none;transition:filter .15s,transform .15s}
 .cm-join-btn:hover{filter:brightness(1.1);transform:translateY(-1px);color:var(--on-accent)}
-.cm-join.is-frame .cm-join-faces{padding:0}
-/* Blogger box scaled 1.5x: title band (21px) + avatar row (48px circles every 57px), 6 shown */
-.cm-join-crop{position:relative;width:333px;max-width:100%;height:78px;overflow:hidden;opacity:0;transition:opacity .3s;
-  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 22px no-repeat,radial-gradient(circle at 24px 24px,#000 23.5px,transparent 24px) 0 30px/57px 48px repeat-x;
-  mask:linear-gradient(#000,#000) 0 0/100% 22px no-repeat,radial-gradient(circle at 24px 24px,#000 23.5px,transparent 24px) 0 30px/57px 48px repeat-x}
-.cm-join.is-ready .cm-join-crop{opacity:1}
-.cm-join-frame{position:absolute;top:0;left:0;width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(1.5);transform-origin:0 0}
-/* fallback stack: each avatar is a Blogger frame scaled --s (32px photo -> 58px, 46px on phones) and cropped to one photo */
-.cm-join-faces{--s:1.8125}
-.cm-join-slot{position:absolute;top:calc(-20px * var(--s));width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+/* one Blogger frame, cut to circles: 64px faces every 76px (phones 48px every 57px); grey circles until it is there */
+.cm-join-faces:has(.cm-join-row){padding:0}
+.cm-join-faces[hidden]{display:none}
+.cm-join-row{--s:2;position:relative;width:calc((var(--n)*38px - 6px)*var(--s));height:calc(32px*var(--s));overflow:hidden;background:color-mix(in srgb,var(--text) 12%,var(--panel));
+--c:radial-gradient(circle at calc(16px*var(--s)) 50%,#000 calc(16px*var(--s) - .5px),transparent calc(16px*var(--s))) 0 0/calc(38px*var(--s)) 100% repeat-x;-webkit-mask:var(--c);mask:var(--c)}
+.cm-join-frame{position:absolute;top:calc(-20px*var(--s));left:0;width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .3s}
+.cm-join-row.on .cm-join-frame{opacity:1}
 .cm-join-probe{position:absolute;left:-10000px;top:0;height:0;overflow:hidden;visibility:hidden}
 .cm-join{position:relative}
-@media (max-width:600px){.cm-join{min-height:190px;padding:24px 16px}.cm-join-av{flex-basis:52px;width:52px;height:52px;margin-left:-14px}.cm-join-faces{--s:1.4375}}
+@media (max-width:600px){.cm-join{min-height:190px;padding:24px 16px}.cm-join-av{flex-basis:52px;width:52px;height:52px;margin-left:-14px}.cm-join-row{--s:1.5}}
 @media (prefers-reduced-motion:reduce){.cm-join-sk{animation:none}.cm-join-av,.cm-join-btn{transition:none}}
 .cm-pfe:not(:has(.widget)){display:none}
 .cm-pfe{margin-top:30px}
@@ -1598,7 +1596,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   </b:if>
 </head>
 
-<body expr:class='(data:view.isPage ? &quot;pt-static_page&quot; : (data:view.isSingleItem ? &quot;pt-item&quot; : (data:view.isError ? &quot;pt-error_page&quot; : &quot;pt-index&quot;))) + (data:view.isHomepage ? &quot; is-home&quot; : &quot;&quot;)' expr:data-brand='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title' expr:data-cat-count='data:skin.vars.catCount' expr:data-cat-exclude='data:skin.vars.catExclude' expr:data-cat-posts='data:skin.vars.catPosts' expr:data-ad-para='data:skin.vars.adParagraph' expr:data-toc='data:skin.vars.showToc' expr:data-sb-default='data:skin.vars.sidebarDefault' expr:data-show-footer='data:skin.vars.showFooter' expr:data-show-lsb='data:skin.vars.showLeftSidebar' expr:data-show-rrail='data:skin.vars.showRightRail' expr:data-show-subnav='data:skin.vars.showHeaderCategories' expr:data-link-previews='data:skin.vars.linkPreviews' expr:data-hero-sub='data:skin.vars.heroSub' expr:data-hero-title='data:skin.vars.heroTitle' expr:data-news-action='data:skin.vars.newsletterAction' expr:data-news-text='data:skin.vars.newsletterText' expr:data-news-title='data:skin.vars.newsletterTitle' expr:data-show-hero='data:skin.vars.showHero' expr:data-show-news='data:skin.vars.showNewsletter' expr:data-author-banner='data:skin.vars.authorBanner' expr:data-author-banner-link='data:skin.vars.authorBannerLink' expr:data-show-banner-home='data:skin.vars.showBannerHome' expr:data-author-bio='data:skin.vars.authorBio' expr:data-author-image='data:skin.vars.authorImage' expr:data-author-name='data:skin.vars.authorName' expr:data-author-role='data:skin.vars.authorRole' expr:data-author-url='data:skin.vars.authorUrl' expr:data-community-label='data:skin.vars.communityLabel' expr:data-community-url='data:skin.vars.communityUrl' expr:data-sec-notice='data:skin.vars.securityNotice' expr:data-show-sec='data:skin.vars.showSecurityNotice' expr:data-code-default='data:skin.vars.codeDefault' expr:data-code-lines='data:skin.vars.codeLines' expr:data-subtitle='data:skin.vars.showSubtitle' expr:data-hero-image='data:skin.vars.showHeroImage' expr:data-ga='data:skin.vars.gaId' expr:data-twitter='data:skin.vars.twitter' expr:data-author-same-as='data:skin.vars.authorSameAs' expr:data-locale='data:skin.vars.locale' expr:data-show-connect='data:skin.vars.showConnect' expr:data-connect-places='data:skin.vars.connectPlaces' expr:data-connect-title='data:skin.vars.connectTitle' expr:data-connect-text='data:skin.vars.connectText' expr:data-discord-url='data:skin.vars.discordUrl' expr:data-telegram-url='data:skin.vars.telegramUrl' expr:data-whatsapp-url='data:skin.vars.whatsappUrl' expr:data-slack-url='data:skin.vars.slackUrl' expr:data-reddit-url='data:skin.vars.redditUrl' expr:data-custom-channel-url='data:skin.vars.customChannelUrl' expr:data-custom-channel-label='data:skin.vars.customChannelLabel' expr:data-logo-shape='data:skin.vars.logoShape' expr:data-share-image='data:skin.vars.shareImage' expr:data-logo='data:skin.vars.logoImage' expr:data-followers-api='data:skin.vars.followersApi'>
+<body expr:class='(data:view.isPage ? &quot;pt-static_page&quot; : (data:view.isSingleItem ? &quot;pt-item&quot; : (data:view.isError ? &quot;pt-error_page&quot; : &quot;pt-index&quot;))) + (data:view.isHomepage ? &quot; is-home&quot; : &quot;&quot;)' expr:data-brand='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title' expr:data-cat-count='data:skin.vars.catCount' expr:data-cat-exclude='data:skin.vars.catExclude' expr:data-cat-posts='data:skin.vars.catPosts' expr:data-ad-para='data:skin.vars.adParagraph' expr:data-toc='data:skin.vars.showToc' expr:data-sb-default='data:skin.vars.sidebarDefault' expr:data-show-footer='data:skin.vars.showFooter' expr:data-show-lsb='data:skin.vars.showLeftSidebar' expr:data-show-rrail='data:skin.vars.showRightRail' expr:data-show-subnav='data:skin.vars.showHeaderCategories' expr:data-link-previews='data:skin.vars.linkPreviews' expr:data-hero-sub='data:skin.vars.heroSub' expr:data-hero-title='data:skin.vars.heroTitle' expr:data-news-action='data:skin.vars.newsletterAction' expr:data-news-text='data:skin.vars.newsletterText' expr:data-news-title='data:skin.vars.newsletterTitle' expr:data-show-hero='data:skin.vars.showHero' expr:data-show-news='data:skin.vars.showNewsletter' expr:data-author-banner='data:skin.vars.authorBanner' expr:data-author-banner-link='data:skin.vars.authorBannerLink' expr:data-show-banner-home='data:skin.vars.showBannerHome' expr:data-author-bio='data:skin.vars.authorBio' expr:data-author-image='data:skin.vars.authorImage' expr:data-author-name='data:skin.vars.authorName' expr:data-author-role='data:skin.vars.authorRole' expr:data-author-url='data:skin.vars.authorUrl' expr:data-community-label='data:skin.vars.communityLabel' expr:data-community-url='data:skin.vars.communityUrl' expr:data-sec-notice='data:skin.vars.securityNotice' expr:data-show-sec='data:skin.vars.showSecurityNotice' expr:data-code-default='data:skin.vars.codeDefault' expr:data-code-lines='data:skin.vars.codeLines' expr:data-subtitle='data:skin.vars.showSubtitle' expr:data-hero-image='data:skin.vars.showHeroImage' expr:data-ga='data:skin.vars.gaId' expr:data-twitter='data:skin.vars.twitter' expr:data-author-same-as='data:skin.vars.authorSameAs' expr:data-locale='data:skin.vars.locale' expr:data-show-connect='data:skin.vars.showConnect' expr:data-connect-places='data:skin.vars.connectPlaces' expr:data-connect-title='data:skin.vars.connectTitle' expr:data-connect-text='data:skin.vars.connectText' expr:data-discord-url='data:skin.vars.discordUrl' expr:data-telegram-url='data:skin.vars.telegramUrl' expr:data-whatsapp-url='data:skin.vars.whatsappUrl' expr:data-slack-url='data:skin.vars.slackUrl' expr:data-reddit-url='data:skin.vars.redditUrl' expr:data-custom-channel-url='data:skin.vars.customChannelUrl' expr:data-custom-channel-label='data:skin.vars.customChannelLabel' expr:data-logo-shape='data:skin.vars.logoShape' expr:data-share-image='data:skin.vars.shareImage' expr:data-logo='data:skin.vars.logoImage' expr:data-followers-api='data:skin.vars.followersApi' expr:data-followers-start='data:skin.vars.followersStart'>
   <a class='cm-skip' href='#cm-main'>Skip to content</a>
   <!-- THEME OPTIONS: paste or edit the JSON in the gadget below (Layout page). See README-CUSTOMISE.md for every key. -->
   <div class='cm-opts cm-lay'>
@@ -2044,7 +2042,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   <section class='cm-join cm-lay' expr:data-blog='data:blog.blogId' id='cm-join'>
     <div class='cm-join-in'>
       <h2 class='cm-join-t'>Join our community</h2>
-      <div aria-label='Followers' class='cm-join-faces' role='list'><span class='cm-join-av cm-join-sk'/><span class='cm-join-av cm-join-sk'/><span class='cm-join-av cm-join-sk'/><span class='cm-join-av cm-join-sk'/><span class='cm-join-av cm-join-sk'/><span class='cm-join-av cm-join-sk'/></div>
+      <div aria-label='Followers' class='cm-join-faces' role='list'></div>
       <p class='cm-join-count'/>
       <a class='cm-join-btn' expr:href='&quot;https://www.blogger.com/follow-blog.g?blogID=&quot; + data:blog.blogId' rel='nofollow noopener' target='_blank'>Follow</a>
     </div>
@@ -4261,35 +4259,39 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       if (total > MAX) faces.appendChild(el('span', 'cm-join-av cm-join-more', '+' + (total - MAX)));
       cnt.textContent = total + (total === 1 ? ' reader follows' : ' readers follow') + ' this blog';
     }
-    /* no relay: Blogger's own followers box, cropped to "Followers (N)" + one row of avatars and
-       masked into circles (its layout: 14px title, 32px photos every 38px from y=20, 8 per row at 320px) */
-    function frame() {
-      var cs = getComputedStyle(d.documentElement), t = cs.getPropertyValue('--muted').trim() || '#9aa3b2', a = cs.getPropertyValue('--accent').trim() || '#6728FF';
-      var c = btoa('\x3a' + String.fromCharCode(t.length) + t + '\x42' + String.fromCharCode(a.length) + a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      var crop = el('div', 'cm-join-crop'), f = el('iframe', 'cm-join-frame'); f.title = 'Followers'; f.width = 320; f.height = 120; f.scrolling = 'no';
-      f.src = 'https://www.blogger.com/followers/frame/' + id + '?colors=' + c + '&pageSize=21&hl=en&origin=' + encodeURIComponent(location.origin);
-      f.onload = function () { sec.classList.add('is-ready'); };
-      crop.appendChild(f); faces.textContent = ''; cnt.textContent = ''; faces.appendChild(crop); sec.classList.add('is-frame');
-    }
-    /* no relay, upgraded: work out the follower count from two frame heights (one avatar per row at 40px
-       wide = 54 + 42n; all in one row at 4000px = 82), then show each avatar in its own cropped frame */
-    var stacked = -1, SLOTS = 6;
+    /* no relay: the faces from Blogger's own followers box, in one frame that is cut to a row of circles
+       (its layout: 32px photos every 38px from y=20, 8 per row at 320px). The row has its final size and place
+       before anything loads, because the number is known: the last count, or "followersStart" in the theme. */
+    var shownN = -1, near = false, SLOTS = 6;
     function frameUrl(size) { return 'https://www.blogger.com/followers/frame/' + id + '?pageSize=' + size + '&hl=en&origin=' + encodeURIComponent(location.origin); }
-    function stack(n) {
-      if (stacked === n) return;
-      stacked = n; sec.classList.remove('is-frame'); faces.textContent = '';
-      try { localStorage.setItem('cmFollowersN', String(n)); } catch (e) {}
-      if (n < 1) { cnt.textContent = 'Be the first to follow this blog'; return; }
-      for (var i = 0; i < Math.min(n, SLOTS); i++) {
-        var a = el('span', 'cm-join-av cm-join-sk'), f = el('iframe', 'cm-join-slot'); a.setAttribute('role', 'listitem');
-        f.title = 'Follower ' + (i + 1); f.width = 320; f.height = 120; f.scrolling = 'no'; f.tabIndex = -1;
-        f.style.left = 'calc(' + (-i * 38) + 'px * var(--s))'; f.src = frameUrl(21);
-        f.onload = (function (s) { return function () { s.classList.remove('cm-join-sk'); }; })(a);
-        a.appendChild(f); faces.appendChild(a);
-      }
-      if (n > SLOTS) faces.appendChild(el('span', 'cm-join-av cm-join-more', '+' + (n - SLOTS)));
-      cnt.textContent = (n >= 100 ? '100+' : n) + (n === 1 ? ' reader follows' : ' readers follow') + ' this blog';
+    function fill() {
+      var row = $('.cm-join-row', faces); if (!near || !row || $('iframe', row)) return;
+      var f = el('iframe', 'cm-join-frame'); f.title = 'Followers'; f.width = 320; f.height = 120; f.scrolling = 'no'; f.tabIndex = -1;
+      f.onload = function () { row.classList.add('on'); }; f.src = frameUrl(21); row.appendChild(f);
     }
+    function stack(n) {
+      if (isNaN(n)) { faces.hidden = true; return; }      /* not known yet: only the title and the button */
+      if (shownN === n) return; shownN = n; faces.textContent = ''; faces.hidden = n < 1;
+      cnt.textContent = n < 1 ? 'Be the first to follow this blog' : (n >= 100 ? '100+' : n) + (n === 1 ? ' reader follows' : ' readers follow') + ' this blog';
+      if (n < 1) return;
+      var row = el('div', 'cm-join-row'); row.style.setProperty('--n', Math.min(n, SLOTS)); faces.appendChild(row); fill();
+    }
+    function frame() {
+      var known = null, at = 0; try { known = localStorage.getItem('cmFollowersN'); at = +localStorage.getItem('cmFollowersAt') || 0; } catch (e) {}
+      stack(/^\d+$/.test(known || '') ? +known : parseInt(ds.followersStart, 10));
+      var go = function () {
+        if (near) return; near = true; fill();
+        if (Date.now() - at < 864e5) return;      /* counting again once a day is enough */
+        if (window.gapi && gapi.load) return probe();
+        var gs = el('script'); gs.src = 'https://apis.google.com/js/platform.js'; gs.async = true; gs.onload = probe; d.head.appendChild(gs);
+      };
+      if (!window.IntersectionObserver) return go();
+      var io = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '1200px 0px' });
+      /* not before the page has its content: until then this section is still near the top */
+      var begin = function () { if (begin) { begin = null; window.removeEventListener('scroll', start); io.observe(sec); } }, start = function () { if (begin) begin(); };
+      setTimeout(start, 3000); window.addEventListener('scroll', start, { passive: true });
+    }
+    /* the number comes from two frame heights: one face per row at 40px wide = 54 + 42n, all in one row at 4000px = 82 */
     function probe() {
       if (!(window.gapi && gapi.load)) return;
       gapi.load('gapi.iframes', function () {
@@ -4303,23 +4305,16 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
               hs[w] = parseFloat(o.height); if (!(40 in hs && 4000 in hs)) return;
               var x = (hs[40] - hs[4000] + 28) / 42, n = Math.round(x);
               frs.forEach(function (f) { try { f.close(); } catch (e) {} }); $$('.cm-join-probe', sec).forEach(function (h) { h.remove(); });
-              if (isFinite(x) && Math.abs(x - n) < 0.25 && n >= 0 && n <= 100) stack(n);
+              if (!(isFinite(x) && Math.abs(x - n) < 0.25 && n >= 0 && n <= 100)) return;
+              try { localStorage.setItem('cmFollowersN', String(n)); localStorage.setItem('cmFollowersAt', String(Date.now())); } catch (e) {}
+              stack(n);
             } }
           });
           frs.push(fr);
         });
       });
     }
-    if (!api) {
-      /* placeholders until the count is known (or the remembered count, instantly); Blogger's box only if counting fails */
-      var known = null; try { known = localStorage.getItem('cmFollowersN'); } catch (e) {}
-      if (known !== null && /^\d+$/.test(known)) stack(+known);
-      setTimeout(function () { if (stacked < 0) frame(); }, 6000);
-      new MutationObserver(function () { if (stacked < 0 && sec.classList.contains('is-frame')) frame(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      if (window.gapi && gapi.load) probe();
-      else { var gs = el('script'); gs.src = 'https://apis.google.com/js/platform.js'; gs.async = true; gs.onload = probe; gs.onerror = function () { if (stacked < 0) frame(); }; d.head.appendChild(gs); }
-      return;
-    }
+    if (!api) return frame();
     var cb = 'cmFollowers' + Date.now(), s = el('script');
     window[cb] = function (o) { done = true; try { delete window[cb]; } catch (e) {} s.remove(); render(o); };
     s.onerror = function () { if (!done) { done = true; frame(); } };
