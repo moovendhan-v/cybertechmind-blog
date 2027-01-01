@@ -122,7 +122,7 @@
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (x) {
         var n = x.target;
-        if (!x.isIntersecting) { if (x.boundingClientRect.top > 0) n.classList.add('cm-glide'); else { io.unobserve(n); n.classList.remove('cm-glide'); } return; }
+        if (!x.isIntersecting) { if (x.boundingClientRect.top > innerHeight) n.classList.add('cm-glide'); else { io.unobserve(n); n.classList.remove('cm-glide'); } return; }
         io.unobserve(n); if (!n.classList.contains('cm-glide')) return;
         n.classList.add('in'); setTimeout(function () { n.classList.remove('cm-glide', 'in'); }, 1100);
       });

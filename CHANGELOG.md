@@ -68,3 +68,4 @@
 - Fonts of Md2Magic (Archivo, Geist, Geist Mono) and its darker background. The home page has the portrait and the guide lines of the profile site (`heroImage` in `cm-config-brand`; blank = no portrait), and glides under the mouse wheel (`smoothScroll`).
 - Calm articles (`"postColumns": "calm"`): a centred column with larger text, only the table of contents beside it, the share buttons at the end, and a menu that leaves while reading.
 - Calm articles use the whole page: the table of contents is now a few small lines at the left edge, and opens when pointed at.
+- Topic, search and "all articles" pages use the whole page with large cards (`"listColumns": "full"`), and pages such as About look like the articles (`"pageColumns": "calm"`).

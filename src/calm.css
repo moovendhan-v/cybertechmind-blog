@@ -62,3 +62,21 @@ html.calm{scroll-padding-top:84px}
   html.calm .cm-byline .cm-tools{align-self:stretch}
   html.calm .cm-rd-pop{left:0;width:calc(100% - 10px);min-width:0;max-width:340px}
 }
+
+/* =====================================================================
+   FULL LISTS ("listColumns": "full"): topics, search results and all articles
+   as large cards with whole pictures, without side columns
+   ===================================================================== */
+html.listfull .cm-rail-r{display:none!important}
+html.listfull .cm-content{width:100%;max-width:1240px;margin:0 auto}
+html.listfull .cm-listing-head h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.03em}
+html.listfull .cm-listing-head{margin:0 0 34px;padding:0}
+html.listfull .cm-llist .cm-lgrid+.cm-ad,html.listfull .cm-llist .cm-ad+.cm-lgrid{margin-top:38px}
+html.listfull .cm-pager{margin:52px 0 30px}
+@media (min-width:1241px){
+  html.listfull .cm-shell{display:block;padding-top:44px}
+  html.listfull .cm-rail-l,html.listfull [data-act="sidebar"]{display:none!important}
+}
+@media (max-width:720px){html.listfull .cm-listing-head{margin-bottom:22px}}
+/* the footer waits below the first screen until the page is filled */
+.cm-content.cm-loading{min-height:100vh}
