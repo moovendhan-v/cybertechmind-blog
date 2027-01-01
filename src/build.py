@@ -9,9 +9,9 @@ VARS = [
  ("Brand", [
   ("brandName","Site name (blank = use the Blogger blog title automatically)","string",""),
   ("tagline","Tagline (brand panel)","string","Practical guides on apps, Android, security and technology."),
-  ("logoImage","Logo image URL (blank = text logo)","string","https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&w=128&q=75"),
+  ("logoImage","Logo image URL (blank = text logo)","string","https://profile.cybertechmind.com/apple-touch-icon.png"),
   ("logoShape","Logo shape round or square","string","round"),
-  ("faviconUrl","Favicon URL png or ico (blank = Blogger default)","string","https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&w=64&q=75"),
+  ("faviconUrl","Favicon URL png or ico (blank = Blogger default)","string","https://profile.cybertechmind.com/favicon-32x32.png"),
   ("footerText","Footer text","string","All rights reserved."),
   ("contactUrl","Contact button URL","string","https://profile.cybertechmind.com"),
   ("contactLabel","Contact button label","string","Contact us"),

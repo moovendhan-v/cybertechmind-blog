@@ -70,11 +70,13 @@
       var c = store.get(key);
       if (c) { try { var o = JSON.parse(c); if (o && o.t && Date.now() - o.t < 300000) return cb(o.v); } catch (e) {} }
     }
-    fetch(fresh ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { if (!fresh) store.set(key, JSON.stringify({ t: Date.now(), v: j })); cb(j); }).catch(function () { cb(null); });
+    var pre = !fresh && window.cmPre && window.cmPre.u === url ? window.cmPre.r : null; if (pre) window.cmPre = null;
+    (pre || fetch(fresh ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url)).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { if (!fresh) store.set(key, JSON.stringify({ t: Date.now(), v: j })); cb(j); }).catch(function () { cb(null); });
   }
   function entryUrl(e) { var l = (e.link || []).filter(function (x) { return x.rel === 'alternate'; })[0]; return l ? l.href : ''; }
 
   /* ---------- Header, theme, search, menu ---------- */
+  $$('.cm-logo img').forEach(function (i) { function gone() { i.style.display = 'none'; } if (i.complete && !i.naturalWidth) gone(); else i.addEventListener('error', gone); });
   var header = $('#cm-header'), nav = $('#cm-nav'), root = d.documentElement;
   var wide = window.matchMedia('(min-width: 1241px)'), condensed = false;
   function onScroll() {
@@ -436,7 +438,7 @@
   }
   function bigFromEntry(e) {
     var url = entryUrl(e), c = el('article', 'cm-big');
-    var a = el('a', 'cm-img'); a.href = url; a.tabIndex = -1;
+    var a = el('a', 'cm-img'); a.href = url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');
     var th = thumbOf(e);
     if (th) { var im = el('img'); im.src = bigImg(th, 1000, 560); im.alt = ''; im.width = 1000; im.height = 560; a.appendChild(im); } else a.appendChild(el('div', 'cm-noimg'));
     var h = el('h2'), ha = el('a', '', e.title.$t); ha.href = url; h.appendChild(ha);
@@ -485,7 +487,7 @@
     getJSON(url, function (j) {
       var ents = (j && j.feed && j.feed.entry) || [];
       var wrap = el('div', 'cm-content'), head = el('div', 'cm-listing-head'); head.appendChild(el('h1', '', title)); wrap.appendChild(head);
-      var panel = el('section', 'cm-panel'), grid = el('div', 'cm-grid'); panel.appendChild(grid); wrap.appendChild(panel);
+      var panel = el('section', 'cm-panel'), grid = el('div', 'cm-grid'); panel.appendChild(el('h2', 'cm-sr', 'Articles')); panel.appendChild(grid); wrap.appendChild(panel);
       if (!ents.length) { seoPage({ title: title, noindex: true }); var np = el('p', 'cm-muted', 'No posts found.'); np.style.padding = '40px'; grid.appendChild(np); setContent(wrap); fillCats(); return; }
       ents.forEach(function (e) { grid.appendChild(cardFromEntry(e)); });
       seoList(title, ents, page, /^\/search\/label\//.test(path));

@@ -32,3 +32,9 @@
 - Static pages (About, Privacy, Disclaimer) no longer load forever: Blogger calls a page a "single item" too, so the theme looked for it among the posts.
 - Menu and footer links go to pages that exist; social icons go to the real profiles.
 - One h1 per page, full titles, author name and profiles in the structured data, ProfilePage data on the About page.
+
+## Logo, speed and readability
+- Logo and icon use a picture that exists; a logo that fails to load is hidden.
+- The font no longer holds back the first paint, and the post is requested while the page still arrives.
+- Links on dark are lighter (new `--link` colour), the page names its language, and the code window buttons have more room.
+- Gadget areas have no `maxwidgets` any more, and a hidden check gadget shows whether Blogger prints gadgets.
