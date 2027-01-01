@@ -35,8 +35,7 @@
     if (heroNode) return heroNode;
     var pic = ds.heroImage || '', box = heroNode = el('section', 'cm-land' + (pic ? ' pic' : '')), s = el('div', 'cm-land-tx');
     if (pic) {
-      var im = el('img', 'cm-land-pic'); im.alt = ''; im.width = 1100; im.height = 681; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
-      if (/-1100\.webp$/.test(pic)) { im.sizes = '(min-width:1000px) 800px, 100vw'; im.srcset = pic.replace('-1100.', '-700.') + ' 700w, ' + pic + ' 1100w'; }
+      var im = el('img', 'cm-land-pic'); im.alt = ''; im.width = 600; im.height = 600; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
       im.src = pic; box.appendChild(im);
     }
     box.appendChild(s);
