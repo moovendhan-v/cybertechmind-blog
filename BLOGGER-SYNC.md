@@ -44,9 +44,11 @@ Your text. **Bold**, lists, tables and code blocks all work.
 - A file with a real key, a missing picture or no title is skipped with a message. The other files still go through.
 - Blogger has no way to set the **Search description** from outside. Paste it in Blogger yourself.
 
-## Connect an old post
+## Posts that were already on the blog
 
-Copy its text into a new file and add its address. From then on the file replaces the whole post.
+They were copied into `content/` on January 1, 2027. Each has an `imported:` line: as long as you do not edit the file, the blog keeps its original. After your first edit, the file replaces the whole post. Leave the `imported:` and `url:` lines as they are.
+
+To connect a post that you wrote in Blogger later, copy its text into a new file and add its address:
 
 ```
 ---
