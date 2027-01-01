@@ -1,6 +1,6 @@
 ---
 title: md2slides: How to convert Md to slides turn Markdown into Beautiful Slide Decks Synced to GitHub (Free & Open Source)
-labels: AI Tools, Developer Tools, Free Tools, GitHub, Markdown, Open Source, Presentations, Productivity
+labels: Developer Tools, GitHub, Markdown
 url: /2026/10/markdown-to-slides-github.html
 imported: 0d2bf8601b07d554
 ---
