@@ -31,10 +31,11 @@ Two rules for `src/`: never use `maxwidgets` on a `b:section` and give every `b:
 
 | Setting | Choices |
 | --- | --- |
+| `homeStyle` | `landing` (one headline, big rows with whole pictures) or `classic` (the magazine view before January 2027; set `homeColumns` to `both` too, and add `topics` to `homeOrder`) |
 | `homeColumns`, `listColumns`, `postColumns` | `both`, `left`, `right`, `none`: the side columns on that kind of page (computer only) |
 | `cardStyle` | `cards`, `list` (picture beside the text), `compact` (no pictures) |
 | `cardsPerRow` | `2`, `3`, `4` |
-| `homeOrder` | The blocks of the home page, in your order. Leave a word out to hide that block: `latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics` |
+| `homeOrder` | The blocks of the home page, in your order. Leave a word out to hide that block: `intro, latest, continue, start, ad, author, community, newsletter, series, articles`, and `topics` for panels per topic |
 
 ### Ads (Layout > Theme settings > Ads)
 

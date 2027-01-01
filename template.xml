@@ -1563,6 +1563,73 @@ body.find-open{overflow:hidden}
 @media(max-width:900px){.cm-hsearch{display:none}}
 @media(min-width:901px){#cm-search-open{display:none}}
 
+/* =====================================================================
+   LANDING PAGE (src/landing.js)
+   ===================================================================== */
+.cm-land{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(34px,6vh,76px) 20px clamp(26px,4.5vh,52px);background:radial-gradient(60% 75% at 50% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 72%)}
+.cm-land h1{font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.06;letter-spacing:-.035em;max-width:20ch;text-wrap:balance}
+.cm-land .nb{white-space:nowrap}
+html.landing .cm-rail-r{display:none!important} /* its lists would repeat the posts above */
+.cm-land p{color:var(--muted);font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.55;max-width:600px;text-wrap:balance}
+.cm-land .cm-hero2-act{justify-content:center;margin-top:6px}
+.cm-land .cm-btn{padding:13px 24px}
+.cm-land-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:36px;max-width:820px;margin-top:10px}
+.cm-land-t .cm-chip2{padding:7px 14px;font-size:.88rem}
+.cm-land-h{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.025em}
+.cm-shows,.cm-lmore{max-width:1240px;margin:0 auto}
+.cm-loading>.cm-show{max-width:1240px;margin-left:auto;margin-right:auto}
+
+/* the whole picture, in a frame of one size, so nothing moves while it loads */
+.cm-whole{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--text) 6%,transparent);isolation:isolate}
+.cm-whole img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cm-whole.fill::before{content:"";position:absolute;inset:-30px;background:var(--pic) center/cover;filter:blur(22px) brightness(.6)}
+
+.cm-show{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(26px,4.5vw,54px) 0}
+@media (min-width:1000px){.cm-show:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.cm-show:nth-of-type(even)>.cm-whole{order:2}}
+.cm-show>.cm-whole{border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.cm-show-sk{width:100%;aspect-ratio:16/9;border-radius:18px}
+.cm-show-tx{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.cm-show h2{font-size:clamp(1.45rem,2.5vw,2.15rem);line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
+.cm-show-ex{color:var(--muted);font-size:1.04rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cm-show-go{color:var(--link);font-weight:650}
+.cm-show-go i{display:inline-block;font-style:normal;transition:transform .25s}
+.cm-show:hover .cm-show-go i{transform:translateX(5px)}
+.cm-cover::after{content:"";position:absolute;inset:0;z-index:2;border-radius:18px}
+.cm-cover:focus-visible{outline:none}
+.cm-cover:focus-visible::after{outline:2px solid var(--link);outline-offset:4px}
+.cm-show:hover .cm-cover,.cm-lcard:hover .cm-cover{color:var(--link)}
+.cm-show:hover .cm-whole img,.cm-lcard:hover .cm-whole img{transform:scale(1.015)}
+
+.cm-lmore{padding-top:clamp(20px,4vw,48px)}
+.cm-lmore .cm-fchips{padding:16px 0 24px}
+.cm-lmore .cm-fchips .cm-chip2{padding:7px 14px;font-size:.88rem}
+.cm-lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 28px}
+.cm-lcard{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cm-lcard-tx{display:flex;flex-direction:column;gap:7px}
+.cm-lcard h3{font-size:1.16rem;line-height:1.32}
+.cm-lmore .cm-actions-row{margin:44px 0 36px}
+.is-home .cm-content>.cm-aboutauthor,.is-home .cm-content>.cm-connect,.is-home .cm-content>.cm-newsstrip{max-width:1240px;margin-left:auto;margin-right:auto}
+
+/* only opacity and transform, so the browser moves ready-made layers and never lays out the page again */
+.cm-glide{opacity:0;transform:translateY(34px)}
+.cm-show>.cm-whole.cm-glide{transform:translateY(44px) scale(.97)}
+.cm-glide.in,.cm-show>.cm-whole.cm-glide.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.16,.84,.3,1)}
+.cm-show>.cm-show-tx.cm-glide.in{transition-delay:.1s}
+@media (min-width:1000px){.cm-lcard.cm-glide.in:nth-child(3n+2){transition-delay:.08s}.cm-lcard.cm-glide.in:nth-child(3n){transition-delay:.16s}}
+@media print{.cm-glide{opacity:1;transform:none}}
+
+@media (max-width:999px){
+  .cm-show{grid-template-columns:1fr;gap:18px;padding:22px 0}
+  .cm-lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
+}
+@media (max-width:640px){
+  .cm-land{padding:34px 4px 30px;gap:14px}
+  .cm-land-t .cm-chip2,.cm-lmore .cm-fchips .cm-chip2{min-height:40px}
+  .cm-lgrid{grid-template-columns:1fr}
+  .cm-whole,.cm-show-sk{border-radius:14px}
+  .cm-show-tx{gap:10px}
+}
+
 ]]></b:skin>
   </b:if>
   <b:if cond='data:view.isLayoutMode'>
@@ -1622,12 +1689,13 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   "showHeaderCategories": true,
   "showFooter": true,
   "sidebarDefault": "collapsed",
-  "homeColumns": "both",
+  "homeStyle": "landing",
+  "homeColumns": "none",
   "listColumns": "both",
   "postColumns": "both",
   "cardStyle": "cards",
   "cardsPerRow": 3,
-  "homeOrder": "latest, intro, continue, start, ad, author, community, newsletter, series, articles, topics"
+  "homeOrder": "intro, latest, continue, start, ad, author, community, newsletter, series, articles"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -2227,7 +2295,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function leadText(html) {
     var dd = new DOMParser().parseFromString(html || '', 'text/html');
     [].forEach.call(dd.querySelectorAll('.cm-pinfo,pre,h1,h2,h3,h4,blockquote,table,figure,script,style,ul,ol'), function (n) { n.remove(); });
-    var p = dd.querySelector('p'); return ((p ? p.textContent : dd.body.textContent) || '').replace(/\s+/g, ' ').trim();
+    var say = function (n) { return (n.textContent || '').replace(/\s+/g, ' ').trim(); }, p = [].filter.call(dd.querySelectorAll('p'), say)[0];
+    return say(p || dd.body);
   }
   function isSeries(l) { return /^series\s*:/i.test(l); }
   function realLabels(a) { return a.filter(function (l) { return !isSeries(l); }); }
@@ -3453,6 +3522,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var hero = sk('', '100%', '0'); hero.style.aspectRatio = '16/9'; hero.style.borderRadius = '16px'; hero.style.margin = '12px 0 30px'; w.appendChild(hero);
       for (var i = 0; i < 7; i++) { var l = sk('', i % 3 === 2 ? '72%' : '100%', '14px'); l.style.margin = '0 0 14px'; w.appendChild(l); }
     } else if (isHome && !qs('page') && !/[?&](q|updated-max|max-results|start)=/.test(location.search)) {
+      if (isLanding()) { landSkeleton(w); return w; }
       var f = el('section', 'cm-panel cm-feature'), big = el('div', 'cm-big'); var im = sk('', '100%', '0'); im.style.aspectRatio = '16/8.4'; big.appendChild(im); big.appendChild(sk('', '80%', '26px')); big.appendChild(sk('', '100%', '12px')); big.appendChild(sk('', '60%', '12px'));
       var hl = el('div', 'cm-hlist'); hl.appendChild(skRows(4)); f.appendChild(big); f.appendChild(hl); w.appendChild(f); w.appendChild(skPanel(3)); w.appendChild(skPanel(3));
     } else {
@@ -3768,7 +3838,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function buildHome() {
     homeWanted = false;
     var ents = feedData.ents; if (!ents.length) return;
-    var wrap = el('div', 'cm-content');
+    var wrap = el('div', 'cm-content'), land = isLanding();
     var feat = el('section', 'cm-panel cm-feature'), side = el('div', 'cm-hlist'), main = el('div', 'cm-fmain');
     var fk = el('div', 'cm-fkick'); fk.appendChild(el('span', 'cm-live')); fk.appendChild(document.createTextNode('Latest post')); main.appendChild(fk);
     main.appendChild(bigFromEntry(ents[0]));
@@ -3777,8 +3847,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     feat.appendChild(main); feat.appendChild(side);
     var host = el('div', 'cm-cats'), slot = function (fill) { var w = el('div', 'cm-slot'), end = el('div'); w.appendChild(end); fill(w, end); return w; };
     var blocks = {
-      latest: function () { return feat; },
-      intro: function () { return heroBlock(ents, feedData.cats); },
+      latest: function () { return land ? landLatest(ents) : feat; },
+      intro: function () { return land ? landHeroTopics(ents, feedData.cats) : heroBlock(ents, feedData.cats); },
       'continue': continueBlock,
       start: function () { return slot(startHereBlock); },
       ad: function () { return adHasGadget('home') ? $('.cm-ad-home') : adUnit('home'); },
@@ -3786,7 +3856,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       community: function () { return connectBlock('home'); },
       newsletter: newsStrip,
       series: function () { return slot(seriesBlock); },
-      articles: function () { return ents.length > 5 ? latestBlock(ents) : null; },
+      articles: function () { return land ? landArticles(ents) : ents.length > 5 ? latestBlock(ents) : null; },
       topics: function () { return host; }
     };
     var used = {};
@@ -3794,8 +3864,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       if (!blocks.hasOwnProperty(k) || used[k]) return; used[k] = 1;
       var n = blocks[k](); if (n) wrap.appendChild(n);
     });
-    var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row);
-    setContent(wrap); if (used.topics) randomCats(host, feedData.cats);
+    if (!land) { var row = el('div', 'cm-actions-row'), btn = el('a', 'cm-btn', 'View full articles'); btn.href = '/search'; row.appendChild(btn); wrap.appendChild(row); }
+    setContent(wrap); if (land) glide(wrap); if (used.topics) randomCats(host, feedData.cats);
   }
 
   /* =====================================================================
@@ -3853,6 +3923,116 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     var b = $('.cm-foot-bottom', f); if (b) f.insertBefore(r, b); else f.appendChild(r);
   }
   connectFooter();
+  /* =====================================================================
+     LANDING PAGE ("homeStyle": "landing"): one big headline, the newest posts
+     as wide rows, every other post once. Pictures are always shown whole.
+     ===================================================================== */
+  var SHOW = 5;                                   // posts in the wide rows
+  function isLanding() { return isHome && ds.homeStyle !== 'classic'; }
+
+  /* ---------- a picture that is never cut off ---------- */
+  function wholeImg(u, w) {
+    u = (u || '').replace(/^http:/, 'https:');
+    if (/googleusercontent\.com|blogger\.com|blogspot\.com/.test(u)) u = u.replace(/\/(?:s|w|h)\d+[^\/]*\/([^\/]+)$/, '/w' + w + '/$1').replace(/=(?:s|w)\d+[^=\/]*$/, '=w' + w);
+    return u;
+  }
+  function wholePic(e, sizes, now) {
+    var box = el('span', 'cm-whole'), th = thumbOf(e);
+    if (!th) { box.appendChild(el('span', 'cm-noimg')); return box; }
+    var im = el('img'); im.alt = ''; im.width = 1280; im.height = 720; im.decoding = 'async';
+    if (now) im.setAttribute('fetchpriority', 'high'); else im.loading = 'lazy';
+    im.addEventListener('load', function () {
+      /* another shape than the frame: fill the rest with a soft copy of the picture, which is already loaded */
+      var r = im.naturalWidth / im.naturalHeight;
+      if (Math.abs(r - 16 / 9) > .06) { box.style.setProperty('--pic', 'url("' + (im.currentSrc || im.src).replace(/"/g, '%22') + '")'); box.classList.add('fill'); }
+    });
+    if (wholeImg(th, 480) !== wholeImg(th, 800)) { im.sizes = sizes; im.srcset = [480, 800, 1200, 1600].map(function (w) { return wholeImg(th, w) + ' ' + w + 'w'; }).join(', '); }
+    im.src = wholeImg(th, 800); box.appendChild(im); return box;
+  }
+
+  /* words such as full-stack stay on one line */
+  function keepWords(tag, text) { var n = el(tag); text.split(/(\S+-\S+)/).forEach(function (t, i) { n.appendChild(i % 2 ? el('span', 'nb', t) : d.createTextNode(t)); }); return n; }
+
+  /* ---------- headline: drawn before the posts arrive, then only its topics are added ---------- */
+  var heroNode = null;
+  function landHero() {
+    if (ds.showHero === 'no') return null;
+    if (heroNode) return heroNode;
+    var s = heroNode = el('section', 'cm-land');
+    s.appendChild(el('span', 'cm-hero2-k', 'Hands-on tech guides'));
+    s.appendChild(keepWords('h1', ds.heroTitle || 'Learn cybersecurity, AWS and full-stack by doing'));
+    s.appendChild(keepWords('p', ds.heroSub || 'Practical, tested tutorials with copy-paste code, diagrams and cheat sheets.'));
+    var act = el('div', 'cm-hero2-act'), a1 = el('a', 'cm-btn', 'Start reading'), a2 = el('a', 'cm-btn ghost', 'All articles');
+    a1.href = '#cm-latest'; a2.href = '/search'; act.appendChild(a1); act.appendChild(a2); s.appendChild(act);
+    var t = el('nav', 'cm-land-t'); t.id = 'cm-topics'; t.setAttribute('aria-label', 'Topics'); s.appendChild(t);
+    return s;
+  }
+  function landHeroTopics(ents, cats) {
+    var s = landHero(), box = s && $('#cm-topics', s); if (!box) return s;
+    var tally = {}; ents.forEach(function (e) { (e.category || []).forEach(function (c) { tally[c.term] = (tally[c.term] || 0) + 1; }); });
+    box.textContent = '';
+    cats.slice().sort(function (a, b) { return (tally[b] || 0) - (tally[a] || 0); }).slice(0, 10).forEach(function (c) {
+      var a = el('a', 'cm-chip2', c); a.href = '/search/label/' + encodeURIComponent(c); box.appendChild(a);
+    });
+    return s;
+  }
+  function landSkeleton(w) {
+    root.classList.add('landing');
+    var h = landHero(); if (h) w.appendChild(h);
+    for (var i = 0; i < 2; i++) { var r = el('div', 'cm-show'), t = el('div', 'cm-show-tx'); r.appendChild(sk('cm-show-sk', '', '')); t.appendChild(sk('', '30%', '12px')); t.appendChild(sk('', '92%', '28px')); t.appendChild(sk('', '70%', '28px')); t.appendChild(sk('', '100%', '12px')); r.appendChild(t); w.appendChild(r); }
+  }
+
+  /* ---------- posts ---------- */
+  function landMeta(e) {
+    var m = el('span', 'cm-meta'); m.appendChild(d.createTextNode(fmtDate(e.published.$t))); m.appendChild(el('span', 'dot', ' ' + readMin((e.content && e.content.$t) || '') + ' min read')); return m;
+  }
+  function landPost(e, wide, now) {
+    var c = el('article', wide ? 'cm-show' : 'cm-lcard'), tx = el('div', wide ? 'cm-show-tx' : 'cm-lcard-tx');
+    c.appendChild(wholePic(e, wide ? '(min-width:1000px) 720px, 94vw' : '(min-width:1000px) 420px, (min-width:640px) 46vw, 94vw', now));
+    var k = realLabels((e.category || []).map(function (x) { return x.term; }))[0], lv = levelOf(e);
+    if (k || lv) tx.appendChild(el('span', 'cm-topic', [k, lv].filter(Boolean).join(' \u00b7 ')));
+    /* the title link covers the whole block, so a click anywhere opens the post */
+    var h = el(wide ? 'h2' : 'h3'), a = el('a', 'cm-cover', e.title.$t); a.href = entryUrl(e); h.appendChild(a); tx.appendChild(h);
+    if (wide) { var lead = leadText((e.content && e.content.$t) || ''); if (lead) tx.appendChild(el('p', 'cm-show-ex', lead.slice(0, 260))); }
+    tx.appendChild(landMeta(e));
+    if (wide) { var go = el('span', 'cm-show-go', 'Read the guide '); go.setAttribute('aria-hidden', 'true'); go.appendChild(el('i', '', '\u2192')); tx.appendChild(go); }
+    c.appendChild(tx); return c;
+  }
+  function landLatest(ents) {
+    var s = el('section', 'cm-shows'); s.id = 'cm-latest'; s.appendChild(el('h2', 'cm-land-h', 'Latest guides'));
+    ents.slice(0, SHOW).forEach(function (e, i) { s.appendChild(landPost(e, true, i === 0)); });
+    return s;
+  }
+  function landArticles(ents) {
+    if (ents.length <= SHOW) return null;
+    var s = el('section', 'cm-lmore'), chips = el('div', 'cm-fchips'), grid = el('div', 'cm-lgrid'), cur = 'All', n = {};
+    s.appendChild(el('h2', 'cm-land-h', 'More articles'));
+    ents.forEach(function (e) { realLabels((e.category || []).map(function (c) { return c.term; })).forEach(function (l) { n[l] = (n[l] || 0) + 1; }); });
+    var opts = ['All'].concat(Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 7));
+    function draw() {
+      var list = cur === 'All' ? ents.slice(SHOW) : ents.filter(function (e) { return (e.category || []).some(function (c) { return c.term === cur; }); });
+      grid.textContent = ''; list.slice(0, 12).forEach(function (e) { grid.appendChild(landPost(e, false)); });
+      $$('button', chips).forEach(function (b) { var on = b.textContent === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    }
+    if (opts.length > 2) opts.forEach(function (o) { var b = el('button', 'cm-chip2', o); b.type = 'button'; b.addEventListener('click', function () { cur = o; draw(); track('home_filter', { value: o }); }); chips.appendChild(b); });
+    s.appendChild(chips); s.appendChild(grid); draw();
+    var row = el('div', 'cm-actions-row'), all = el('a', 'cm-btn', 'View all articles'); all.href = '/search'; row.appendChild(all); s.appendChild(row);
+    return s;
+  }
+
+  /* ---------- blocks glide in while scrolling. Nothing on the first screen waits, and the scroll itself stays the browser's own ---------- */
+  function glide(wrap) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) {
+        var n = x.target;
+        if (!x.isIntersecting) { if (x.boundingClientRect.top > 0) n.classList.add('cm-glide'); else { io.unobserve(n); n.classList.remove('cm-glide'); } return; }
+        io.unobserve(n); if (!n.classList.contains('cm-glide')) return;
+        n.classList.add('in'); setTimeout(function () { n.classList.remove('cm-glide', 'in'); }, 1100);
+      });
+    }, { rootMargin: '0px 0px -7% 0px' });
+    $$('.cm-show>.cm-whole,.cm-show>.cm-show-tx,.cm-lcard,.cm-land-h,.cm-aboutauthor,.cm-panel,.cm-connect,.cm-newsstrip', wrap).forEach(function (n) { io.observe(n); });
+  }
 
   /* =====================================================================
      ADS: one AdSense unit, shown in the places you choose.
