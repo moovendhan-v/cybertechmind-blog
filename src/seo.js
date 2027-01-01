@@ -38,13 +38,13 @@
   }
   function sameAs() { return (ds.authorSameAs || '').split(/[,\s]+/).filter(function (u) { return /^https?:\/\//.test(u); }); }
   function personLd() {
-    return { '@type': 'Person', name: ds.authorName || siteName(), url: ds.authorUrl || undefined, jobTitle: ds.authorRole || undefined, image: ds.authorImage || undefined, sameAs: sameAs().length ? sameAs() : (ds.authorUrl ? [ds.authorUrl] : undefined) };
+    return { '@type': 'Person', '@id': ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/#person' : undefined, name: ds.authorName || siteName(), url: ds.authorUrl || undefined, jobTitle: ds.authorRole || undefined, image: ds.authorImage || undefined, sameAs: sameAs().length ? sameAs() : (ds.authorUrl ? [ds.authorUrl] : undefined) };
   }
   function orgLd() {
-    return { '@type': 'Organization', name: siteName(), url: location.origin + '/', logo: ds.logo ? { '@type': 'ImageObject', url: ds.logo } : undefined, sameAs: sameAs().length ? sameAs() : undefined };
+    return { '@type': 'Organization', name: siteName(), url: location.origin + '/', founder: ds.authorUrl ? { '@id': personLd()['@id'] } : undefined, logo: ds.logo ? { '@type': 'ImageObject', url: ds.logo } : undefined, sameAs: sameAs().length ? sameAs() : undefined };
   }
   function seoHome() {
-    seoPage({ title: siteName() + ' - ' + (ds.heroTitle || 'Cybersecurity, AWS and full-stack guides'), noSuffix: true, desc: siteDesc() });
+    seoPage({ title: ds.authorName ? 'CyberTechMind by ' + ds.authorName + ': AWS, security and backend guides' : siteName() + ' - ' + (ds.heroTitle || 'Cybersecurity, AWS and full-stack guides'), noSuffix: true, desc: siteDesc() });
     ldAdd([{ '@context': 'https://schema.org', '@type': 'WebSite', name: siteName(), url: location.origin + '/', description: siteDesc(), inLanguage: 'en', publisher: orgLd(),
       potentialAction: { '@type': 'SearchAction', target: location.origin + '/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }, Object.assign({ '@context': 'https://schema.org' }, personLd())]);
   }

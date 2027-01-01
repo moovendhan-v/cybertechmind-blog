@@ -86,3 +86,8 @@ html.listfull .cm-pager{margin:52px 0 30px}
 .cm-herocap{margin:0 0 32px;color:var(--muted);font-size:.88rem;line-height:1.5;text-align:center}
 /* phones: long code in a table wraps, so that the other columns stay on the screen */
 @media (max-width:720px){.cm-body .cm-tablewrap :is(td,th){min-width:6.5em;padding:10px 12px}.cm-body .cm-tablewrap code{white-space:normal;overflow-wrap:anywhere}}
+
+/* the writer's name leads to the profile */
+.cm-author b a{color:inherit;text-decoration:none}
+.cm-author b a:hover{text-decoration:underline;text-underline-offset:3px}
+.cm-footbrand .cm-by a{color:var(--text);font-weight:600}

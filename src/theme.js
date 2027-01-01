@@ -568,13 +568,14 @@
       var ids = idsOf(e), allCats = (e.category || []).map(function (c) { return c.term; }), cats = realLabels(allCats), series = allCats.filter(isSeries)[0] || '';
       curLabel = cats[0] || ''; curSeries = series;
       var content = (e.content && e.content.$t) || '', th = thumbOf(e);
-      var an = (e.author && e.author[0] && e.author[0].name && e.author[0].name.$t) || '';
+      var an = ds.authorName || (e.author && e.author[0] && e.author[0].name && e.author[0].name.$t) || '';
       var wrap = el('div', 'cm-content'), art = el('article', 'cm-article'); art.setAttribute('data-post-id', ids.post);
       if (cats.length) { var tg = el('div', 'cm-topics'); cats.slice(0, 4).forEach(function (c) { var a = el('a', '', c); a.href = '/search/label/' + encodeURIComponent(c); tg.appendChild(a); }); art.appendChild(tg); }
       art.appendChild(el('h1', 'cm-title', e.title.$t));
       if (ds.subtitle !== 'no' && !calm) { var pl = leadText(content) || plain(content), sub = pl.slice(0, 150); if (sub) art.appendChild(el('p', 'cm-sub', sub + (pl.length > 150 ? '…' : ''))); }
       var row = el('div', 'cm-byline'), au = el('div', 'cm-author'), av = el('span', 'av', an.charAt(0).toUpperCase()); av.setAttribute('aria-hidden', 'true');
-      var ad = el('div'), nm = el('b', '', 'by ' + (an || 'Author')), mt = el('div', 'cm-meta');
+      var ad = el('div'), nm = el('b', '', 'by '), mt = el('div', 'cm-meta');
+      if (ds.authorUrl) { var nl = el('a', '', an || 'Author'); nl.href = ds.authorUrl; nl.rel = 'author'; nm.appendChild(nl); } else nm.appendChild(d.createTextNode(an || 'Author'));
       mt.appendChild(el('span', '', fmtDate(e.published.$t))); mt.appendChild(el('span', 'dot', ' ' + readMin(content) + ' min read'));
       if (new Date(e.updated.$t) - new Date(e.published.$t) > 864e5 * 2) mt.appendChild(el('span', 'dot cm-upd', ' Updated ' + fmtDate(e.updated.$t)));
       ad.appendChild(nm); ad.appendChild(mt); au.appendChild(av); au.appendChild(ad); row.appendChild(au);

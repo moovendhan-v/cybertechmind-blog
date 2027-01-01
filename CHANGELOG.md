@@ -71,3 +71,4 @@
 - Topic, search and "all articles" pages use the whole page with large cards (`"listColumns": "full"`), and pages such as About look like the articles (`"pageColumns": "calm"`).
 - All Contact links open the blog's own contact page.
 - The caption of the top picture stays with the picture, tables are easier to read on phones, and the footer of short pages no longer jumps.
+- The writer, Moovendhan V, is named in the page itself, in the title of the home page and in the footer, with links to the profile.
