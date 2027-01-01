@@ -4,6 +4,7 @@ A private page at https://write.cybertechmind.com to write posts, add pictures a
 
 - Only one GitHub account gets in (`OWNER_ID` in `wrangler.jsonc`).
 - It saves to this repository. GitHub then updates Blogger (see `../BLOGGER-SYNC.md`), so every change has a history.
+- **Upload .md file and pictures** takes a finished file from your computer. Choose or drop the file and its pictures together.
 - Pictures go to `content/images`, because Blogger has no way to upload pictures from outside.
 - It runs on Cloudflare's free plan.
 

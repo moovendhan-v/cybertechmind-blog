@@ -164,14 +164,14 @@ function refresh(typed) {
   timer = setTimeout(preview, typed ? 200 : 0);
 }
 function tipsFor({ set, body }) {
-  const t = [];
+  const t = [], bareText = body.replace(/^(`{3,}|~{3,}).*\n[\s\S]*?^\1[ \t]*$/gm, '');
   if (set.title.length > 60) t.push(`The title has ${set.title.length} characters. Google cuts it after about 60.`);
   if (!set.labels && open.kind === 'posts') t.push('Add one to three topics.');
   if (!set.description) t.push('Add a description of 120 to 158 characters.');
   else if (set.description.length < 70 || set.description.length > 160) t.push('The description works best with 120 to 158 characters.');
   if (/!\[\s*\]\(/.test(body) || /!\[describe the picture\]/.test(body)) t.push('Say what each picture shows, for Google and for people who cannot see it.');
-  if (/^#\s+\S/m.test(body.replace(/^(```|~~~)[\s\S]*?^\1/gm, ''))) t.push('Use ## for headings. Only the title is a # heading.');
-  if (body.length > 1500 && !/^##\s/m.test(body.replace(/^(```|~~~)[\s\S]*?^\1/gm, ''))) t.push('Add some headings, so the post is easy to scan.');
+  if (/^#\s+\S/m.test(bareText)) t.push('Use ## for headings. Only the title is a # heading.');
+  if (body.length > 1500 && !/^##\s/m.test(bareText)) t.push('Add some headings, so the post is easy to scan.');
   return t;
 }
 const light = matchMedia('(prefers-color-scheme: light)');
@@ -240,18 +240,69 @@ async function smaller(file) {
     return out && (out.size < file.size || scale < 1) ? out : file;
   } catch { return file; }
 }
+/** The pictures of a text that are not uploaded yet, such as ![x](shot.png). */
+const LOCAL = /(!\[[^\]]*\]\(\s*)(?![a-z][a-z0-9+.-]*:|\/|\.\.\/images\/)([^)"]+?)(\s+"[^"]*")?(\s*\))/gi;
+const baseName = (p) => { try { p = decodeURIComponent(p); } catch { /* a % in the name */ } return p.trim().split(/[\\/]/).pop().toLowerCase(); };
+const missing = (body) => [...new Set([...body.matchAll(LOCAL)].map((m) => baseName(m[2])))];
+async function upload(file, stem = file.name) {
+  const small = await smaller(file), { name } = await api('POST', '/api/picture?name=' + encodeURIComponent(stem), small);
+  pictures.set(name, await dataUrl(small));
+  return name;
+}
+/** Puts an uploaded picture where the text already names it. */
+function link(file, name) {
+  const doc = now(), same = (p) => baseName(p) === file.name.toLowerCase(), to = '../images/' + name;
+  const body = doc.body.replace(/(!\[[^\]]*\]\(\s*)(?![a-z][a-z0-9+.-]*:)([^)"]+?)(\s+"[^"]*")?(\s*\))/gi, (all, a, p, cap = '', z) => (same(p) ? a + to + cap + z : all));
+  const other = doc.other.replace(/^(image:\s*)(.+)$/im, (all, a, p) => (same(p) ? a + to : all));
+  if (body === doc.body && other === doc.other) return false;
+  fill({ ...doc, body, other });
+  refresh(true);
+  return true;
+}
+const names = (body, file) => [...body.matchAll(/!\[[^\]]*\]\(\s*(?![a-z][a-z0-9+.-]*:)([^)"]+?)(?:\s+"[^"]*")?\s*\)/gi)].some((m) => baseName(m[1]) === file.name.toLowerCase());
+/** A finished .md file from the computer, with or without its pictures. */
+async function addFiles(list) {
+  const all = [...list], md = all.find((f) => /\.(md|markdown)$/i.test(f.name)), shots = all.filter((f) => f.type.startsWith('image/'));
+  if (!md) { if (!open) show(null); return addPictures(shots); }
+  const got = read(await md.text()), stem = slugOf(md.name.replace(/\.\w+$/, '')) || 'my-post';
+  got.body = got.body.replace(/!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_, p, alt = '') => `![${alt}](${p.trim()})`);      // the way Obsidian writes pictures
+  const old = files.find((f) => f.path === `content/posts/${stem}.md`) || files.find((f) => f.path === `content/pages/${stem}.md`);
+  if (old && !await ask('Replace this text?', `You already have "${read(old.text).set.title || stem}". The uploaded file replaces its text here. Nothing is saved until you press the button.`, 'Replace')) return;
+  if (!old && store.get(KEEP + 'new-posts') && !await ask('Start a new post?', 'You have a new post that is not saved. The uploaded file replaces it.', 'Replace')) return;
+  if (!old) store.drop(KEEP + 'new-posts');
+  show(old || null);
+  // the address and the connection to the blog stay as they are
+  const set = { ...open.set };
+  for (const k of ['title', 'labels', 'description']) if (got.set[k]) set[k] = got.set[k];
+  if (!old) set.slug = slugOf(got.set.slug || '') || stem;
+  fill({ set, other: got.other || (old ? open.start.other : ''), body: got.body });
+  refresh(true);
+  if (shots.length) await addPictures(shots);
+  const gone = missing($('body').value);
+  if (gone.length) note(`Add these pictures too: ${gone.join(', ')}. Drop them here, and they go to the right place.`, 'warn');
+  else if ($('note').className !== 'note bad') note('The file is here. Check it, then save or publish it.', 'good');
+}
 const dataUrl = (blob) => new Promise((done) => { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(blob); });
 async function addPictures(list) {
   const here = open;
   for (const file of [...list].filter((f) => f.type.startsWith('image/'))) {
+    if (names($('body').value, file)) {
+      note('Uploading the picture…');
+      try {
+        const name = await upload(file);
+        if (open !== here) return;
+        link(file, name);
+        const gone = missing($('body').value);
+        note(gone.length ? `Still missing: ${gone.join(', ')}` : 'All pictures are in place.', gone.length ? 'warn' : 'good');
+      } catch (e) { fail(e); return; }
+      continue;
+    }
     const mark = `![Uploading ${file.name.replace(/[[\]()]/g, '') || 'picture'} ${Math.random().toString(36).slice(2, 6)}]()`;
     block(mark, mark.length, mark.length);
     note('Uploading the picture…');
     let text = '';
     try {
-      const small = await smaller(file), stem = /^image\.\w+$/.test(file.name) ? slugOf($('title').value) || 'picture' : file.name;
-      const { name } = await api('POST', '/api/picture?name=' + encodeURIComponent(stem), small);
-      pictures.set(name, await dataUrl(small));
+      const name = await upload(file, /^image\.\w+$/.test(file.name) ? slugOf($('title').value) || 'picture' : file.name);
       text = `![describe the picture](../images/${name})`;
       note('The picture is uploaded. Now say what it shows.', 'good');
     } catch (e) { fail(e); }
@@ -270,7 +321,9 @@ $('body').addEventListener('paste', (e) => { const f = [...e.clipboardData.files
 const withFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
 addEventListener('dragover', (e) => { if (withFiles(e)) { e.preventDefault(); $('write').classList.add('dropping'); } });
 addEventListener('dragleave', (e) => { if (!e.relatedTarget) $('write').classList.remove('dropping'); });
-addEventListener('drop', (e) => { if (!withFiles(e)) return; e.preventDefault(); $('write').classList.remove('dropping'); if (open) addPictures([...e.dataTransfer.files]); });
+addEventListener('drop', (e) => { if (!withFiles(e)) return; e.preventDefault(); $('write').classList.remove('dropping'); if (open) addFiles([...e.dataTransfer.files]).catch(fail); });
+$('upload').onclick = () => $('uploads').click();
+$('uploads').onchange = () => { addFiles([...$('uploads').files]).catch(fail); $('uploads').value = ''; };
 
 // ---------------------------------------------------------------- saving
 const nameOf = (doc) => slugOf(doc.set.slug || '') || open.path?.split('/').pop().slice(0, -3) || slugOf(doc.set.title || '') || 'my-post';
@@ -279,6 +332,8 @@ async function save(publish) {
   const doc = now(), here = open, wasDraft = !open.path || isDraft(open.start.set), title = doc.set.title;
   if (!title) { note('Add a title first.', 'bad'); $('title').focus(); return; }
   if (!doc.body.trim()) { note('Write some text first.', 'bad'); $('body').focus(); return; }
+  const gone = missing(doc.body);
+  if (gone.length) return note(`These pictures are not uploaded yet: ${gone.join(', ')}. Drop them here first.`, 'bad');
   if (/!\[Uploading [^\]]*\]\(\)/.test(doc.body)) return note('Wait until the picture is uploaded, or remove its line.', 'bad');
   const name = nameOf(doc), path = open.path || `content/${open.kind}/${name}.md`;
   if (!open.path && files.some((f) => f.path === path)) { $('more').open = true; $('slug').focus(); return note(`You already have "${name}". Choose another address.`, 'bad'); }

@@ -310,6 +310,10 @@ button{font:inherit;color:inherit}
 .cm-toc a:hover{color:var(--link)}
 .cm-body{font-size:1.06rem;line-height:1.78;overflow-wrap:anywhere}
 .cm-body>*{margin:0 0 1.25em}
+.cm-body :where(ul,ol){padding-left:1.5em}
+.cm-body :where(ul){list-style:disc}
+.cm-body :where(ul ul){list-style:circle}
+.cm-body :where(li+li){margin-top:.35em}
 .cm-body h2{font-size:1.55rem;margin-top:1.8em}
 .cm-body h3{font-size:1.25rem;margin-top:1.5em}
 .cm-body a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
@@ -1278,6 +1282,11 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 /* logo shape (setting: logoShape = round | square) */
 body[data-logo-shape=round] .cm-logo img,body[data-logo-shape=round] .cm-sb-tile img{border-radius:50%;object-fit:cover;aspect-ratio:1}
 body[data-logo-shape=square] .cm-logo img,body[data-logo-shape=square] .cm-sb-tile img{border-radius:8px}
+
+/* the line numbers and the code need the same size and line height, or they drift apart in long code */
+.cm-body .cm-win-view .cm-pre,.cm-body .cm-win-view .cm-gutter{font-size:13px;line-height:1.65}
+.cm-body .cm-win-view .cm-pre code{font-size:inherit;line-height:inherit}
+@media (max-width:720px){.cm-body .cm-win-view .cm-pre,.cm-body .cm-win-view .cm-gutter{font-size:12px}}
 
 /* =====================================================================
    20. SEARCH MODAL + SCROLL-AWARE HEADER + FULL-HEIGHT SIDEBAR

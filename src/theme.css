@@ -153,6 +153,10 @@ button{font:inherit;color:inherit}
 .cm-toc a:hover{color:var(--link)}
 .cm-body{font-size:1.06rem;line-height:1.78;overflow-wrap:anywhere}
 .cm-body>*{margin:0 0 1.25em}
+.cm-body :where(ul,ol){padding-left:1.5em}
+.cm-body :where(ul){list-style:disc}
+.cm-body :where(ul ul){list-style:circle}
+.cm-body :where(li+li){margin-top:.35em}
 .cm-body h2{font-size:1.55rem;margin-top:1.8em}
 .cm-body h3{font-size:1.25rem;margin-top:1.5em}
 .cm-body a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
