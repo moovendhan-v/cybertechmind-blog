@@ -50,3 +50,6 @@
 - Ads: one AdSense unit number fills all chosen places; new box between the articles of a list.
 - Phones show the real home page again (Blogger adds `?m=1`, which the theme took for a list).
 - Search window: topics stand in one row that slides sideways, "All topics" opens the full list, and topics matching your words come first. The text preview shows only while you search.
+
+## Blog from GitHub
+- Push a Markdown file in `content/` and only that post or page is updated in Blogger. Setup: BLOGGER-SYNC.md.

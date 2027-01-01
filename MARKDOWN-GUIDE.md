@@ -1,5 +1,7 @@
 # Write posts in Markdown
 
+> New posts go to the blog by themselves when you push them to `content/`: see [BLOGGER-SYNC.md](BLOGGER-SYNC.md). The steps below are the way by hand.
+
 1. Put a `.md` file in the `posts/` folder (copy `posts/sample.md` to start).
 2. Run **one** of these in Terminal from this folder:
 
