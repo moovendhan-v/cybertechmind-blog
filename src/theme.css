@@ -781,3 +781,40 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-all[open] summary span+span{display:inline}
 .cm-all .cm-chips{max-height:220px;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
 .cm-foot-col .Text a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+
+/* =====================================================================
+   LAYOUT CHOICES (Layout > Theme settings > Page layout) AND ADS
+   ===================================================================== */
+.cm-slot{display:contents}
+@media (min-width:1241px){
+  html.col-no-l .cm-shell{grid-template-columns:minmax(0,1fr) 300px}
+  html.col-no-r .cm-shell{grid-template-columns:var(--sbw) minmax(0,1fr)}
+  html.col-no-l.col-no-r .cm-shell{grid-template-columns:minmax(0,1fr)}
+  html.col-no-l .cm-rail-l,html.col-no-l [data-act="sidebar"],html.col-no-r .cm-rail-r{display:none!important}
+}
+@media (min-width:1025px){
+  html[data-per="2"] .cm-panel>.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-per="4"] .cm-panel>.cm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-per] .cm-panel>.cm-grid>.cm-post:nth-child(n){border-left:1px solid var(--line);border-top:0}
+  html[data-per="2"] .cm-panel>.cm-grid>.cm-post:nth-child(2n+1),html[data-per="4"] .cm-panel>.cm-grid>.cm-post:nth-child(4n+1){border-left:0}
+  html[data-per="2"] .cm-panel>.cm-grid>.cm-post:nth-child(n+3),html[data-per="4"] .cm-panel>.cm-grid>.cm-post:nth-child(n+5){border-top:1px solid var(--line)}
+}
+html[data-cards="compact"] .cm-panel>.cm-grid>.cm-post>.cm-img{display:none}
+@media (min-width:721px){
+  html[data-cards="list"] .cm-panel>.cm-grid{grid-template-columns:1fr}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post:nth-child(n){display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:24px;row-gap:8px;align-content:start;border-left:0;border-top:1px solid var(--line)}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post:first-child{border-top:0}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post>*{grid-column:2}
+  html[data-cards="list"] .cm-panel>.cm-grid>.cm-post>.cm-img{grid-column:1;grid-row:1/span 5;align-self:start}
+}
+/* the space is kept free before the ad arrives, so the text does not jump */
+.cm-auto{display:block;position:relative;box-sizing:border-box;width:100%;min-height:298px;margin:28px 0;padding-top:18px;text-align:center;overflow:hidden;clear:both}
+.cm-auto::before{content:"Advertisement";position:absolute;top:0;left:0;right:0;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cm-auto-header,.cm-auto-footer{max-width:970px;min-height:118px;margin:16px auto}
+.cm-auto-post-top,.cm-auto-post-end{max-width:var(--read);margin:28px auto}
+.cm-auto-right{min-height:268px;margin:0}
+.cm-panel>.cm-auto{padding:30px 16px 16px;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-panel>.cm-auto::before{top:10px}
+.cm-auto:has(ins[data-ad-status="unfilled"]){display:none}
+:root.focus .cm-auto{display:none}
+body:not(.pt-index) .cm-ad-list,main>.cm-ad-list{display:none}

@@ -44,3 +44,8 @@
 - Layout page: straight rows, short names, a colour per part of the page; logo and menu gadgets can be moved or removed.
 - Footer topics: the eight most used as chips, the others behind "Show all".
 - Old intro text and second search box on the home page start hidden; old texts about apps and Android are replaced.
+
+## Layout choices and ads
+- Page layout: side columns per kind of page, three card styles, two to four cards per row, home page blocks in any order.
+- Ads: one AdSense unit number fills all chosen places; new box between the articles of a list.
+- Phones show the real home page again (Blogger adds `?m=1`, which the theme took for a list).
