@@ -4,7 +4,15 @@
 <head>
   <meta charset='UTF-8'/>
   <meta content='width=device-width,initial-scale=1' name='viewport'/>
-  <title><data:view.title.escaped/></title>
+  <b:if cond='data:view.isHomepage'>
+    <title>CyberTechMind by Moovendhan V: AWS, security and backend guides</title>
+  <b:else/>
+    <title><data:view.title.escaped/></title>
+  </b:if>
+  <!-- Who writes this blog, for search engines and AI tools that do not run scripts -->
+  <meta content='Moovendhan V' name='author'/>
+  <link href='https://profile.cybertechmind.com/' rel='author'/>
+  <script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Person", "@id": "https://profile.cybertechmind.com/#person", "name": "Moovendhan V", "alternateName": ["Moovendhan", "CyberTechMind", "moovendhan-v"], "url": "https://profile.cybertechmind.com", "jobTitle": "AWS Cloud and Backend Engineer", "description": "Moovendhan V (CyberTechMind) is an AWS Cloud and Backend Engineer in Puducherry, India, who builds cloud infrastructure, APIs and developer tools.", "sameAs": ["https://profile.cybertechmind.com/", "https://github.com/moovendhan-v", "https://www.linkedin.com/in/moovendhanv", "https://www.youtube.com/@CyberTechMind", "https://www.cybertechmind.com/"]}</script>
 
   <!-- ===== SEO / HEAD =====
        Blogger's all-head-content already prints canonical, Open Graph, feeds and the
@@ -112,7 +120,7 @@
   "whatsappUrl": "",
   "connectPlaces": "home,post,footer",
   "twitter": "",
-  "authorSameAs": ""
+  "authorSameAs": "https://profile.cybertechmind.com/,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind,https://www.cybertechmind.com/"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -348,7 +356,7 @@
               <article class='cm-ssr cm-article'>
                 <h1 class='cm-title'><data:post.title/></h1>
                 <b:if cond='data:view.isPost'>
-                  <p class='cm-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></p>
+                  <p class='cm-meta'>By <a href='https://profile.cybertechmind.com/about' rel='author'>Moovendhan V</a>, <time expr:datetime='data:post.date.iso8601'><data:post.date/></time></p>
                 </b:if>
                 <div class='cm-body post-content entry-content'><data:post.body/></div>
                 <b:if cond='data:post.labels'>
@@ -536,6 +544,7 @@
         <div class='cm-footbrand'>
           <strong class='cm-footname'><b:eval expr='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title'/></strong>
           <p><data:skin.vars.tagline/></p>
+          <p class='cm-by'>Written by <a href='https://profile.cybertechmind.com/about' rel='me author'>Moovendhan V</a></p>
           <div class='cm-social' expr:data-links='data:skin.vars.socialLinks'>
             <ul class='cm-links'/>
           </div>
