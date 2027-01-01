@@ -303,6 +303,13 @@ def report(lines):
             f.write('\n\n'.join(lines) + '\n')
 
 
+def tell(path, text, level='error'):
+    """A note on the GitHub run, which the editor shows next to the post."""
+    if os.environ.get('GITHUB_ACTIONS'):
+        clean = lambda t: t.replace('%', '%25').replace('\r', ' ').replace('\n', ' ')
+        print('::%s title=%s::%s' % (level, clean(path).replace(':', '%3A').replace(',', '%2C'), clean(text)))
+
+
 def main(argv):
     docs, bad = read_files()
     lines = ['%s: PROBLEM: %s' % b for b in bad]
@@ -317,6 +324,8 @@ def main(argv):
             lines.append('%s: OK (%s)' % (d.path, d.title))
             lines += ['   tip: ' + w for w in md2blog.lint(d.source, d.meta, d.html)]
         report(lines or ['No Markdown files yet.'])
+        for b in bad:
+            tell(*b)
         return 1 if bad else 0
     names = ('BLOGGER_CLIENT_ID', 'BLOGGER_CLIENT_SECRET', 'BLOGGER_REFRESH_TOKEN')
     missing = [n for n in names if not os.environ.get(n, '').strip()]
@@ -325,6 +334,7 @@ def main(argv):
             report(['No Markdown files yet, and not connected to Blogger yet. The steps are in BLOGGER-SYNC.md.'])
             return 0
         report(['Not connected to Blogger yet. Missing: %s. The steps are in BLOGGER-SYNC.md.' % ', '.join(missing)])
+        tell('Blogger', 'Not connected to Blogger yet. Missing: %s' % ', '.join(missing))
         return 1
     env = dict(os.environ)
     env.setdefault('BLOG_URL', 'https://www.cybertechmind.com/')
@@ -332,9 +342,12 @@ def main(argv):
         done, problems, left = sync(Blogger(env), docs)
     except Problem as e:
         report(['PROBLEM: %s' % e])
+        tell('Blogger', str(e))
         return 1
     for path, (what, item) in done.items():
         lines.append('%s: %s %s' % (path, what, item.get('url') or ''))
+        if what not in ('no change', 'same as on the blog'):
+            tell(path, '%s | %s' % (what, (item.get('url') or '').replace('http://', 'https://')), 'notice')
     for d in docs:
         if done.get(d.path, ('no change',))[0] not in ('no change', 'same as on the blog'):
             lines += ['   tip: ' + w for w in md2blog.lint(d.source, d.meta, d.html)]
@@ -342,6 +355,8 @@ def main(argv):
     lines += ['%s: PROBLEM: %s' % p for p in problems.items()]
     lines += ['%s: the file is gone, the post stays on the blog. Delete it in Blogger if you want: %s' % (p, i.get('url') or i.get('title')) for p, i in left]
     report(lines or ['No Markdown files yet.'])
+    for p in bad + list(problems.items()):
+        tell(*p)
     return 1 if bad or problems else 0
 
 
