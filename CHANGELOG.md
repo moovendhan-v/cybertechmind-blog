@@ -59,3 +59,5 @@
 - All posts and pages from the blog are in `content/`. They change on the blog only after you edit a file. Tables in Markdown can hold `\|`.
 - New: a private page for writing posts, in `editor/` (set-up steps in `editor/README.md`).
 - New: `AGENTS.md`, so AI tools write drafts and never publish by themselves.
+- Lists in posts show bullets again, and line numbers stay beside their code line.
+- The editor takes a finished `.md` file together with its pictures.

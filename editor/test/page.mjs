@@ -28,7 +28,7 @@ step('sign-in, only the owner, all posts listed');
 const n = gh.commits.length;
 for (const b of await page.locator('#list button').all()) {
   await b.click();
-  assert.equal(await page.locator('#publish').isDisabled(), true, 'opening a post is no change: ' + await b.innerText());
+  assert.doesNotMatch(await page.locator('#state').innerText(), /not saved/, 'opening a post is no change: ' + await b.innerText());
 }
 assert.equal(gh.commits.length, n);
 await page.locator('#list button', { hasText: 'JWT' }).click();
@@ -124,6 +124,29 @@ await page.click('#note button');
 assert.equal(await page.inputValue('#title'), 'Secure S3 Buckets: a Short Guide');
 step('AI prompt, answer and undo');
 
+const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 40; c.getContext('2d').fillRect(0, 0, 40, 40); return c.toDataURL().split(',')[1]; });
+const pic = (name) => ({ name, mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+await page.setInputFiles('#uploads', [{ name: 'My Notes.md', mimeType: 'text/markdown', buffer: Buffer.from('# From my computer\n\nHi ![a](img/One%20shot.png "cap")\n\n![[two.png|Two]]\n\n![c](three.png)\n\n````md\n# no heading tip\n````\n') }, pic('One shot.png'), pic('two.png')]);
+await noteHas('Add these pictures too: three.png');
+await page.click('#publish');
+await noteHas('not uploaded yet: three.png');
+await page.setInputFiles('#uploads', [pic('three.png')]);
+await noteHas('All pictures are in place');
+assert.match(await page.inputValue('#body'), /^Hi !\[a\]\(\.\.\/images\/one-shot-[0-9a-f]{6}\.\w+ "cap"\)\n\n!\[Two\]\(\.\.\/images\/two-[0-9a-f]{6}\.\w+\)\n\n!\[c\]\(\.\.\/images\/three-/);
+assert.equal(await page.inputValue('#title'), 'From my computer');
+assert.doesNotMatch(await page.locator('#checks').textContent(), /Use ## for headings/);
+gh.notes = () => [{ title: 'content/posts/my-notes.md', annotation_level: 'notice', message: 'saved as draft | ' }];
+await page.click('#draft');
+await noteHas('The draft is saved');
+assert.match(gh.files.get('content/posts/my-notes.md').toString(), /draft: true/);
+await page.setInputFiles('#uploads', [{ name: 'my-notes.md', mimeType: 'text/markdown', buffer: Buffer.from('New text') }]);
+await page.click('#askYes');
+assert.equal(await page.inputValue('#body'), 'New text\n'.trim());
+await noteHas('The file is here');
+await page.evaluate(() => localStorage.clear());
+step('a file from the computer, with its pictures');
+
+await page.locator('#list button', { hasText: 'Secure S3' }).click();
 gh.notes = () => [{ title: file, annotation_level: 'failure', message: 'the blog already has "X"' }];
 await page.locator('#body').press('Control+End');
 await page.keyboard.type('\nmore');
