@@ -4,8 +4,6 @@ url: /p/disclaimer.html
 imported: 8ed61d18df6edcd1
 ---
 
-### Disclaimer
-
 The content provided on **CyberTechMind** is for informational purposes only.
 
 - **Accuracy**: While we strive for accuracy, we cannot guarantee the completeness or reliability of the information shared.
