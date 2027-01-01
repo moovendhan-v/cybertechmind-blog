@@ -1,0 +1,56 @@
+name: Blogger
+
+# Push a Markdown file in content/ to main, and only that page is updated on the blog. See BLOGGER-SYNC.md.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'md2blog.py', 'tools/blogger_sync.py', '.github/workflows/blogger.yml']
+  pull_request:
+    paths: ['content/**', 'md2blog.py', 'tools/**', '.github/workflows/blogger.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_blogger_sync.py
+      - run: python3 tools/blogger_sync.py --check
+
+  sync:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # one at a time, so a new post is never made twice
+    concurrency:
+      group: blogger-sync
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Update the blog
+        run: python3 tools/blogger_sync.py
+        env:
+          BLOG_URL: https://www.cybertechmind.com/
+          BACKUP_DIR: ${{ runner.temp }}/before
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      - name: Keep the old version of every changed page
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: before
+          path: ${{ runner.temp }}/before
+          if-no-files-found: ignore
+          retention-days: 90
