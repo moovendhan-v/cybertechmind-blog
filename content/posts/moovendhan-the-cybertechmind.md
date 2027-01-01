@@ -1,7 +1,7 @@
 ---
 title: Who is Moovendhan the cybertechmind
 url: /2025/02/moovendhan-the-cybertechmind.html
-imported: d3e37a5c502d2e55
+imported: 7e48c1dc0b570ea6
 ---
 
 I'm Moovendhan V, an AWS Cloud and Backend Engineer from Puducherry, India. I design AWS architectures, build CI/CD pipelines and write infrastructure as code with Terraform. CyberTechMind is the name of this blog and of my YouTube channel, where I explain cloud and security topics in simple words.

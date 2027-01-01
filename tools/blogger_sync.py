@@ -160,8 +160,10 @@ class Doc:
 
 
 def import_mark(source):
-    """The fingerprint of a file as it came from the blog, without its own "imported:" line."""
-    return hashlib.sha256(re.sub(r'(?m)^imported:.*\n', '', source.replace('\r\n', '\n'), count=1).encode('utf-8')).hexdigest()[:16]
+    """The fingerprint of a file as it came from the blog, without its "imported:" line and its topics."""
+    top, line, text = source.replace('\r\n', '\n').partition('\n---\n')
+    top = re.sub(r'(?mi)^(?:imported|labels|tags):.*\n?', '', top + '\n')
+    return hashlib.sha256((top + line + text).encode('utf-8')).hexdigest()[:16]
 
 
 def picture_url(path):
@@ -274,6 +276,11 @@ def sync(blog, docs):
                 content, fingerprint = doc.finish(urls)
                 item = find(doc, items[doc.kind], fingerprint)
                 if doc.untouched and item is not None and mark_of(item)[0] is None:
+                    if doc.kind == 'posts' and doc.labels and sorted(doc.labels) != sorted(item.get('labels') or []):
+                        # only the topics are sent, so the text in Blogger stays exactly as it is
+                        backup(doc, item)
+                        item.update(blog.ask('PATCH', 'posts/%s' % item['id'], {'labels': doc.labels}))
+                        done[doc.path] = ('topics updated', item)
                     done.setdefault(doc.path, ('same as on the blog', item))
                     continue
                 publish = item is not None and item.get('status') == 'DRAFT' and not doc.draft

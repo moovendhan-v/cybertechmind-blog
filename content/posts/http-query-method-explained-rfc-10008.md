@@ -2,7 +2,7 @@
 title: What is the HTTP QUERY Method ? Full Guide with Examples
 labels: API Design, Backend development, HTTP, Networking, REST API, Software Engineering, Web Development, Web Standards
 url: /2026/07/http-query-method-explained-rfc-10008.html
-imported: 28837c7a41b4667f
+imported: 298d5f89ea7bd8bf
 ---
 
 ![](https://blogger.googleusercontent.com/img/a/AVvXsEix1mU2scosQIYRErcHjyOZrRQchBZxKuBo3wXVY3Ot4UcYzHIJu_rTyUjJlOjvOhmKo9DIM9hFnCYbaw_9pTAhm5ElucdgIOBEPMlPiaEJB1_MfYjJxWUU9MWVdA7vbnzCXjbWgqp1Dtswf4KANeJ83E453yBJVx9mg8q6kOjDmQE6_Y5lj6AQQXxoy70M=s1600)

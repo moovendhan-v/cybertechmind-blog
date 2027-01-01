@@ -1,7 +1,7 @@
 ---
 title: Contact
 url: /p/contact.html
-imported: 77c8573c9eda866c
+imported: 387882bbfda83d0d
 ---
 
 Did you find a mistake in a guide, have a question, or want to suggest a topic? Write to me.

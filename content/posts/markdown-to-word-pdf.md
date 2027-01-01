@@ -2,7 +2,7 @@
 title: How to Convert Markdown (.md) to Word (DOCX) and PDF Online for Free Guide
 labels: Documentation, DOCX, Free Tools, Markdown, Markdown Converter, Online Tools, PDF, Productivity, Tech Guide, Word
 url: /2026/07/markdown-to-word-pdf.html
-imported: b8a472175ab42a52
+imported: c385f658a528fbe3
 ---
 
 ## Introducing Md2Docs: The Ultimate Markdown to Word & PDF Converter

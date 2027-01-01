@@ -2,7 +2,7 @@
 title: How to Handling Transactions in PostgreSQL: BEGIN, COMMIT, ROLLBACK
 labels: ACID Compliance, Backend development, DatabaseSecurity, Nodejs, PostgreSQL, SQL Best Practices, SQL Transactions
 url: /2025/03/postgress-transactions.html
-imported: 9b212b7c869e4013
+imported: 6e9ae736ba8ec6d0
 ---
 
 ## Handling Transactions in PostgreSQL: A Comprehensive Guide with Node.js and Python Examples

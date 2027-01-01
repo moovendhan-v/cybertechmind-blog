@@ -2,7 +2,7 @@
 title: Cursor-Based vs Offset-Based Pagination: A quick overview
 labels: Backend development, PostgreSQL, SQL Best Practices
 url: /2026/05/cursor-based-vs-offset-based-pagination.html
-imported: 8f828f5f40ae17b2
+imported: c1d9c36e37b3d670
 ---
 
 ![cursor based paginations vs offset based paginations](https://blogger.googleusercontent.com/img/a/AVvXsEgyZy2clEEs6Lt2HPLs6et1jYJtVUFusJLtgc1RGe5NdHYTAHXLq1vBWCDiXxq7NY2v9RvhutCv2AjYgsbaW3o0K0ao63BK1rEYIL9YUhAc3J26f5zjc4flQPk-3WdhQuOL2IAYssTstygmWqSLlOJP69lgi7qs9mfyxOzKVyoTUhYKzx0EaSP0krXkoDuU=s16000)
