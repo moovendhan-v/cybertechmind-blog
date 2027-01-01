@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:class='data:blog.languageDirection' expr:data-theme='data:skin.vars.defaultTheme' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:class='data:blog.languageDirection' expr:data-theme='data:skin.vars.defaultTheme' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   <meta charset='UTF-8'/>
   <meta content='width=device-width,initial-scale=1' name='viewport'/>
@@ -30,12 +30,19 @@
   </b:if>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+  <noscript><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/></noscript>
   <script>
     //<![CDATA[
-    (function(){var h=document.documentElement,d=h.getAttribute('data-theme')||'dark',t=null;try{t=localStorage.getItem('cmTheme')}catch(e){}
+    (function(){var h=document.documentElement;h.classList.add('js');var d=h.getAttribute('data-theme')||'dark',t=null;try{t=localStorage.getItem('cmTheme')}catch(e){}
     if(!t){t=d==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):d}
     h.setAttribute('data-theme',t==='light'||t==='sepia'?t:'dark');try{h.setAttribute('data-sb',localStorage.getItem('cmSb')==='full'?'full':'min')}catch(e){h.setAttribute('data-sb','min')}})();
+    /* ask for the post, page or list now; theme.js picks the answer up in getJSON */
+    (function(){var p=location.pathname,u='';
+    if(p==='/')u='/feeds/posts/default?alt=json&max-results=12&start-index=1';
+    else if(/^\/p\//.test(p))u='/feeds/pages/default?alt=json&path='+encodeURIComponent(p);
+    else if(/^\/\d{4}\/\d\d\/.+/.test(p))u='/feeds/posts/default?alt=json&path='+encodeURIComponent(p);
+    if(u&&window.fetch){window.cmPre={u:u,r:fetch(u)};window.cmPre.r.catch(function(){})}})();
     //]]>
   </script>
 
@@ -44,9 +51,9 @@
 <Group description="Brand">
 <Variable name="brandName" description="Site name blank use the Blogger blog title automatically" type="string" default="" value=""/>
 <Variable name="tagline" description="Tagline brand panel" type="string" default="Practical guides on apps, Android, security and technology." value="Practical guides on apps, Android, security and technology."/>
-<Variable name="logoImage" description="Logo image URL blank text logo" type="string" default="https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&amp;w=128&amp;q=75" value="https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&amp;w=128&amp;q=75"/>
+<Variable name="logoImage" description="Logo image URL blank text logo" type="string" default="https://profile.cybertechmind.com/apple-touch-icon.png" value="https://profile.cybertechmind.com/apple-touch-icon.png"/>
 <Variable name="logoShape" description="Logo shape round or square" type="string" default="round" value="round"/>
-<Variable name="faviconUrl" description="Favicon URL png or ico blank Blogger default" type="string" default="https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&amp;w=64&amp;q=75" value="https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&amp;w=64&amp;q=75"/>
+<Variable name="faviconUrl" description="Favicon URL png or ico blank Blogger default" type="string" default="https://profile.cybertechmind.com/favicon-32x32.png" value="https://profile.cybertechmind.com/favicon-32x32.png"/>
 <Variable name="footerText" description="Footer text" type="string" default="All rights reserved." value="All rights reserved."/>
 <Variable name="contactUrl" description="Contact button URL" type="string" default="https://profile.cybertechmind.com" value="https://profile.cybertechmind.com"/>
 <Variable name="contactLabel" description="Contact button label" type="string" default="Contact us" value="Contact us"/>
@@ -88,9 +95,9 @@
 <Variable name="showToc" description="Post table of contents yes no" type="string" default="yes" value="yes"/>
 </Group>
 <Group description="Links Label URL separate links with a semicolon">
-<Variable name="menuLinks" description="Header menu" type="string" default="Articles|/search;About|/p/about.html;Contact|/p/contact.html" value="Articles|/search;About|/p/about.html;Contact|/p/contact.html"/>
-<Variable name="socialLinks" description="Social icons name X GitHub LinkedIn YouTube Facebook Instagram Telegram Website" type="string" default="X|https://x.com/;GitHub|https://github.com/;YouTube|https://www.youtube.com/" value="X|https://x.com/;GitHub|https://github.com/;YouTube|https://www.youtube.com/"/>
-<Variable name="footerLinks" description="Footer links" type="string" default="Archive|/search;Privacy|/p/privacy.html;Terms|/p/terms.html;Contact|/p/contact.html" value="Archive|/search;Privacy|/p/privacy.html;Terms|/p/terms.html;Contact|/p/contact.html"/>
+<Variable name="menuLinks" description="Header menu" type="string" default="Articles|/search;About|/p/about-us.html;Contact|https://profile.cybertechmind.com" value="Articles|/search;About|/p/about-us.html;Contact|https://profile.cybertechmind.com"/>
+<Variable name="socialLinks" description="Social icons name X GitHub LinkedIn YouTube Facebook Instagram Telegram Website" type="string" default="GitHub|https://github.com/moovendhan-v;LinkedIn|https://www.linkedin.com/in/moovendhanv;YouTube|https://www.youtube.com/@CyberTechMind" value="GitHub|https://github.com/moovendhan-v;LinkedIn|https://www.linkedin.com/in/moovendhanv;YouTube|https://www.youtube.com/@CyberTechMind"/>
+<Variable name="footerLinks" description="Footer links" type="string" default="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|https://profile.cybertechmind.com" value="Archive|/search;About|/p/about-us.html;Privacy|/p/privacy-policy.html;Disclaimer|/p/disclaimer.html;Contact|https://profile.cybertechmind.com"/>
 </Group>
 <Group description="Post blocks">
 <Variable name="codeDefault" description="Code windows start open or preview or closed" type="string" default="open" value="open"/>
@@ -103,9 +110,9 @@
 <Variable name="heroSub" description="Hero sub headline" type="string" default="Practical, tested tutorials with copy-paste code, diagrams and cheat sheets." value="Practical, tested tutorials with copy-paste code, diagrams and cheat sheets."/>
 </Group>
 <Group description="Author and trust">
-<Variable name="authorName" description="Author name blank use the Blogger author" type="string" default="" value=""/>
-<Variable name="authorRole" description="Author role or credentials" type="string" default="" value=""/>
-<Variable name="authorBio" description="Author bio one or two sentences" type="string" default="" value=""/>
+<Variable name="authorName" description="Author name blank use the Blogger author" type="string" default="Moovendhan V" value="Moovendhan V"/>
+<Variable name="authorRole" description="Author role or credentials" type="string" default="AWS Cloud and Backend Engineer" value="AWS Cloud and Backend Engineer"/>
+<Variable name="authorBio" description="Author bio one or two sentences" type="string" default="I build cloud infrastructure, APIs and developer tools." value="I build cloud infrastructure, APIs and developer tools."/>
 <Variable name="authorUrl" description="Author profile link" type="string" default="https://profile.cybertechmind.com" value="https://profile.cybertechmind.com"/>
 <Variable name="authorImage" description="Author photo URL" type="string" default="" value=""/>
 <Variable name="authorBanner" description="Author banner image URL wide 4 to 1 blank none" type="string" default="https://cdn.jsdelivr.net/gh/moovendhan-v/md2-slides@main/public/images/moovendhan_v_cybertechmind.png" value="https://cdn.jsdelivr.net/gh/moovendhan-v/md2-slides@main/public/images/moovendhan_v_cybertechmind.png"/>
@@ -141,7 +148,7 @@
 <Variable name="shareImage" description="Default share image URL Open Graph" type="string" default="" value=""/>
 <Variable name="gaId" description="Google Analytics 4 ID G XXXXXXX" type="string" default="" value=""/>
 <Variable name="twitter" description="Twitter or X handle without the at sign blank none" type="string" default="" value=""/>
-<Variable name="authorSameAs" description="Author profile links for SEO comma separated GitHub LinkedIn X" type="string" default="" value=""/>
+<Variable name="authorSameAs" description="Author profile links for SEO comma separated GitHub LinkedIn X" type="string" default="https://profile.cybertechmind.com,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind" value="https://profile.cybertechmind.com,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind"/>
 <Variable name="locale" description="Open Graph locale like en US" type="string" default="en_US" value="en_US"/>
 <Variable name="googleVerify" description="Google Search Console verification code" type="string" default="" value=""/>
 <Variable name="bingVerify" description="Bing Webmaster verification code" type="string" default="" value=""/>
@@ -163,7 +170,9 @@
   --bg:$(darkBg);--panel:$(darkPanel);--text:$(darkText);--muted:$(darkMuted);--line:$(darkLine);
   --width:$(contentWidth);--radius:$(cornerRadius);--read:700px;
   --on-accent:#fff;
+  --link:color-mix(in srgb,var(--accent) 50%,#fff); /* the accent, light enough to read on dark */
 }
+:root[data-theme="light"],:root[data-theme="sepia"]{--link:var(--accent)}
 :root[data-theme="light"]{
   --bg:$(lightBg);--panel:$(lightPanel);--text:$(lightText);--muted:$(lightMuted);--line:$(lightLine);
 }
@@ -220,7 +229,7 @@ button{font:inherit;color:inherit}
 .cm-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
 .cm-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 24px 0}
 .cm-panel-head h2{font-size:1.15rem}
-.cm-panel-head a{color:var(--accent);font-size:.9rem;font-weight:600}
+.cm-panel-head a{color:var(--link);font-size:.9rem;font-weight:600}
 .cm-panel-head a:hover{text-decoration:underline}
 .cm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm-post{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px}
@@ -232,12 +241,12 @@ button{font:inherit;color:inherit}
 .cm-post:hover .cm-img img,.cm-mini:hover .cm-img img,.cm-big:hover .cm-img img{transform:scale(1.03)}
 .cm-noimg{width:100%;height:100%;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,var(--panel)),var(--panel))}
 .cm-post h3{font-size:1.08rem}
-.cm-post h3 a:hover,.cm-mini h3 a:hover,.cm-big h2 a:hover,.cm-rel h3 a:hover{color:var(--accent)}
+.cm-post h3 a:hover,.cm-mini h3 a:hover,.cm-big h2 a:hover,.cm-rel h3 a:hover{color:var(--link)}
 .cm-ex{color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm-meta{color:var(--muted);font-size:.84rem}
 .cm-meta .dot::before{content:"\00b7";margin:0 .5em}
 .cm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
-.cm-more{color:var(--accent);font-weight:600;font-size:.88rem;white-space:nowrap}
+.cm-more{color:var(--link);font-weight:600;font-size:.88rem;white-space:nowrap}
 .cm-more:hover{text-decoration:underline}
 .cm-listing-head{padding:8px 0 24px}
 .cm-listing-head h1{font-size:1.8rem}
@@ -281,7 +290,7 @@ button{font:inherit;color:inherit}
 /* 8. ARTICLE PAGE ---------------------------------------------------- */
 .cm-article{padding:36px clamp(18px,5vw,56px) 40px}
 .cm-crumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;color:var(--muted);font-size:.84rem;margin-bottom:18px}
-.cm-crumbs a:hover{color:var(--accent)}
+.cm-crumbs a:hover{color:var(--link)}
 .cm-title{text-align:center;font-size:clamp(1.8rem,4vw,2.7rem);max-width:820px;margin:0 auto 12px}
 .cm-sub{text-align:center;color:var(--muted);font-size:1.1rem;max-width:680px;margin:0 auto 14px}
 .cm-artmeta{text-align:center;color:var(--muted);font-size:.86rem;margin-bottom:26px}
@@ -297,12 +306,12 @@ button{font:inherit;color:inherit}
 .cm-toc ol{margin:10px 0 0;padding-left:20px;color:var(--muted)}
 .cm-toc li{margin:4px 0}
 .cm-toc li.l3{margin-left:16px}
-.cm-toc a:hover{color:var(--accent)}
+.cm-toc a:hover{color:var(--link)}
 .cm-body{font-size:1.06rem;line-height:1.78;overflow-wrap:anywhere}
 .cm-body>*{margin:0 0 1.25em}
 .cm-body h2{font-size:1.55rem;margin-top:1.8em}
 .cm-body h3{font-size:1.25rem;margin-top:1.5em}
-.cm-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.cm-body a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .cm-body img{border-radius:10px;margin:0 auto}
 .cm-body .separator,.cm-body .tr-caption-container{text-align:center}
 .cm-body .separator a{margin:0!important}
@@ -315,10 +324,10 @@ button{font:inherit;color:inherit}
 .cm-body iframe,.cm-body video{max-width:100%}
 .cm-tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px auto 0;max-width:var(--read)}
 .cm-tags a{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;transition:color .15s,border-color .15s}
-.cm-tags a:hover{color:var(--accent);border-color:var(--accent)}
+.cm-tags a:hover{color:var(--link);border-color:var(--accent)}
 .cm-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px auto 0;max-width:var(--read);color:var(--muted);font-size:.88rem}
 .cm-share a,.cm-share button{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--text);font-size:.85rem}
-.cm-share a:hover,.cm-share button:hover{border-color:var(--accent);color:var(--accent)}
+.cm-share a:hover,.cm-share button:hover{border-color:var(--accent);color:var(--link)}
 .cm-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:120}
 .cm-static{padding:36px clamp(18px,5vw,56px) 40px}
 
@@ -327,7 +336,7 @@ button{font:inherit;color:inherit}
 .cm-comments h4,.cm-comments .comment-form h4{font-size:1rem;margin-bottom:12px}
 .cm-comments iframe{width:100%;border:0;background:transparent}
 .cm-comments .comments .comment-block{margin:12px 0}
-.cm-comments a{color:var(--accent)}
+.cm-comments a{color:var(--link)}
 .cm-comments ol,.cm-comments ul{list-style:none;padding:0;margin:0}
 .cm-comments .avatar-image-container{display:none}
 .cm-comments .comment-content{margin:6px 0}
@@ -408,7 +417,7 @@ body:not(.pt-index):not(.pt-item) .cm-brand{display:none}
 .cm-article{padding:0;margin:0 0 20px;background:none;border:0}
 .cm-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .cm-topics a{font-size:.85rem;padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);transition:border-color .15s,color .15s}
-.cm-topics a:hover{border-color:var(--accent);color:var(--accent)}
+.cm-topics a:hover{border-color:var(--accent);color:var(--link)}
 .cm-title{text-align:left;font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;max-width:none;margin:0 0 14px}
 .cm-sub{text-align:left;color:var(--muted);font-size:1.3rem;line-height:1.45;max-width:none;margin:0 0 26px}
 .cm-author{display:flex;align-items:center;gap:14px;margin:0 0 20px}
@@ -441,7 +450,7 @@ body:not(.pt-index):not(.pt-item) .cm-brand{display:none}
 .cm-toc li.l3 a{padding-left:28px;font-size:.88rem}
 .cm-toc a{display:block;padding:6px 12px 6px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);line-height:1.4;transition:color .15s,border-color .15s}
 .cm-toc a:hover{color:var(--text)}
-.cm-toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.cm-toc a.on{color:var(--link);border-left-color:var(--accent);font-weight:600}
 .cm-about{font-size:.92rem;color:var(--muted)}
 .cm-about b{display:block;color:var(--text);font-size:1.02rem;margin-bottom:6px}
 .cm-about p{margin:0 0 10px}
@@ -505,7 +514,7 @@ body.is-home .cm-home-only{display:block}
 .cm-feat-sec .widget{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
 .cm-feat-sec .widget>h2,.cm-feat-sec .widget>.title{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 14px;font-weight:600}
 .cm-feat-sec .post-summary h3,.cm-feat-sec .post-summary h3 a{font-size:1.4rem;font-weight:700;color:var(--text)}
-.cm-feat-sec .post-summary a:hover{color:var(--accent)}
+.cm-feat-sec .post-summary a:hover{color:var(--link)}
 .cm-feat-sec img{border-radius:10px;width:100%;height:auto;margin-bottom:12px}
 
 /* sidebar + sidebar-like areas */
@@ -520,7 +529,7 @@ body.is-home .cm-home-only{display:block}
 .cm-sidebar .widget ul,.cm-foot-col .widget ul{list-style:none;margin:0;padding:0}
 .cm-sidebar .widget li,.cm-foot-col .widget li{margin:0;padding:6px 0;border-top:1px solid var(--line)}
 .cm-sidebar .widget li:first-child,.cm-foot-col .widget li:first-child{border-top:0}
-.cm-sidebar .widget a:hover,.cm-foot-col .widget a:hover{color:var(--accent)}
+.cm-sidebar .widget a:hover,.cm-foot-col .widget a:hover{color:var(--link)}
 .widget .widget-content{color:var(--muted);font-size:.93rem;line-height:1.6}
 .widget img{max-width:100%;height:auto}
 /* labels: list + cloud as chips */
@@ -606,11 +615,11 @@ body.is-home .cm-home-only{display:block}
 .cm-row-img img{width:100%;height:100%;object-fit:cover}
 .cm-row-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .cm-row-t{font-weight:600;font-size:.92rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .15s}
-.cm-row:hover .cm-row-t{color:var(--accent)}
+.cm-row:hover .cm-row-t{color:var(--link)}
 .cm-catnav ul{list-style:none;margin:0;padding:0}
 .cm-catnav a{display:block;padding:7px 12px;border-radius:8px;color:var(--muted);font-size:.93rem;transition:background .15s,color .15s}
 .cm-catnav a:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
-.cm-catnav a.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+.cm-catnav a.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--link);font-weight:600}
 .cm-about{font-size:.9rem;color:var(--muted);margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
 .cm-about b{display:block;color:var(--text);margin-bottom:4px}
 .cm-about p{margin:0}
@@ -707,7 +716,7 @@ body.is-home .cm-home-only{display:block}
 .cm-sb-menu{list-style:none;margin:0;padding:0}
 .cm-sb-item{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;background:none;border-radius:10px;color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;text-align:left;transition:background .15s,color .15s}
 .cm-sb-item:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
-.cm-sb-item.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+.cm-sb-item.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--link);font-weight:600}
 .cm-sb-label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-sb-chev{margin-left:auto;color:var(--muted);transition:transform .2s}
 .cm-sb-li.has-sub.open>.cm-sb-item .cm-sb-chev{transform:rotate(90deg)}
@@ -717,11 +726,11 @@ body.is-home .cm-home-only{display:block}
 .cm-sb-sub li{margin:0}
 .cm-sb-sub a{display:block;padding:7px 10px;border-radius:8px;color:var(--muted);font-size:.9rem;line-height:1.4;transition:background .15s,color .15s}
 .cm-sb-sub a:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
-.cm-sb-sub a.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.cm-sb-sub a.on{color:var(--link);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
 .cm-sb-sub li.l3 a{padding-left:22px;font-size:.86rem}
 .cm-sb-sub .cm-sk{margin:10px 8px}
 .cm-sb-foot{display:flex;align-items:center;gap:12px;padding:12px 8px 8px;margin-top:14px;border-top:1px solid var(--line);color:var(--text);border-radius:12px;transition:background .15s}
-.cm-sb-av{flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.cm-sb-av{flex:none;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--link);display:flex;align-items:center;justify-content:center}
 .cm-sb .cm-ad{margin:14px 0 0}
 /* collapsed icon rail (desktop) */
 @media (min-width:1241px){
@@ -778,8 +787,8 @@ body.is-home .cm-home-only{display:block}
 .cm-mlink{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;color:var(--muted);font-size:.93rem;line-height:1.4;transition:color .15s,transform .15s}
 .cm-mlink span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm-mlink small{flex:none;font-size:.78rem;opacity:.75}
-.cm-mlink:hover{color:var(--accent);transform:translateX(3px)}
-.cm-mall{color:var(--accent);font-weight:600;margin-top:6px}
+.cm-mlink:hover{color:var(--link);transform:translateX(3px)}
+.cm-mall{color:var(--link);font-weight:600;margin-top:6px}
 .cm-mlist.two{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
 .cm-promo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:250px;padding:20px;border-radius:14px;overflow:hidden;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,#000),#10111a) center/cover;isolation:isolate}
 .cm-promo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.08) 70%);z-index:-1}
@@ -905,6 +914,15 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 :root[data-sb="min"] .cm-sb-head{border-color:transparent;background:none}
 @media(max-width:900px){.cm-logo span{font-size:.98rem}}
 
+/* ---------- the posts as Blogger prints them, before theme.js has run ---------- */
+.cm-ssr{max-width:860px;margin:0 auto;padding:24px 0}
+.cm-content>.cm-ssr{max-width:none;margin:0;padding:0}
+.cm-ssr-list article{margin:0 0 28px}
+.js .cm-ssr-list{display:none}
+.cm-article>.cm-crumbs{justify-content:flex-start;text-align:left}
+.cm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1240px){.cm-loading{min-height:130vh}} /* the side column waits below the screen, so nothing jumps when the text arrives */
+
 /* =====================================================================
    19. POST BLOCKS (code windows, mermaid, callouts, figures, slider, tables)
    ===================================================================== */
@@ -920,7 +938,7 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-win{margin:0 0 1.5em;border:1px solid var(--code-line);border-radius:12px;background:var(--code-bg);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);font-family:Inter,system-ui,sans-serif}
 .cm-win-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--code-bar);border-bottom:1px solid var(--code-line);cursor:pointer;user-select:none}
 .cm-win[data-state="closed"] .cm-win-bar{border-bottom-color:transparent}
-.cm-dots{display:flex;gap:8px;flex:none}
+.cm-dots{display:flex;gap:12px;flex:none}
 .cm-dots .d{position:relative;width:13px;height:13px;padding:0;border:0;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:700 9px/1 Inter,sans-serif;color:rgba(0,0,0,.55)}
 .cm-dots .r{background:#ff5f57}.cm-dots .y{background:#febc2e}.cm-dots .g{background:#28c840}
 .cm-dots:hover .r::before{content:"\00d7";font-size:12px}
@@ -948,7 +966,7 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-win-view{display:flex;overflow:auto;max-height:none}
 .cm-win[data-state="preview"] .cm-win-view{max-height:15.5em}
 .cm-win[data-state="preview"][data-long] .cm-win-more{display:flex}
-.cm-gutter{flex:none;padding:16px 0 16px 14px;text-align:right;white-space:pre;color:var(--code-muted);opacity:.6;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:none;min-width:2.6em}
+.cm-gutter{flex:none;padding:16px 0 16px 14px;text-align:right;white-space:pre;color:var(--code-muted);font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;user-select:none;min-width:2.6em}
 .cm-pre{flex:1;margin:0;padding:16px 18px;background:none;border:0;border-radius:0;overflow:visible;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--code-fg);tab-size:2;white-space:pre}
 .cm-pre code{font:inherit;background:none;padding:0;color:inherit;white-space:inherit}
 .cm-win.is-term .cm-pre code::selection{background:rgba(40,200,64,.25)}
@@ -972,7 +990,7 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 /* ---- mermaid ---- */
 .cm-mermaid{margin:0 0 1.5em;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .cm-mm-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.cm-mm-src{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
+.cm-mm-src{border:0;background:none;color:var(--link);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
 .cm-mm-view{padding:20px;overflow:auto;text-align:center}
 .cm-mm-view svg{max-width:100%;height:auto}
 .cm-mm-code{margin:0;padding:14px 16px;border-top:1px solid var(--line);background:var(--code-bg);color:var(--code-fg);font:13px/1.6 ui-monospace,Menlo,monospace;overflow:auto}
@@ -1025,8 +1043,8 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-tablewrap caption{caption-side:top;padding:12px 16px;text-align:left;font-weight:650}
 .cm-tablewrap th.sort{cursor:pointer}
 .cm-tablewrap th.sort::after{content:"\2195";margin-left:6px;opacity:.4}
-.cm-tablewrap th[data-dir="asc"]::after{content:"\2191";opacity:1;color:var(--accent)}
-.cm-tablewrap th[data-dir="desc"]::after{content:"\2193";opacity:1;color:var(--accent)}
+.cm-tablewrap th[data-dir="asc"]::after{content:"\2191";opacity:1;color:var(--link)}
+.cm-tablewrap th[data-dir="desc"]::after{content:"\2193";opacity:1;color:var(--link)}
 .cm-tablewrap code{white-space:nowrap}
 .cm-tfilter{display:block;width:calc(100% - 24px);margin:12px;padding:9px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:.9rem}
 .sticky-first td:first-child,.sticky-first th:first-child{position:sticky;left:0;background:var(--panel)}
@@ -1092,7 +1110,7 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 /* series */
 .cm-series-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:.88rem;color:var(--text);transition:border-color .15s}
 .cm-series-top:hover{border-color:var(--accent)}
-.cm-st-k{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cm-st-k{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
 .cm-st-p{margin-left:auto;color:var(--muted);font-weight:600}
 .cm-series{margin:34px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .cm-series h2{font-size:1.05rem;margin:0 0 12px}
@@ -1101,8 +1119,8 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 .cm-series li:first-child{border-top:0}
 .cm-series li::before{content:counter(ser);flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
 .cm-series li.cur::before{background:var(--accent);border-color:var(--accent);color:#fff}
-.cm-series li a:hover{color:var(--accent)}
-.cm-series li small{margin-left:auto;font-size:.72rem;color:var(--accent);font-weight:700}
+.cm-series li a:hover{color:var(--link)}
+.cm-series li small{margin-left:auto;font-size:.72rem;color:var(--link);font-weight:700}
 .cm-series-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
 .cm-series-nav .cm-btn{max-width:100%;white-space:normal;text-align:left}
 /* author box */
@@ -1114,7 +1132,7 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 .cm-w-tx b{font-size:1.08rem}
 .cm-w-role{display:block;color:var(--muted);font-size:.88rem}
 .cm-w-tx p{margin:8px 0 0;color:var(--muted);font-size:.93rem;line-height:1.55}
-.cm-w-link{display:inline-block;margin-top:10px;color:var(--accent);font-weight:600;font-size:.88rem}
+.cm-w-link{display:inline-block;margin-top:10px;color:var(--link);font-weight:600;font-size:.88rem}
 .cm-w-link:hover{text-decoration:underline}
 /* download card */
 .cm-body a.cm-download{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;margin:0 0 1.5em;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
@@ -1140,7 +1158,7 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 .cm-feature{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:28px}
 .cm-fmain{display:flex;flex-direction:column;padding:18px 24px 6px;min-width:0}
 .cm-fmain .cm-big{padding:12px 0 14px;flex:1}
-.cm-fkick{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cm-fkick{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
 .cm-hlist .cm-fkick{color:var(--muted);padding:10px 0 4px}
 .cm-live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
 .cm-hlist{justify-content:flex-start;padding:8px 20px 12px}
@@ -1151,13 +1169,13 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 .cm-aboutauthor .cm-banner-strip{margin:0}
 .cm-cap{margin:12px 2px 0;color:var(--muted);font-size:.95rem;line-height:1.55}
 .cm-cap b{color:var(--text)}
-.cm-cap a{color:var(--accent);font-weight:600;white-space:nowrap}
+.cm-cap a{color:var(--link);font-weight:600;white-space:nowrap}
 .cm-writer.has-banner>.cm-fkick{margin:0 0 10px}
 @media(max-width:900px){.cm-feature{grid-template-columns:1fr}.cm-fmain{padding:16px 16px 4px}.cm-hlist{border-left:0;border-top:1px solid var(--line)}}
 
 /* 28. SEO: breadcrumbs, related, sitemap page ------------------------- */
 .cm-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);margin:0 0 14px}
-.cm-crumbs a{color:var(--muted)}.cm-crumbs a:hover{color:var(--accent)}
+.cm-crumbs a{color:var(--muted)}.cm-crumbs a:hover{color:var(--link)}
 .cm-crumbs .sep{opacity:.5}.cm-crumbs .cur{color:var(--text);opacity:.8}
 .cm-related{margin:34px 0}
 .cm-rel-h{font-size:1.15rem;margin:0 0 14px}
@@ -1173,21 +1191,21 @@ h2:hover>.cm-anchor,h3:hover>.cm-anchor,h4:hover>.cm-anchor{opacity:.8}
 .cm-nrow:first-child{border-top:0}
 .cm-nrow::before{content:counter(nr,decimal-leading-zero);position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:.8rem;font-weight:700;color:var(--muted);opacity:.7;font-variant-numeric:tabular-nums}
 .cm-nrow-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.cm-nrow-k{display:flex;align-items:center;gap:8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.cm-nrow-k{display:flex;align-items:center;gap:8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--link)}
 .cm-nrow-k b{font-weight:700}
 .cm-nrow-k .cm-lv{font-style:normal;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .cm-nrow-t{font-size:.95rem;font-weight:600;line-height:1.3;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm-nrow-m{font-size:.76rem;color:var(--muted)}
 .cm-nrow-img{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--text) 6%,transparent)}
 .cm-nrow-img img{width:100%;height:100%;object-fit:cover;display:block}
-.cm-nrow:hover .cm-nrow-t{color:var(--accent)}
-.cm-nrow:hover::before{color:var(--accent);opacity:1}
+.cm-nrow:hover .cm-nrow-t{color:var(--link)}
+.cm-nrow:hover::before{color:var(--link);opacity:1}
 @media(max-width:900px){.cm-nrow{flex:none}}
 
 /* 30. Community / connect blocks -------------------------------------- */
 .cm-connect{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin:0 0 28px;padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel))}
 .cm-cn-tx{flex:1 1 280px;min-width:0}
-.cm-cn-k{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cm-cn-k{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
 .cm-connect h2{font-size:1.25rem;margin:4px 0 4px}
 .cm-connect p{margin:0;color:var(--muted);font-size:.95rem}
 .cm-cn-row{display:flex;flex-wrap:wrap;gap:10px}
@@ -1233,7 +1251,7 @@ body.find-open{overflow:hidden}
 .cm-fsel select{appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;color:var(--text);font:inherit;font-size:.85rem;font-weight:500;padding:7px 18px 7px 0;cursor:pointer;max-width:170px;text-overflow:ellipsis}
 .cm-fsel::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .cm-fsel:focus-within{border-color:var(--accent)}
-.cm-find-clear{margin-left:auto;border:0;background:none;color:var(--accent);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.cm-find-clear{margin-left:auto;border:0;background:none;color:var(--link);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
 .cm-find-clear:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .cm-find-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);max-height:34vh;overflow:auto;scrollbar-width:thin}
 .cm-chip2{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
@@ -1244,7 +1262,7 @@ body.find-open{overflow:hidden}
 .cm-chip2.on small{color:rgba(255,255,255,.8)}
 .cm-find-list{flex:1;min-height:120px;overflow:auto;padding:8px;scrollbar-width:thin}
 .cm-find-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.cm-find-h button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
+.cm-find-h button{border:0;background:none;color:var(--link);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
 .cm-find-recent{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px}
 .cm-res{display:flex;align-items:flex-start;gap:14px;padding:10px 12px;border-radius:12px;color:var(--text);transition:background .12s}
 .cm-res:hover,.cm-res.sel{background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -1262,7 +1280,7 @@ body.find-open{overflow:hidden}
 .cm-find mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .cm-find-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 20px;text-align:center;color:var(--muted)}
 .cm-find-empty b{color:var(--text);font-size:1rem}
-.cm-find-more,.cm-find-all{display:block;width:calc(100% - 16px);margin:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font:inherit;font-size:.88rem;font-weight:600;text-align:center;cursor:pointer}
+.cm-find-more,.cm-find-all{display:block;width:calc(100% - 16px);margin:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--link);font:inherit;font-size:.88rem;font-weight:600;text-align:center;cursor:pointer}
 .cm-find-more:hover,.cm-find-all:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .cm-find-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 .cm-find-keys{display:flex;gap:14px}
@@ -1295,7 +1313,7 @@ body.find-open{overflow:hidden}
 .cm-sb .cm-ad{margin:auto 0;padding:14px 0;text-align:center;overflow:hidden;max-width:100%}
 .cm-sb .cm-ad .widget{min-height:0}
 :root[data-sb="min"] .cm-sb .cm-ad{display:none}
-.cm-chip2.more{border-style:dashed;color:var(--accent);font-weight:600}
+.cm-chip2.more{border-style:dashed;color:var(--link);font-weight:600}
 .cm-chip2.more:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 
 /* =====================================================================
@@ -1319,7 +1337,7 @@ body.find-open{overflow:hidden}
 .cm-tool{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .cm-tool .cm-i{width:15px;height:15px}
 .cm-tool:hover{color:var(--text);border-color:var(--muted)}
-.cm-tool.on{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.cm-tool.on{color:var(--link);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .cm-tool-save.on .cm-i{fill:currentColor}
 .cm-rd-wrap{position:absolute;left:0;top:calc(100% + 6px);z-index:30}
 .cm-rd-pop{width:320px;max-width:calc(100vw - 32px);padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 20px 50px rgba(0,0,0,.35);display:grid;gap:12px}
@@ -1344,7 +1362,7 @@ body.find-open{overflow:hidden}
 .cm-focus-exit .cm-i{width:15px;height:15px}
 :root:not(.focus) .cm-focus-exit{display:none}
 /* progress helpers in the sidebar contents */
-.cm-toc-meta{list-style:none;margin:2px 0 6px!important;padding:2px 10px;font-size:.74rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.cm-toc-meta{list-style:none;margin:2px 0 6px!important;padding:2px 10px;font-size:.74rem;font-weight:700;color:var(--link);letter-spacing:.02em}
 .cm-sb-sub a.done::after{content:"\2713";margin-left:6px;color:#22c55e;font-weight:700;font-size:.8em}
 .cm-sb-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 /* toast */
@@ -1365,7 +1383,7 @@ body.find-open{overflow:hidden}
 .cm-helpful{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:600}
 .cm-vote{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s}
 .cm-vote .cm-i{width:15px;height:15px}
-.cm-vote:hover{border-color:var(--accent);color:var(--accent)}
+.cm-vote:hover{border-color:var(--accent);color:var(--link)}
 .cm-thanks{color:var(--muted);font-weight:500}
 /* up next */
 .cm-nextup{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;margin:34px 0 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:border-color .15s,transform .15s}
@@ -1373,7 +1391,7 @@ body.find-open{overflow:hidden}
 .cm-nu-img{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--text) 7%,transparent)}
 .cm-nu-img img{width:100%;height:100%;object-fit:cover}
 .cm-nu-tx{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
-.cm-nu-k{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cm-nu-k{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
 .cm-nu-tx strong{font-size:1.2rem;line-height:1.3}
 .cm-nu-s{color:var(--muted);font-size:.9rem;line-height:1.5}
 @media (max-width:720px){.cm-nextup{grid-template-columns:1fr}}
@@ -1386,23 +1404,23 @@ body.find-open{overflow:hidden}
 .cm-body .cm-changelog-box summary{font-size:.85rem;color:var(--muted)}
 .cm-changelog-box ul{margin:0;padding:6px 16px 12px;list-style:none}
 .cm-changelog-box li{display:flex;gap:14px;padding:5px 0}
-.cm-changelog-box time{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.cm-changelog-box time{flex:none;color:var(--link);font-weight:700;font-variant-numeric:tabular-nums}
 .cm-win.wrap .cm-pre{white-space:pre-wrap;word-break:break-word}
 .cm-win-wrapbtn{padding:4px 9px}
-.cm-upd{color:var(--accent)}
+.cm-upd{color:var(--link)}
 
 /* =====================================================================
    23. HOME: hero, tiles, continue reading, series cards, filters, news strip
    ===================================================================== */
 .cm-hero2{margin:0 0 24px;padding:34px 34px 28px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(900px 300px at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),var(--panel);display:grid;gap:14px}
-.cm-hero2-k{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.cm-hero2-k{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}
 .cm-hero2 h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;max-width:720px}
 .cm-hero2 p{margin:0;color:var(--muted);font-size:1.1rem;max-width:620px;line-height:1.55}
 .cm-hero2-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .cm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:10px}
 .cm-tile{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .15s,transform .15s}
 .cm-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
-.cm-tile-i{flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.cm-tile-i{flex:none;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--link);display:flex;align-items:center;justify-content:center}
 .cm-tile-i .cm-i{width:20px;height:20px}
 .cm-tile-t{display:flex;flex-direction:column;min-width:0;flex:1}
 .cm-tile-t b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1426,7 +1444,7 @@ body.find-open{overflow:hidden}
 .cm-img{position:relative}
 .cm-lvl{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .cm-lvl.lv-beginner{background:#16a34a}.cm-lvl.lv-intermediate{background:#d97706}.cm-lvl.lv-advanced{background:#dc2626}
-.cm-topic{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.cm-topic{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--link)}
 
 @media (max-width:720px){
   .cm-tools{gap:6px}
@@ -1448,7 +1466,7 @@ body.find-open{overflow:hidden}
 .cm-lp-media{aspect-ratio:16/8;background:color-mix(in srgb,var(--text) 7%,transparent);overflow:hidden}
 .cm-lp-media img{width:100%;height:100%;object-fit:cover;display:block}
 .cm-lp-body{padding:12px 14px 14px;display:grid;gap:6px}
-.cm-lp-k{display:flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cm-lp-k{display:flex;align-items:center;gap:7px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
 .cm-lp-fav{width:16px;height:16px;border-radius:4px;flex:none}
 .cm-lp-t{font-size:.98rem;font-weight:700;line-height:1.3;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cm-lp-d{font-size:.84rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1521,19 +1539,12 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   </b:if>
 </head>
 
-<body expr:class='(data:view.isSingleItem ? &quot;pt-item&quot; : (data:view.isPage ? &quot;pt-static_page&quot; : (data:view.isError ? &quot;pt-error_page&quot; : &quot;pt-index&quot;))) + (data:view.isHomepage ? &quot; is-home&quot; : &quot;&quot;)' expr:data-brand='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title' expr:data-cat-count='data:skin.vars.catCount' expr:data-cat-exclude='data:skin.vars.catExclude' expr:data-cat-posts='data:skin.vars.catPosts' expr:data-ad-para='data:skin.vars.adParagraph' expr:data-toc='data:skin.vars.showToc' expr:data-sb-default='data:skin.vars.sidebarDefault' expr:data-show-footer='data:skin.vars.showFooter' expr:data-show-lsb='data:skin.vars.showLeftSidebar' expr:data-show-rrail='data:skin.vars.showRightRail' expr:data-show-subnav='data:skin.vars.showHeaderCategories' expr:data-link-previews='data:skin.vars.linkPreviews' expr:data-hero-sub='data:skin.vars.heroSub' expr:data-hero-title='data:skin.vars.heroTitle' expr:data-news-action='data:skin.vars.newsletterAction' expr:data-news-text='data:skin.vars.newsletterText' expr:data-news-title='data:skin.vars.newsletterTitle' expr:data-show-hero='data:skin.vars.showHero' expr:data-show-news='data:skin.vars.showNewsletter' expr:data-author-banner='data:skin.vars.authorBanner' expr:data-author-banner-link='data:skin.vars.authorBannerLink' expr:data-show-banner-home='data:skin.vars.showBannerHome' expr:data-author-bio='data:skin.vars.authorBio' expr:data-author-image='data:skin.vars.authorImage' expr:data-author-name='data:skin.vars.authorName' expr:data-author-role='data:skin.vars.authorRole' expr:data-author-url='data:skin.vars.authorUrl' expr:data-community-label='data:skin.vars.communityLabel' expr:data-community-url='data:skin.vars.communityUrl' expr:data-sec-notice='data:skin.vars.securityNotice' expr:data-show-sec='data:skin.vars.showSecurityNotice' expr:data-code-default='data:skin.vars.codeDefault' expr:data-code-lines='data:skin.vars.codeLines' expr:data-subtitle='data:skin.vars.showSubtitle' expr:data-hero-image='data:skin.vars.showHeroImage' expr:data-ga='data:skin.vars.gaId' expr:data-twitter='data:skin.vars.twitter' expr:data-author-same-as='data:skin.vars.authorSameAs' expr:data-locale='data:skin.vars.locale' expr:data-show-connect='data:skin.vars.showConnect' expr:data-connect-places='data:skin.vars.connectPlaces' expr:data-connect-title='data:skin.vars.connectTitle' expr:data-connect-text='data:skin.vars.connectText' expr:data-discord-url='data:skin.vars.discordUrl' expr:data-telegram-url='data:skin.vars.telegramUrl' expr:data-whatsapp-url='data:skin.vars.whatsappUrl' expr:data-slack-url='data:skin.vars.slackUrl' expr:data-reddit-url='data:skin.vars.redditUrl' expr:data-custom-channel-url='data:skin.vars.customChannelUrl' expr:data-custom-channel-label='data:skin.vars.customChannelLabel' expr:data-logo-shape='data:skin.vars.logoShape' expr:data-share-image='data:skin.vars.shareImage' expr:data-logo='data:skin.vars.logoImage' expr:data-followers-api='data:skin.vars.followersApi'>
+<body expr:class='(data:view.isPage ? &quot;pt-static_page&quot; : (data:view.isSingleItem ? &quot;pt-item&quot; : (data:view.isError ? &quot;pt-error_page&quot; : &quot;pt-index&quot;))) + (data:view.isHomepage ? &quot; is-home&quot; : &quot;&quot;)' expr:data-brand='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title' expr:data-cat-count='data:skin.vars.catCount' expr:data-cat-exclude='data:skin.vars.catExclude' expr:data-cat-posts='data:skin.vars.catPosts' expr:data-ad-para='data:skin.vars.adParagraph' expr:data-toc='data:skin.vars.showToc' expr:data-sb-default='data:skin.vars.sidebarDefault' expr:data-show-footer='data:skin.vars.showFooter' expr:data-show-lsb='data:skin.vars.showLeftSidebar' expr:data-show-rrail='data:skin.vars.showRightRail' expr:data-show-subnav='data:skin.vars.showHeaderCategories' expr:data-link-previews='data:skin.vars.linkPreviews' expr:data-hero-sub='data:skin.vars.heroSub' expr:data-hero-title='data:skin.vars.heroTitle' expr:data-news-action='data:skin.vars.newsletterAction' expr:data-news-text='data:skin.vars.newsletterText' expr:data-news-title='data:skin.vars.newsletterTitle' expr:data-show-hero='data:skin.vars.showHero' expr:data-show-news='data:skin.vars.showNewsletter' expr:data-author-banner='data:skin.vars.authorBanner' expr:data-author-banner-link='data:skin.vars.authorBannerLink' expr:data-show-banner-home='data:skin.vars.showBannerHome' expr:data-author-bio='data:skin.vars.authorBio' expr:data-author-image='data:skin.vars.authorImage' expr:data-author-name='data:skin.vars.authorName' expr:data-author-role='data:skin.vars.authorRole' expr:data-author-url='data:skin.vars.authorUrl' expr:data-community-label='data:skin.vars.communityLabel' expr:data-community-url='data:skin.vars.communityUrl' expr:data-sec-notice='data:skin.vars.securityNotice' expr:data-show-sec='data:skin.vars.showSecurityNotice' expr:data-code-default='data:skin.vars.codeDefault' expr:data-code-lines='data:skin.vars.codeLines' expr:data-subtitle='data:skin.vars.showSubtitle' expr:data-hero-image='data:skin.vars.showHeroImage' expr:data-ga='data:skin.vars.gaId' expr:data-twitter='data:skin.vars.twitter' expr:data-author-same-as='data:skin.vars.authorSameAs' expr:data-locale='data:skin.vars.locale' expr:data-show-connect='data:skin.vars.showConnect' expr:data-connect-places='data:skin.vars.connectPlaces' expr:data-connect-title='data:skin.vars.connectTitle' expr:data-connect-text='data:skin.vars.connectText' expr:data-discord-url='data:skin.vars.discordUrl' expr:data-telegram-url='data:skin.vars.telegramUrl' expr:data-whatsapp-url='data:skin.vars.whatsappUrl' expr:data-slack-url='data:skin.vars.slackUrl' expr:data-reddit-url='data:skin.vars.redditUrl' expr:data-custom-channel-url='data:skin.vars.customChannelUrl' expr:data-custom-channel-label='data:skin.vars.customChannelLabel' expr:data-logo-shape='data:skin.vars.logoShape' expr:data-share-image='data:skin.vars.shareImage' expr:data-logo='data:skin.vars.logoImage' expr:data-followers-api='data:skin.vars.followersApi'>
   <a class='cm-skip' href='#cm-main'>Skip to content</a>
-  <noscript>
-    <div style='max-width:760px;margin:24px auto;padding:0 16px;font-family:sans-serif'>
-      <h1><data:view.title.escaped/></h1>
-      <b:if cond='data:blog.metaDescription != &quot;&quot;'><p><data:blog.metaDescription/></p></b:if>
-      <p>This site loads its articles with JavaScript. Browse them without it: <a expr:href='data:blog.homepageUrl + &quot;sitemap.xml&quot;'>sitemap</a> · <a expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;'>feed</a> · <a expr:href='data:blog.homepageUrl + &quot;p/sitemap.html&quot;'>all articles</a></p>
-    </div>
-  </noscript>
   <!-- THEME OPTIONS: paste or edit the JSON in the gadget below (Layout page). See README-CUSTOMISE.md for every key. -->
   <div class='cm-opts cm-lay'>
-    <b:section class='cm-opts-s' id='theme-options' maxwidgets='3' name='Theme Options - Click Edit on a gadget to change settings (JSON)' showaddelement='yes'>
-      <b:widget id='HTML151' locked='true' title='Layout and Sidebars (JSON)' type='HTML' visible='true'>
+    <b:section class='cm-opts-s' id='theme-options' name='Theme Options - Click Edit on a gadget to change settings (JSON)' showaddelement='yes'>
+      <b:widget id='HTML151' locked='true' title='Layout and Sidebars (JSON)' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config">
 {
@@ -1549,7 +1560,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
           <data:content/>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML152' locked='true' title='Brand, Logo and Hero (JSON)' type='HTML' visible='true'>
+      <b:widget id='HTML152' locked='true' title='Brand, Logo and Hero (JSON)' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-brand">
 {
@@ -1563,7 +1574,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
           <data:content/>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML153' locked='true' title='Community and SEO (JSON)' type='HTML' visible='true'>
+      <b:widget id='HTML153' locked='true' title='Community and SEO (JSON)' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-community">
 {
@@ -1602,10 +1613,10 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
         <span><b:eval expr='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title'/></span>
       </a>
       <div class='cm-logo-sec cm-lay'>
-        <b:section class='cm-logo-s' id='header-logo' maxwidgets='1' name='Header Logo - Click Edit to upload your logo, recommended height 34px' showaddelement='yes'>
+        <b:section class='cm-logo-s' id='header-logo' name='Header Logo - Click Edit to upload your logo, recommended height 34px' showaddelement='yes'>
         <b:widget id='Image151' locked='true' title='' type='Image' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='displayUrl'>https://profile.cybertechmind.com/_next/image?url=%2Fimages%2Fprofile-pic.jpg&amp;w=128&amp;q=75</b:widget-setting>
+            <b:widget-setting name='displayUrl'>https://profile.cybertechmind.com/apple-touch-icon.png</b:widget-setting>
             <b:widget-setting name='displayHeight'>128</b:widget-setting>
             <b:widget-setting name='displayWidth'>128</b:widget-setting>
             <b:widget-setting name='sectionWidth'>128</b:widget-setting>
@@ -1645,16 +1656,16 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
         </button>
         <nav aria-label='Topics' class='cm-mega-nav' id='cm-mega-nav'/>
         <nav aria-label='Primary' class='cm-nav cm-lay' id='cm-nav' expr:data-links='data:skin.vars.menuLinks'>
-          <b:section class='cm-menu-s' id='main-menu' maxwidgets='1' name='Header Menu - Click Edit to add or reorder links' showaddelement='yes'>
+          <b:section class='cm-menu-s' id='main-menu' name='Header Menu - Click Edit to add or reorder links' showaddelement='yes'>
           <b:widget id='LinkList153' locked='true' title='Main menu' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
               <b:widget-setting name='text-0'>Articles</b:widget-setting>
               <b:widget-setting name='link-0'>/search</b:widget-setting>
               <b:widget-setting name='text-1'>About</b:widget-setting>
-              <b:widget-setting name='link-1'>/p/about.html</b:widget-setting>
+              <b:widget-setting name='link-1'>/p/about-us.html</b:widget-setting>
               <b:widget-setting name='text-2'>Contact</b:widget-setting>
-              <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
+              <b:widget-setting name='link-2'>https://profile.cybertechmind.com</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main' var='this'>
               <div class='widget-content'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></div>
@@ -1677,8 +1688,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
   <!-- AD SLOT: header leaderboard -->
   <div class='cm-ad cm-wrap cm-lay'>
-    <b:section class='cm-adsec' id='ad-header' maxwidgets='1' name='Header Ads - Leaderboard below the header, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML161' locked='false' title='Header Ad (HTML/JavaScript)' type='HTML' visible='false'>
+    <b:section class='cm-adsec' id='ad-header' name='Header Ads - Leaderboard below the header, click Edit and paste ad code' showaddelement='yes'>
+        <b:widget id='HTML161' locked='false' title='Header Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1700,8 +1711,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     <!-- HOME ONLY: hero section + featured post gadgets -->
     <div class='cm-home-only cm-lay'>
       <div class='cm-hero-sec cm-lay'>
-        <b:section class='cm-hero-s' id='hero-section' maxwidgets='3' name='Hero Section - Home page text and search box, click Edit on each' showaddelement='yes'>
-        <b:widget id='Text151' locked='false' title='Practical guides on apps, Android and security' type='Text' visible='true'>
+        <b:section class='cm-hero-s' id='hero-section' name='Hero Section - Home page text and search box, click Edit on each' showaddelement='yes'>
+        <b:widget id='Text151' locked='false' title='Practical guides on apps, Android and security' type='Text' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[Tutorials, app reviews and tips for people who love technology.]]></b:widget-setting>
           </b:widget-settings>
@@ -1710,7 +1721,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
             <div class='widget-content'><data:content/></div>
           </b:includable>
         </b:widget>
-        <b:widget id='BlogSearch151' locked='false' title='Search the blog' type='BlogSearch' visible='true'>
+        <b:widget id='BlogSearch151' locked='false' title='Search the blog' type='BlogSearch' version='2' visible='true'>
           <b:includable id='main'>
             <div class='widget-content search-widget' role='search'>
               <form class='search-form' expr:action='data:blog.searchUrl'>
@@ -1723,14 +1734,14 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       </b:section>
       </div>
       <div class='cm-feat-sec cm-lay'>
-        <b:section class='cm-feat-s' id='featured-post' maxwidgets='1' name='Featured Post - Add a Featured Post gadget and pick a post' showaddelement='yes'/>
+        <b:section class='cm-feat-s' id='featured-post' name='Featured Post - Add a Featured Post gadget and pick a post' showaddelement='yes'/>
       </div>
     </div>
 
     <!-- AD SLOT: below feature strip (homepage; moved by JS) -->
     <div class='cm-ad cm-ad-home cm-lay'>
-      <b:section class='cm-adsec' id='ad-home' maxwidgets='1' name='Home Ads - Below the featured post, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML162' locked='false' title='Home Ad (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='ad-home' name='Home Ads - Below the featured post, click Edit and paste ad code' showaddelement='yes'>
+        <b:widget id='HTML162' locked='false' title='Home Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1741,10 +1752,68 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       </b:section>
     </div>
 
-    <b:section class='main' id='main' maxwidgets='1' name='Main Posts - Filled automatically from your posts, nothing to add' showaddelement='no'/>
+    <!-- The posts as Blogger itself prints them. Do not remove this gadget: search engines and link previews read
+           the article from here, and Blogger has to show a post itself to count a view. theme.js then replaces it
+           with the designed version; if the feed fails, this one stays. -->
+    <b:section class='main' id='main' name='Main Posts'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+          <b:widget-setting name='commentLabel'>Post a Comment</b:widget-setting>
+          <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+          <b:widget-setting name='authorLabel'>by</b:widget-setting>
+          <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+          <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+          <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+          <b:widget-setting name='reactionsLabel'/>
+          <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
+          <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showLocation'>false</b:widget-setting>
+          <b:widget-setting name='postLabelsLabel'>Tags:</b:widget-setting>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+          <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+          <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
+          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main' var='this'>
+          <b:if cond='data:view.isSingleItem'>
+            <b:loop values='data:posts' var='post'>
+              <article class='cm-ssr cm-article'>
+                <h1 class='cm-title'><data:post.title/></h1>
+                <b:if cond='data:view.isPost'>
+                  <p class='cm-meta'><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></p>
+                </b:if>
+                <div class='cm-body post-content entry-content'><data:post.body/></div>
+                <b:if cond='data:post.labels'>
+                  <p class='cm-tags'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a> </b:loop></p>
+                </b:if>
+              </article>
+            </b:loop>
+          <b:else/>
+            <div class='cm-ssr cm-ssr-list'>
+              <b:loop values='data:posts' var='post'>
+                <article>
+                  <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                  <p><data:post.snippets.long/></p>
+                </article>
+              </b:loop>
+              <b:if cond='data:olderPageUrl'><p><a expr:href='data:olderPageUrl'>Older posts</a></p></b:if>
+            </div>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
 
     <aside class='cm-sidebar cm-lay' id='cm-sidebar'>
-      <b:section class='cm-sidebar-s' id='sidebar' maxwidgets='20' name='Sidebar - On all pages, add any gadgets' showaddelement='yes'>
+      <b:section class='cm-sidebar-s' id='sidebar' name='Sidebar - On all pages, add any gadgets' showaddelement='yes'>
         <b:widget id='PopularPosts151' locked='false' title='Popular posts' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
@@ -1791,8 +1860,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
     <!-- POST PAGE: ads before content / follow by email / sidebar -->
     <div class='cm-ad cm-ad-post cm-ad-pa1 cm-lay'>
-      <b:section class='cm-adsec' id='post-ads-1' maxwidgets='1' name='Post Ads 1 - Before post content, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML163' locked='false' title='Post Ad 1 (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='post-ads-1' name='Post Ads 1 - Before post content, click Edit and paste ad code' showaddelement='yes'>
+        <b:widget id='HTML163' locked='false' title='Post Ad 1 (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1804,8 +1873,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     </div>
     <!-- AD SLOT: end of post (moved above the tags by JS) -->
     <div class='cm-ad cm-ad-post cm-ad-end cm-lay'>
-      <b:section class='cm-adsec' id='ad-end-post' maxwidgets='1' name='Post Ads 2 - After post content, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML164' locked='false' title='Post Ad 2 (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='ad-end-post' name='Post Ads 2 - After post content, click Edit and paste ad code' showaddelement='yes'>
+        <b:widget id='HTML164' locked='false' title='Post Ad 2 (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1818,8 +1887,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
     <!-- AD SLOT: inside article (moved after paragraph N by JS) -->
     <div class='cm-ad cm-ad-post cm-ad-in cm-lay'>
-      <b:section class='cm-adsec' id='ad-in-article' maxwidgets='1' name='Post Ads In Article - Inside the post after paragraph N' showaddelement='yes'>
-        <b:widget id='HTML165' locked='false' title='In-Article Ad (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='ad-in-article' name='Post Ads In Article - Inside the post after paragraph N' showaddelement='yes'>
+        <b:widget id='HTML165' locked='false' title='In-Article Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1830,8 +1899,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       </b:section>
     </div>
     <div class='cm-pitem cm-pfe cm-lay'>
-      <b:section class='cm-pfe-s' id='post-follow-email' maxwidgets='1' name='Post Follow By Email - After related posts, paste your subscribe form' showaddelement='yes'>
-        <b:widget id='HTML169' locked='false' title='Subscribe Form (HTML)' type='HTML' visible='false'>
+      <b:section class='cm-pfe-s' id='post-follow-email' name='Post Follow By Email - After related posts, paste your subscribe form' showaddelement='yes'>
+        <b:widget id='HTML169' locked='false' title='Subscribe Form (HTML)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1844,8 +1913,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
     <!-- AD SLOTS: post page side rails (moved into the left / right rails by JS) -->
     <div class='cm-ad cm-ad-sl cm-lay'>
-      <b:section class='cm-adsec' id='ad-side-left' maxwidgets='1' name='Left Sidebar Ads - Inside the left sidebar on all pages' showaddelement='yes'>
-        <b:widget id='HTML166' locked='false' title='Left Sidebar Ad (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='ad-side-left' name='Left Sidebar Ads - Inside the left sidebar on all pages' showaddelement='yes'>
+        <b:widget id='HTML166' locked='false' title='Left Sidebar Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1856,8 +1925,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       </b:section>
     </div>
     <div class='cm-ad cm-ad-post cm-ad-sr cm-lay'>
-      <b:section class='cm-adsec' id='ad-side-right' maxwidgets='1' name='Right Rail Ads - Beside posts' showaddelement='yes'>
-        <b:widget id='HTML167' locked='false' title='Right Rail Ad (HTML/JavaScript)' type='HTML' visible='false'>
+      <b:section class='cm-adsec' id='ad-side-right' name='Right Rail Ads - Beside posts' showaddelement='yes'>
+        <b:widget id='HTML167' locked='false' title='Right Rail Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1889,8 +1958,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
   <!-- AD SLOT: footer -->
   <div class='cm-ad cm-wrap cm-lay'>
-    <b:section class='cm-adsec' id='ad-footer' maxwidgets='1' name='Footer Ads - Above the footer' showaddelement='yes'>
-        <b:widget id='HTML168' locked='false' title='Footer Ad (HTML/JavaScript)' type='HTML' visible='false'>
+    <b:section class='cm-adsec' id='ad-footer' name='Footer Ads - Above the footer' showaddelement='yes'>
+        <b:widget id='HTML168' locked='false' title='Footer Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -1922,16 +1991,16 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
             </form>
           </b:if>
         </div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-1' maxwidgets='3' name='Footer 1 - Up to 3 gadgets' showaddelement='yes'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-1' name='Footer 1 - Up to 3 gadgets' showaddelement='yes'>
           <b:widget id='LinkList151' locked='false' title='Quick links' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
               <b:widget-setting name='text-0'>All articles</b:widget-setting>
               <b:widget-setting name='link-0'>/search</b:widget-setting>
               <b:widget-setting name='text-1'>About</b:widget-setting>
-              <b:widget-setting name='link-1'>/p/about.html</b:widget-setting>
+              <b:widget-setting name='link-1'>/p/about-us.html</b:widget-setting>
               <b:widget-setting name='text-2'>Contact</b:widget-setting>
-              <b:widget-setting name='link-2'>/p/contact.html</b:widget-setting>
+              <b:widget-setting name='link-2'>https://profile.cybertechmind.com</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main' var='this'>
               <b:include name='widget-title'/>
@@ -1945,7 +2014,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
             </b:includable>
           </b:widget>
           </b:section></div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-2' maxwidgets='3' name='Footer 2 - Up to 3 gadgets' showaddelement='yes'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-2' name='Footer 2 - Up to 3 gadgets' showaddelement='yes'>
           <b:widget id='Label152' locked='false' title='Categories' type='Label' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
@@ -1966,8 +2035,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
             </b:includable>
           </b:widget>
           </b:section></div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-3' maxwidgets='3' name='Footer 3 - Up to 3 gadgets' showaddelement='yes'>
-          <b:widget id='Text152' locked='false' title='Stay in touch' type='Text' visible='true'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-3' name='Footer 3 - Up to 3 gadgets' showaddelement='yes'>
+          <b:widget id='Text152' locked='false' title='Stay in touch' type='Text' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='content'><![CDATA[Questions, feedback or app requests? Visit the Contact page and we will get back to you.]]></b:widget-setting>
             </b:widget-settings>
@@ -1980,11 +2049,11 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       </div>
       <div class='cm-foot-bottom cm-lay'>
         <div class='cm-copy cm-lay'>
-          <b:section class='cm-copy-s' id='footer-copyright' maxwidgets='1' name='Footer Copyright - Add a Text gadget for custom credits' showaddelement='yes'/>
+          <b:section class='cm-copy-s' id='footer-copyright' name='Footer Copyright - Add a Text gadget for custom credits' showaddelement='yes'/>
           <div class='cm-copy-default'>&#169; <b:eval expr='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title'/> &#183; <data:skin.vars.footerText/></div>
         </div>
         <nav aria-label='Footer' class='cm-footnav cm-lay' expr:data-links='data:skin.vars.footerLinks'>
-          <b:section class='cm-footmenu-s' id='footer-menu' maxwidgets='1' name='Footer Menu - Add a Link List gadget for footer links' showaddelement='yes'/>
+          <b:section class='cm-footmenu-s' id='footer-menu' name='Footer Menu - Add a Link List gadget for footer links' showaddelement='yes'/>
           <ul class='cm-links'/>
         </nav>
         <div class='mini'>
@@ -2032,7 +2101,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     if (!stored && CFG.defaultTheme) { var t = CFG.defaultTheme === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : CFG.defaultTheme; if (/^(dark|light|sepia)$/.test(t)) R.setAttribute('data-theme', t); }
   })();
   function words(html) { return (html || '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length; }
-  function plain(html) { var t = new DOMParser().parseFromString(html || '', 'text/html'); return (t.body.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function plain(html) { var t = new DOMParser().parseFromString((html || '').replace(/<(?:br|\/p|\/div|\/h[1-6]|\/li|\/td|\/th)\b/gi, ' $&'), 'text/html'); return (t.body.textContent || '').replace(/\s+/g, ' ').trim(); }
   function thumbOf(e) {
     var t = e['media$thumbnail'] && e['media$thumbnail'].url;
     if (t) return t;
@@ -2070,11 +2139,13 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       var c = store.get(key);
       if (c) { try { var o = JSON.parse(c); if (o && o.t && Date.now() - o.t < 300000) return cb(o.v); } catch (e) {} }
     }
-    fetch(fresh ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { if (!fresh) store.set(key, JSON.stringify({ t: Date.now(), v: j })); cb(j); }).catch(function () { cb(null); });
+    var pre = !fresh && window.cmPre && window.cmPre.u === url ? window.cmPre.r : null; if (pre) window.cmPre = null;
+    (pre || fetch(fresh ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url)).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { if (!fresh) store.set(key, JSON.stringify({ t: Date.now(), v: j })); cb(j); }).catch(function () { cb(null); });
   }
   function entryUrl(e) { var l = (e.link || []).filter(function (x) { return x.rel === 'alternate'; })[0]; return l ? l.href : ''; }
 
   /* ---------- Header, theme, search, menu ---------- */
+  $$('.cm-logo img').forEach(function (i) { function gone() { i.style.display = 'none'; } if (i.complete && !i.naturalWidth) gone(); else i.addEventListener('error', gone); });
   var header = $('#cm-header'), nav = $('#cm-nav'), root = d.documentElement;
   var wide = window.matchMedia('(min-width: 1241px)'), condensed = false;
   function onScroll() {
@@ -3099,6 +3170,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
      3-column shell (collapsible sidebar / content / right rail)
      ===================================================================== */
   var main = $('#cm-main'), endMark = $('#cm-main-end');
+  /* what Blogger printed: shown while the feed loads, and kept if it fails */
+  var ssr = $('.cm-ssr'); if (ssr) ssr.remove();
   var isItem = B.classList.contains('pt-item'), isStatic = B.classList.contains('pt-static_page'), isHome = B.classList.contains('is-home');
   var curUrl = location.href.split(/[?#]/)[0].replace(/^https?:/, '');
   var curLabel = '', curSeries = '';
@@ -3212,7 +3285,8 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function skPanel(n) { var p = el('section', 'cm-panel'), h = el('div', 'cm-panel-head'); h.appendChild(sk('', '140px', '18px')); p.appendChild(h); var g = el('div', 'cm-grid'); for (var i = 0; i < n; i++) g.appendChild(skCard()); p.appendChild(g); return p; }
   function skeletonFor() {
     var w = el('div', 'cm-content cm-loading'); w.setAttribute('aria-busy', 'true');
-    if (isItem || isStatic) {
+    if ((isItem || isStatic) && ssr) w.appendChild(ssr);
+    else if (isItem || isStatic) {
       w.appendChild(sk('', '120px', '28px')); w.lastChild.style.margin = '0 0 18px';
       w.appendChild(sk('', '92%', '40px')); w.lastChild.style.margin = '0 0 10px'; w.appendChild(sk('', '68%', '40px')); w.lastChild.style.margin = '0 0 22px';
       var by = el('div', 'cm-author'); by.appendChild(sk('', '46px', '46px')); by.firstChild.style.borderRadius = '50%'; var bt = el('div'); bt.style.flex = '1'; bt.appendChild(sk('', '160px', '14px')); bt.appendChild(sk('', '110px', '12px')); bt.lastChild.style.marginTop = '8px'; by.appendChild(bt); w.appendChild(by);
@@ -3381,7 +3455,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   }
   function bigFromEntry(e) {
     var url = entryUrl(e), c = el('article', 'cm-big');
-    var a = el('a', 'cm-img'); a.href = url; a.tabIndex = -1;
+    var a = el('a', 'cm-img'); a.href = url; a.tabIndex = -1; a.setAttribute('aria-hidden', 'true');
     var th = thumbOf(e);
     if (th) { var im = el('img'); im.src = bigImg(th, 1000, 560); im.alt = ''; im.width = 1000; im.height = 560; a.appendChild(im); } else a.appendChild(el('div', 'cm-noimg'));
     var h = el('h2'), ha = el('a', '', e.title.$t); ha.href = url; h.appendChild(ha);
@@ -3632,7 +3706,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   }
   function cleanUrl() { return location.origin + location.pathname.replace(/\/index\.html$/, '/'); }
   function seoPage(o) {
-    var title = o.title ? clip(o.title, 70) + (o.noSuffix ? '' : ' | ' + siteName()) : d.title, desc = clip(o.desc || siteDesc(), 158);
+    var title = o.title ? o.title + (o.noSuffix ? '' : ' | ' + siteName()) : d.title, desc = clip(o.desc || siteDesc(), 158);
     if (o.title) d.title = title;
     metaTag('name', 'description', desc);
     metaTag('property', 'og:title', o.title ? clip(o.title, 90) : d.title); metaTag('property', 'og:description', desc);
@@ -3739,7 +3813,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     getJSON(url, function (j) {
       var ents = (j && j.feed && j.feed.entry) || [];
       var wrap = el('div', 'cm-content'), head = el('div', 'cm-listing-head'); head.appendChild(el('h1', '', title)); wrap.appendChild(head);
-      var panel = el('section', 'cm-panel'), grid = el('div', 'cm-grid'); panel.appendChild(grid); wrap.appendChild(panel);
+      var panel = el('section', 'cm-panel'), grid = el('div', 'cm-grid'); panel.appendChild(el('h2', 'cm-sr', 'Articles')); panel.appendChild(grid); wrap.appendChild(panel);
       if (!ents.length) { seoPage({ title: title, noindex: true }); var np = el('p', 'cm-muted', 'No posts found.'); np.style.padding = '40px'; grid.appendChild(np); setContent(wrap); fillCats(); return; }
       ents.forEach(function (e) { grid.appendChild(cardFromEntry(e)); });
       seoList(title, ents, page, /^\/search\/label\//.test(path));
@@ -3755,11 +3829,12 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function renderStatic() {
     ensureShell();
     getJSON('/feeds/pages/default?alt=json&path=' + encodeURIComponent(location.pathname), function (j) {
-      var e = j && j.feed && j.feed.entry && j.feed.entry[0]; if (!e) return;
+      var e = j && j.feed && j.feed.entry && j.feed.entry[0]; if (!e) return keepSsr();
       var wrap = el('div', 'cm-content'), art = el('article', 'cm-article'), body = el('div', 'cm-body post-content');
-      art.insertBefore(crumbs(cats, e.title.$t), art.firstChild);
-      art.appendChild(el('h1', 'cm-title', e.title.$t)); body.innerHTML = (e.content && e.content.$t) || ''; art.appendChild(body); wrap.appendChild(art);
+      art.appendChild(crumbs([], e.title.$t));
+      art.appendChild(el('h1', 'cm-title', e.title.$t)); body.innerHTML = (e.content && e.content.$t) || ''; oneH1(body, e.title.$t); art.appendChild(body); wrap.appendChild(art);
       var sd = $('.cm-seo', body); seoPage({ title: e.title.$t, desc: (sd && sd.getAttribute('data-description')) || plain(e.content ? e.content.$t : ''), type: 'website', image: sd && sd.getAttribute('data-image') });
+      if (/^\/p\/about/.test(location.pathname)) ldAdd([{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: e.title.$t, url: cleanUrl(), dateModified: e.updated.$t, mainEntity: personLd() }]);
       setContent(wrap); enhanceBody(body);
     });
   }
@@ -3768,10 +3843,19 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   function idsOf(e) { var m = /blog-(\d+)\.(?:post|page)-(\d+)/.exec(e.id.$t) || []; return { blog: m[1], post: m[2] }; }
   function icon(path) { var sv = d.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); var p = d.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', path); sv.appendChild(p); return sv; }
 
+  /* the feed gave nothing: the article that Blogger printed stays */
+  function keepSsr() { var c = $('.cm-loading'); if (c && ssr) { c.classList.remove('cm-loading'); c.removeAttribute('aria-busy'); var sb = $('.cm-body', ssr); oneH1(sb, $('.cm-title', ssr).textContent); enhanceBody(sb); } }
+  /* one h1 per page: a repeated title goes, any other becomes an h2 */
+  function oneH1(body, title) {
+    $$('h1', body).forEach(function (h) {
+      if (h.textContent.trim() === title.trim()) return h.remove();
+      var n = el('h2'); if (h.id) n.id = h.id; while (h.firstChild) n.appendChild(h.firstChild); h.replaceWith(n);
+    });
+  }
   function renderItem() {
     ensureShell();
     getJSON('/feeds/posts/default?alt=json&path=' + encodeURIComponent(location.pathname), function (j) {
-      var e = j && j.feed && j.feed.entry && j.feed.entry[0]; if (!e) return;
+      var e = j && j.feed && j.feed.entry && j.feed.entry[0]; if (!e) return keepSsr();
       var ids = idsOf(e), allCats = (e.category || []).map(function (c) { return c.term; }), cats = realLabels(allCats), series = allCats.filter(isSeries)[0] || '';
       curLabel = cats[0] || ''; curSeries = series;
       var content = (e.content && e.content.$t) || '', th = thumbOf(e);
@@ -3787,7 +3871,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       ad.appendChild(nm); ad.appendChild(mt); au.appendChild(av); au.appendChild(ad); row.appendChild(au);
       var sh = el('div', 'cm-share'); row.appendChild(sh); art.appendChild(row);
       if (th && ds.heroImage !== 'no') { var fig = el('figure', 'cm-hero'), im = el('img'); im.src = bigImg(th, 1200, 675); im.alt = e.title.$t; im.width = 1200; im.height = 675; fig.appendChild(im); art.appendChild(fig); }
-      var body = el('div', 'cm-body post-content entry-content'); body.id = 'cm-body'; body.innerHTML = content; art.appendChild(body);
+      var body = el('div', 'cm-body post-content entry-content'); body.id = 'cm-body'; body.innerHTML = content; oneH1(body, e.title.$t); art.appendChild(body);
       if (ds.showSec !== 'no' && ds.secNotice && cats.some(function (c) { return /security|hack|pentest|exploit|ctf|malware|vuln|cve|red.?team|forensic/i.test(c); }) && !/authori[sz]ed/i.test(content)) {
         var bq = el('blockquote', '', '[!SECURITY] ' + ds.secNotice), pi = body.querySelector('.cm-pinfo');
         if (pi) pi.after(bq); else body.insertBefore(bq, body.firstChild);
@@ -4063,5 +4147,13 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
 
     //]]>
   </script>
+  <!-- CHECK: one plain gadget without any options, to see whether Blogger prints gadgets in this theme -->
+  <div hidden='hidden'>
+    <b:section id='cm-check' name='Check (keep)'>
+      <b:widget id='HTML190' title='' type='HTML' version='2' visible='true'>
+        <b:widget-settings><b:widget-setting name='content'>gadgets-work</b:widget-setting></b:widget-settings>
+      </b:widget>
+    </b:section>
+  </div>
 </body>
 </html>

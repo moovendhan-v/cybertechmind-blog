@@ -19,7 +19,7 @@
   }
   function cleanUrl() { return location.origin + location.pathname.replace(/\/index\.html$/, '/'); }
   function seoPage(o) {
-    var title = o.title ? clip(o.title, 70) + (o.noSuffix ? '' : ' | ' + siteName()) : d.title, desc = clip(o.desc || siteDesc(), 158);
+    var title = o.title ? o.title + (o.noSuffix ? '' : ' | ' + siteName()) : d.title, desc = clip(o.desc || siteDesc(), 158);
     if (o.title) d.title = title;
     metaTag('name', 'description', desc);
     metaTag('property', 'og:title', o.title ? clip(o.title, 90) : d.title); metaTag('property', 'og:description', desc);

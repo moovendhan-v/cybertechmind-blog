@@ -26,3 +26,15 @@
 ## SEO pass
 - Per-page meta, robots, canonical, OG/Twitter; richer JSON-LD; breadcrumbs; related posts; LCP hints; noscript fallback; sitemap block and page; md2blog SEO lint and description/image/slug front matter.
 - Community channels: Discord, Telegram, WhatsApp, Slack, Reddit and a custom link, shown on home, after posts and in the footer; all settings-driven.
+
+## Views, About page and SEO
+- The Blog Posts gadget is back: Blogger now prints each post as HTML, so search engines and link previews can read it without JavaScript, and Blogger shows the post itself, which its view counter needs. The printed article stays if the feed fails.
+- Static pages (About, Privacy, Disclaimer) no longer load forever: Blogger calls a page a "single item" too, so the theme looked for it among the posts.
+- Menu and footer links go to pages that exist; social icons go to the real profiles.
+- One h1 per page, full titles, author name and profiles in the structured data, ProfilePage data on the About page.
+
+## Logo, speed and readability
+- Logo and icon use a picture that exists; a logo that fails to load is hidden.
+- The font no longer holds back the first paint, and the post is requested while the page still arrives.
+- Links on dark are lighter (new `--link` colour), the page names its language, and the code window buttons have more room.
+- Gadget areas have no `maxwidgets` any more, and a hidden check gadget shows whether Blogger prints gadgets.

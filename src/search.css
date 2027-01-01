@@ -21,7 +21,7 @@ body.find-open{overflow:hidden}
 .cm-fsel select{appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;color:var(--text);font:inherit;font-size:.85rem;font-weight:500;padding:7px 18px 7px 0;cursor:pointer;max-width:170px;text-overflow:ellipsis}
 .cm-fsel::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .cm-fsel:focus-within{border-color:var(--accent)}
-.cm-find-clear{margin-left:auto;border:0;background:none;color:var(--accent);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.cm-find-clear{margin-left:auto;border:0;background:none;color:var(--link);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
 .cm-find-clear:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .cm-find-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);max-height:34vh;overflow:auto;scrollbar-width:thin}
 .cm-chip2{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
@@ -32,7 +32,7 @@ body.find-open{overflow:hidden}
 .cm-chip2.on small{color:rgba(255,255,255,.8)}
 .cm-find-list{flex:1;min-height:120px;overflow:auto;padding:8px;scrollbar-width:thin}
 .cm-find-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.cm-find-h button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
+.cm-find-h button{border:0;background:none;color:var(--link);font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;cursor:pointer}
 .cm-find-recent{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px}
 .cm-res{display:flex;align-items:flex-start;gap:14px;padding:10px 12px;border-radius:12px;color:var(--text);transition:background .12s}
 .cm-res:hover,.cm-res.sel{background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -50,7 +50,7 @@ body.find-open{overflow:hidden}
 .cm-find mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .cm-find-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 20px;text-align:center;color:var(--muted)}
 .cm-find-empty b{color:var(--text);font-size:1rem}
-.cm-find-more,.cm-find-all{display:block;width:calc(100% - 16px);margin:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font:inherit;font-size:.88rem;font-weight:600;text-align:center;cursor:pointer}
+.cm-find-more,.cm-find-all{display:block;width:calc(100% - 16px);margin:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--link);font:inherit;font-size:.88rem;font-weight:600;text-align:center;cursor:pointer}
 .cm-find-more:hover,.cm-find-all:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .cm-find-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 .cm-find-keys{display:flex;gap:14px}
@@ -83,5 +83,5 @@ body.find-open{overflow:hidden}
 .cm-sb .cm-ad{margin:auto 0;padding:14px 0;text-align:center;overflow:hidden;max-width:100%}
 .cm-sb .cm-ad .widget{min-height:0}
 :root[data-sb="min"] .cm-sb .cm-ad{display:none}
-.cm-chip2.more{border-style:dashed;color:var(--accent);font-weight:600}
+.cm-chip2.more{border-style:dashed;color:var(--link);font-weight:600}
 .cm-chip2.more:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}

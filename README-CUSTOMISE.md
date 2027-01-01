@@ -5,7 +5,7 @@
 2. **Settings > Posts**: *Posts shown on the main page* = 14. **Settings > Mobile**: show the desktop template on mobile.
 3. Keep **Settings > Site feed** on *Full* so the theme can read your posts.
 
-The page frame is server-rendered by Blogger. Posts, label/search/archive lists, single posts, pages and comments are drawn from your blog's public feed, so no Blog Posts gadget is needed (the Blog section is locked on purpose).
+Blogger prints every post as plain, readable HTML through the **Blog Posts** gadget in *Main Posts*. `theme.js` then draws the designed version from your blog's public feed. Never remove that gadget: search engines read the article from it, and Blogger has to show a post itself to count its views.
 
 ## What you get pre-filled (Layouts v3 format)
 The file is a modern Blogger *Layouts v3* theme (`b:layoutsVersion='3'`), so these gadgets are created on import: Hero (intro text + search box), Sidebar (Popular posts, Topics cloud), Footer 1 (About text), Footer 2 (Categories), Footer 3 (Quick links). Edit or remove them in **Layout** like any gadget.
