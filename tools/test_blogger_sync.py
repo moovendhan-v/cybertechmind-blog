@@ -117,6 +117,18 @@ class SyncTest(unittest.TestCase):
         _, bad, _ = self.run_sync()
         self.assertEqual((len(bad), DB['log']), (2, []))
 
+    def test_import_changes_nothing_until_edited(self):
+        text = '---\ntitle: Old one\nurl: /2025/01/old.html\n---\n\nold | pipe\n'
+        text = text.replace('\n---\n\n', '\nimported: %s\n---\n\n' % bs.import_mark(text))
+        self.put('content/posts/old.md', text)
+        self.assertEqual(self.run_sync()[:2], ({'content/posts/old.md': 'same as on the blog'}, {}))
+        self.assertEqual((DB['log'], self.post('Old one')['content']), ([], '<p>old</p>'))
+        self.put('content/posts/old.md', text.replace('pipe', 'new'))
+        self.assertEqual(self.run_sync()[0], {'content/posts/old.md': 'updated'})
+        self.put('content/posts/old.md', text)                         # going back to the first text also counts
+        self.assertEqual(self.run_sync()[0], {'content/posts/old.md': 'updated'})
+        self.assertIn('pipe', self.post('Old one')['content'])
+
     def test_draft_then_publish(self):
         self.put('content/posts/d.md', '---\ntitle: Later\ndraft: true\n---\nText\n')
         self.assertEqual(self.run_sync()[0]['content/posts/d.md'], 'saved as draft')

@@ -112,6 +112,8 @@ class Doc:
         self.draft = self.meta.get('draft', '').lower() in ('true', 'yes', '1')
         self.url = urllib.parse.urlparse(self.meta.get('url', '')).path
         self.slug = self.meta.get('slug') or os.path.splitext(os.path.basename(path))[0]
+        # copied from the blog and not edited since: the blog already shows this text
+        self.untouched = self.meta.get('imported') == import_mark(self.source)
         self.assets = []
         self.html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', self._image, self.html)
         self.html = re.sub(r'(<span class="cm-seo"[^>]*?\bdata-image=")([^"]+)(")', self._image, self.html)
@@ -153,6 +155,11 @@ class Doc:
         html = re.sub(r'(<a href=")([^"]+)(")', link, self.html)
         mark = hashlib.sha256('\n'.join([self.source] + self.assets + found).encode('utf-8')).hexdigest()[:16]
         return html.rstrip() + '\n<!-- md: %s %s -->\n' % (self.path, mark), mark
+
+
+def import_mark(source):
+    """The fingerprint of a file as it came from the blog, without its own "imported:" line."""
+    return hashlib.sha256(re.sub(r'(?m)^imported:.*\n', '', source.replace('\r\n', '\n'), count=1).encode('utf-8')).hexdigest()[:16]
 
 
 def picture_url(path):
@@ -264,6 +271,9 @@ def sync(blog, docs):
             try:
                 content, fingerprint = doc.finish(urls)
                 item = find(doc, items[doc.kind], fingerprint)
+                if doc.untouched and item is not None and mark_of(item)[0] is None:
+                    done.setdefault(doc.path, ('same as on the blog', item))
+                    continue
                 publish = item is not None and item.get('status') == 'DRAFT' and not doc.draft
                 if item is not None and mark_of(item) == (doc.path, fingerprint) and not publish:
                     done.setdefault(doc.path, ('no change', item))
@@ -318,7 +328,7 @@ def main(argv):
     for path, (what, item) in done.items():
         lines.append('%s: %s %s' % (path, what, item.get('url') or ''))
     for d in docs:
-        if done.get(d.path, ('no change',))[0] != 'no change':
+        if done.get(d.path, ('no change',))[0] not in ('no change', 'same as on the blog'):
             lines += ['   tip: ' + w for w in md2blog.lint(d.source, d.meta, d.html)]
             lines += ['   tip: the link to "%s" works once that post is published' % x for x in getattr(d, 'open_links', [])]
     lines += ['%s: PROBLEM: %s' % p for p in problems.items()]

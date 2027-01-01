@@ -56,3 +56,4 @@
 
 ## Join our community
 - The follower faces load in one frame instead of five, only when the reader gets near, and stand in the middle from the start.
+- All posts and pages from the blog are in `content/`. They change on the blog only after you edit a file. Tables in Markdown can hold `\|`.
