@@ -615,6 +615,7 @@ body.is-home .cm-home-only{display:block}
 .cm-subnav-in{max-width:var(--width);margin:0 auto;padding:0 20px;height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cm-mega-nav{display:flex;align-items:center;gap:2px;min-width:0;overflow:visible}
 .cm-mi{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.cm-mi[hidden]{display:none}
 .cm-mi:hover,.cm-mi.open{color:var(--text);background:color-mix(in srgb,var(--text) 7%,transparent)}
 .cm-mi.current{color:var(--text)}
 .cm-mi .cm-mi-chev{width:14px;height:14px;transform:rotate(90deg);transition:transform .2s}
@@ -635,6 +636,8 @@ body.is-home .cm-home-only{display:block}
 .cm-mlink:hover{color:var(--link);transform:translateX(3px)}
 .cm-mall{color:var(--link);font-weight:600;margin-top:6px}
 .cm-mlist.two{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+/* many topics: the list scrolls inside the panel, because the page behind it cannot bring the end into view */
+.cm-mcol .cm-mlist.two{max-height:min(330px,calc(100vh - 230px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:8px}
 .cm-promo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:250px;padding:20px;border-radius:14px;overflow:hidden;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 70%,#000),#10111a) center/cover;isolation:isolate}
 .cm-promo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.08) 70%);z-index:-1}
 .cm-promo-k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-weight:600}

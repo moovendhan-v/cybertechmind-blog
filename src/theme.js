@@ -256,8 +256,22 @@
       var tally = {}; f.ents.forEach(function (e) { (e.category || []).forEach(function (c) { tally[c.term] = (tally[c.term] || 0) + 1; }); });
       var cats = f.cats.slice().sort(function (a, b) { return (tally[b] || 0) - (tally[a] || 0); });
       topCats = cats.slice(0, 6); restCats = cats.slice(6);
+      var total = topCats.length;
       topCats.forEach(function (c) { item(c, c); });
-      if (restCats.length) item('More', null);
+      if (cats.length) item('More', null);
+      var btns = $$('.cm-mi', nav), more = btns.pop(), links = $('#cm-nav');
+      /* topics that do not fit go into "More"; there is always room for the two buttons that appear while scrolling */
+      var fit = function () {
+        var box = nav.parentNode, cs = getComputedStyle(box); if (!more || !box.clientWidth) return;
+        btns.concat(more).forEach(function (b) { b.hidden = false; });
+        var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - links.offsetWidth - 2 * 40 - 3 * (parseFloat(cs.columnGap) || 20);
+        var w = btns.map(function (b) { return b.offsetWidth + 2; }), all = w.reduce(function (a, b) { return a + b; }, 0), n = total, m = more.offsetWidth;
+        if (cats.length > n || all > room) while (n > 1 && all + m > room) all -= w[--n];
+        topCats = cats.slice(0, n); restCats = cats.slice(n);
+        btns.forEach(function (b, i) { b.hidden = i >= n; }); more.hidden = !restCats.length;
+      };
+      fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
       if (!cats.length) sub.classList.add('empty');
     });
     sub.addEventListener('mouseleave', function () { clearTimeout(openT); clearTimeout(closeT); closeT = setTimeout(close, 220); });
