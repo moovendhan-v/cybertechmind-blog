@@ -53,3 +53,6 @@
 
 ## Blog from GitHub
 - Push a Markdown file in `content/` and only that post or page is updated in Blogger. Setup: BLOGGER-SYNC.md.
+
+## Join our community
+- The follower faces load in one frame instead of five, only when the reader gets near, and stand in the middle from the start.

@@ -408,19 +408,16 @@ body.is-home .cm-home-only{display:block}
 .cm-join-count:empty{display:none}
 .cm-join-btn{display:inline-flex;align-items:center;justify-content:center;min-width:160px;padding:10px 28px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1rem;text-decoration:none;transition:filter .15s,transform .15s}
 .cm-join-btn:hover{filter:brightness(1.1);transform:translateY(-1px);color:var(--on-accent)}
-.cm-join.is-frame .cm-join-faces{padding:0}
-/* Blogger box scaled 1.5x: title band (21px) + avatar row (48px circles every 57px), 6 shown */
-.cm-join-crop{position:relative;width:333px;max-width:100%;height:78px;overflow:hidden;opacity:0;transition:opacity .3s;
-  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 22px no-repeat,radial-gradient(circle at 24px 24px,#000 23.5px,transparent 24px) 0 30px/57px 48px repeat-x;
-  mask:linear-gradient(#000,#000) 0 0/100% 22px no-repeat,radial-gradient(circle at 24px 24px,#000 23.5px,transparent 24px) 0 30px/57px 48px repeat-x}
-.cm-join.is-ready .cm-join-crop{opacity:1}
-.cm-join-frame{position:absolute;top:0;left:0;width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(1.5);transform-origin:0 0}
-/* fallback stack: each avatar is a Blogger frame scaled --s (32px photo -> 58px, 46px on phones) and cropped to one photo */
-.cm-join-faces{--s:1.8125}
-.cm-join-slot{position:absolute;top:calc(-20px * var(--s));width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+/* one Blogger frame, cut to circles: 64px faces every 76px (phones 48px every 57px); grey circles until it is there */
+.cm-join-faces:has(.cm-join-row){padding:0}
+.cm-join-faces[hidden]{display:none}
+.cm-join-row{--s:2;position:relative;width:calc((var(--n)*38px - 6px)*var(--s));height:calc(32px*var(--s));overflow:hidden;background:color-mix(in srgb,var(--text) 12%,var(--panel));
+--c:radial-gradient(circle at calc(16px*var(--s)) 50%,#000 calc(16px*var(--s) - .5px),transparent calc(16px*var(--s))) 0 0/calc(38px*var(--s)) 100% repeat-x;-webkit-mask:var(--c);mask:var(--c)}
+.cm-join-frame{position:absolute;top:calc(-20px*var(--s));left:0;width:320px!important;max-width:none!important;height:120px!important;border:0;background:transparent;color-scheme:light;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .3s}
+.cm-join-row.on .cm-join-frame{opacity:1}
 .cm-join-probe{position:absolute;left:-10000px;top:0;height:0;overflow:hidden;visibility:hidden}
 .cm-join{position:relative}
-@media (max-width:600px){.cm-join{min-height:190px;padding:24px 16px}.cm-join-av{flex-basis:52px;width:52px;height:52px;margin-left:-14px}.cm-join-faces{--s:1.4375}}
+@media (max-width:600px){.cm-join{min-height:190px;padding:24px 16px}.cm-join-av{flex-basis:52px;width:52px;height:52px;margin-left:-14px}.cm-join-row{--s:1.5}}
 @media (prefers-reduced-motion:reduce){.cm-join-sk{animation:none}.cm-join-av,.cm-join-btn{transition:none}}
 .cm-pfe:not(:has(.widget)){display:none}
 .cm-pfe{margin-top:30px}
