@@ -144,8 +144,10 @@ class Doc:
         found, self.open_links = [], []
 
         def link(m):
+            if not re.split(r'[?#]', m.group(2))[0].lower().endswith('.md'):
+                return m.group(0)
             path = self._local(m.group(2))
-            if path is None or not path.lower().endswith('.md'):
+            if path is None:
                 return m.group(0)
             if not urls.get(path):
                 self.open_links.append(m.group(2))
@@ -306,6 +308,12 @@ def main(argv):
     lines = ['%s: PROBLEM: %s' % b for b in bad]
     if '--check' in argv:
         for d in docs:
+            try:
+                d.finish({})
+            except Problem as e:
+                bad.append((d.path, str(e)))
+                lines.append('%s: PROBLEM: %s' % bad[-1])
+                continue
             lines.append('%s: OK (%s)' % (d.path, d.title))
             lines += ['   tip: ' + w for w in md2blog.lint(d.source, d.meta, d.html)]
         report(lines or ['No Markdown files yet.'])

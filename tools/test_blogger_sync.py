@@ -162,13 +162,14 @@ class SyncTest(unittest.TestCase):
 
     def test_pictures_and_links(self):
         self.put('content/images/x.png', b'1')
-        self.put('content/posts/a.md', '# Title A\n\n![Alt](../images/x.png)\n\nSee [B](b.md) and `<img src="no.png">`\n')
+        self.put('content/posts/a.md', '# Title A\n\n![Alt](../images/x.png)\n\nSee [B](b.md), [home](/), [topic](/search/label/AWS) and `<img src="no.png">`\n')
         self.put('content/posts/b.md', '# Title B\n\nText\n')
         _, bad, _ = self.run_sync()
         self.assertEqual(bad, {})
         c = self.post('Title A')['content']
         self.assertRegex(c, r'src="https://cdn\.jsdelivr\.net/gh/[^"]+/content/images/x\.png"')
         self.assertIn('href="/2027/01/b.html"', c)
+        self.assertIn('href="/"', c)
         self.run_sync()
         self.assertEqual(DB['log'], [])
         self.put('content/images/x.png', b'2')                         # a new picture updates the post that shows it
