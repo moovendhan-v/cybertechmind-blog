@@ -3,7 +3,6 @@ title: One Markdown File for Docs, Diagrams and Slides: Md2Magic
 labels: Developer Tools, Documentation, Markdown, Open Source, GitHub
 description: Keep your docs, architecture diagrams and slides in one Markdown file on GitHub. Try Md2Magic with a small AWS example. Free and open source.
 image: ../images/md2magic-page.webp
-draft: true
 ---
 
 Your design document is in Word. The architecture diagram is a PNG that someone exported last year. The slides are in a third place. Then the system changes, and now three things are wrong.
