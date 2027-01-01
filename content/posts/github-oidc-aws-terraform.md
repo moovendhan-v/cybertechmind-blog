@@ -1,6 +1,6 @@
 ---
 title: Secure CI/CD Pipelines: Integrating GitHub OIDC with AWS Using Terraform
-labels: AWS, Cloud Automation, CyberSecurity, DataProtection, GitHub, GitHub Actions, Infrastructure as Code, OIDC, OpenID Connect, Secure coding, SecureCoding, Terraform
+labels: AWS, GitHub, Security
 url: /2025/09/github-oidc-aws-terraform.html
 imported: c99366bb9bb919b7
 ---

@@ -1,6 +1,6 @@
 ---
 title: Building Secure JWT Authentication: React Context + HTTP-Only Cookies
-labels: BackendDevelopment, CyberSecurity, ExpressAuth, HTTPOnlyCookies, JWT, JWTSecurity, Nodejs, ReactAuth, SecureCoding, SecureLogin, WebAppSecurity, WebSecurity, XSSPrevention
+labels: Backend, Node.js, React, Security
 url: /2025/12/secure-jwt-auth-http-only-cookies.html
 imported: d23f79d048d544cf
 ---

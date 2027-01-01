@@ -1,6 +1,6 @@
 ---
 title: My Favourite Production-Ready TypeScript Full-Stack Stack: The Tools I Use to Build Scalable Applications
-labels: AWS, GraphQL, NestJS, PostgreSQL, React, Redis, Software Architecture, System Design, TypeScript
+labels: AWS, Backend, Node.js, PostgreSQL, React
 url: /2026/11/production-ready-typescript-full-stack-tech-stack.html
 imported: 2c25a6c6514fadde
 ---

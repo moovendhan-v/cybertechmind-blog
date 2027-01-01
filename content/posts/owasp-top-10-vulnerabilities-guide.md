@@ -1,6 +1,6 @@
 ---
 title: Understanding the OWASP Top 10 Web Application Vulnerabilities every developers should aware
-labels: CyberSecurity, Data ProtectionSoftware Security, DatabaseSecurity, DataProtection, OWASP, PostgreSQL, Secure coding, SQL Best Practices, SQLInjection, WebAppSecurity
+labels: Security
 url: /2025/07/owasp-top-10-vulnerabilities-guide.html
 imported: 8ee649d374818025
 ---

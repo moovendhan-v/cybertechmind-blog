@@ -1,6 +1,6 @@
 ---
 title: One Markdown File for Docs, Diagrams and Slides: Md2Magic
-labels: Developer Tools, Documentation, Markdown, Open Source, GitHub
+labels: Developer Tools, GitHub, Markdown
 description: Keep your docs, architecture diagrams and slides in one Markdown file on GitHub. Try Md2Magic with a small AWS example. Free and open source.
 image: ../images/md2magic-page.webp
 ---

@@ -1,6 +1,6 @@
 ---
 title: Preventing SQL Injection in Node.js with pg and Other Programming Languages
-labels: CyberSecurity, DatabaseSecurity, DataProtection, Nodejs, SecureCoding, SQLInjection, WebAppSecurity
+labels: Node.js, PostgreSQL, Security
 url: /2025/02/preventing-sql-injection-in-nodejs-with.html
 imported: 91045977ef69cb7b
 ---
