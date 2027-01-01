@@ -126,7 +126,7 @@
         allOpen = !allOpen; wins.forEach(function (w) { var dot = w.querySelector(allOpen ? '.d.g' : '.d.r'); if (dot) dot.click(); }); cb.lastChild.textContent = allOpen ? 'Collapse code' : 'Expand code'; track('code_toggle_all', { open: allOpen ? 1 : 0 });
       });
     }
-    var by = $('.cm-byline', art); if (by) by.insertAdjacentElement('afterend', bar);
+    var by = $('.cm-byline', art); if (by && calm) by.appendChild(bar); else if (by) by.insertAdjacentElement('afterend', bar);
   }
 
   /* ---------- progress: resume, read-time left, sections done ---------- */
