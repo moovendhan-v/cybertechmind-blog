@@ -669,10 +669,12 @@
           var li = el('li', h.tagName === 'H3' ? 'l3' : ''), a = el('a', '', h.textContent); a.href = '#' + h.id; li.appendChild(a); sub.appendChild(li); links.push([h, a]);
         });
         item.hidden = false; item.classList.add('open');
+        var ticks = calm ? el('div', 'cm-ticks') : null, marks = [];
+        if (ticks) { ticks.setAttribute('aria-hidden', 'true'); marks = links.map(function (p) { var m = el('i', p[0].tagName === 'H3' ? 'l3' : ''); ticks.appendChild(m); return m; }); var rail = $('.cm-rail-l', shell); rail.insertBefore(ticks, rail.firstChild); }
         var spy = function () {
           var cur = links[0];
           links.forEach(function (p) { if (p[0].getBoundingClientRect().top < 170) cur = p; });
-          links.forEach(function (p) { p[1].classList.toggle('on', p === cur); });
+          links.forEach(function (p, i) { p[1].classList.toggle('on', p === cur); if (marks[i]) marks[i].classList.toggle('on', p === cur); });
         };
         spy(); window.addEventListener('scroll', spy, { passive: true });
       }

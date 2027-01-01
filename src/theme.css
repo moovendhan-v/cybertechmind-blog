@@ -771,6 +771,8 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 /* ---------- the posts as Blogger prints them, before theme.js has run ---------- */
 .cm-ssr{max-width:860px;margin:0 auto;padding:24px 0}
 .cm-content>.cm-ssr{max-width:none;margin:0;padding:0}
+/* keep the place of a picture that does not say its size, so the text does not jump when it arrives */
+.cm-ssr figure img:not([width]){width:100%;height:auto;aspect-ratio:auto 3/2}
 .cm-ssr-list article{margin:0 0 28px}
 .js .cm-ssr-list{display:none}
 .cm-article>.cm-crumbs{justify-content:flex-start;text-align:left}
