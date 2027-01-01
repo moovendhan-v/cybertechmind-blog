@@ -1,42 +1,38 @@
 html,body#layout #outer-wrapper,body#layout .row{width:auto;padding:0}
-body#layout #outer-wrapper,body#layout .cm-lay{max-width:none}
-body#layout{position:relative;width:calc(100vw - 420px);min-width:900px;max-width:none;margin:0 auto;background:#f9f9f9;padding:70px 8px 0;font-family:Roboto,Arial,Helvetica,sans-serif}
-body#layout:before{content:'Your blog layout \2014 each box is a spot on the page. Click Edit on a gadget to change it.';position:absolute;top:0;left:5px;right:5px;height:70px;font-size:16px;font-weight:700;line-height:70px;color:#1f2024;text-align:center}
+body#layout{position:relative;width:auto;min-width:880px;margin:0;background:#f7f8fa;padding:64px 12px 0;box-sizing:border-box;font-family:Roboto,Arial,Helvetica,sans-serif}
+body#layout:before{content:'Your page, from top to bottom. Every box takes any gadget. Empty boxes take no space on the blog.';position:absolute;top:0;left:12px;right:12px;height:64px;font-size:15px;font-weight:500;line-height:64px;color:#3c4043;text-align:center}
 body#layout:after{content:'';display:block;clear:both!important;height:24px}
 /* flatten wrappers so every area becomes a direct child of the page */
-body#layout .cm-lay{display:contents}
+body#layout .cm-lay{display:contents;max-width:none}
 body#layout .cm-lay>*:not(.cm-lay):not(.section){display:none!important}
 body#layout script,body#layout style{display:none}
-/* each area is a floated box; rows are made with widths and clear */
-body#layout div.section{display:block!important;float:left!important;box-sizing:border-box!important;width:calc(100% - 10px)!important;margin:0 5px 10px!important;padding:14px 16px 16px!important;background:#f1f1f1!important;border:1px solid #e5e5e5;border-radius:8px;position:relative}
+/* Every area is a floated box. Plain percentages only: Blogger drops calc() from this style,
+   and a box without a width shrinks to its text. One row = boxes that add up to 100 with 1% around each. */
+body#layout div.section{display:block!important;float:left!important;box-sizing:border-box!important;width:98%!important;min-height:190px;margin:0 1% 14px!important;padding:12px 14px 14px!important;background:#fff!important;border:1px solid #dfe3e8;border-top:4px solid #9aa0a6!important;border-radius:8px;position:relative}
 body#layout .no-items.section{display:block}
-body#layout .section h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#1f2024;line-height:1.35}
-body#layout .add_widget a{color:#3c97ef!important}
+body#layout .section h4{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:#202124;line-height:1.4}
+body#layout .add_widget a{color:#1a73e8!important}
+body#layout .widget{margin:8px 0;border-radius:6px}
 body#layout .widget-content{width:auto;max-width:none;max-height:none}
-body#layout .widget{margin:6px 0;border-radius:6px}
-/* row 1: settings */
-body#layout #theme-options{clear:both!important;background:#edf4ff!important;border-color:#cdd4ef}
-body#layout #theme-options .widget{float:left;width:calc(33.333% - 10px);margin:6px 5px;box-sizing:border-box}
-/* row 2: header = logo | menu (like the rendered top bar) */
-body#layout #header-logo{clear:both!important;width:calc(35% - 10px)!important;background:#eef6ee!important}
-body#layout #main-menu{width:calc(65% - 10px)!important;background:#eef6ee!important}
-/* row 3-6: leaderboard, hero, featured, home ad, each full width */
-body#layout #ad-header,body#layout #hero-section,body#layout #featured-post,body#layout #ad-home,body#layout #ad-footer{clear:both!important}
-body#layout #hero-section{background:#f3eefc!important}
-body#layout #ad-header,body#layout #ad-home,body#layout #ad-footer,body#layout #post-ads-1,body#layout #ad-end-post,body#layout #ad-in-article,body#layout #ad-side-left,body#layout #ad-side-right{background:#fff8e6!important;border-color:#f0e0b0}
-/* row 7: posts | sidebar, as on the live page */
-body#layout #ad-side-left{width:calc(50% - 10px)!important}
-body#layout #main{clear:both!important;width:calc(66% - 10px)!important;min-height:150px;background:#e9f0fb!important}
-body#layout #sidebar{width:calc(34% - 10px)!important}
-/* post page ads: three across, then follow by email */
-body#layout #ad-side-left{clear:both!important}
-body#layout #post-ads-1{width:calc(33.333% - 10px)!important}
-body#layout #ad-in-article,body#layout #ad-end-post{width:calc(33.333% - 10px)!important}
-body#layout #post-follow-email{clear:both!important;width:calc(50% - 10px)!important}
-body#layout #ad-side-right{width:calc(50% - 10px)!important}
-/* footer: three columns, then credits | menu */
-body#layout #footer-1{clear:both!important}
-body#layout #footer-1,body#layout #footer-2,body#layout #footer-3{width:calc(33.333% - 10px)!important}
-body#layout #footer-copyright{clear:both!important;width:calc(50% - 10px)!important}
-body#layout #footer-menu{width:calc(50% - 10px)!important}
+/* settings: blue, its gadgets side by side */
+body#layout #theme-options{clear:both!important;border-top-color:#1a73e8!important}
+body#layout #theme-options .widget{float:left;width:32%;margin:8px .6%;box-sizing:border-box}
+/* header: green */
+body#layout #header-logo{clear:both!important;width:38%!important}
+body#layout #main-menu{width:58%!important}
+body#layout #header-logo,body#layout #main-menu,body#layout #ad-header{border-top-color:#188038!important}
+body#layout #ad-header{clear:both!important}
+/* home page: purple, three across */
+body#layout #hero-section{clear:both!important}
+body#layout #hero-section,body#layout #featured-post,body#layout #ad-home{width:31.3%!important;min-height:330px;border-top-color:#8430ce!important}
+/* posts and sidebar, as on the blog */
+body#layout #main{clear:both!important;width:64.6%!important;min-height:330px;border-top-color:#1a73e8!important}
+body#layout #sidebar{width:31.3%!important;min-height:330px;border-top-color:#188038!important}
+/* inside a post: orange, three across, twice */
+body#layout #post-ads-1,body#layout #post-follow-email{clear:both!important}
+body#layout #post-ads-1,body#layout #ad-end-post,body#layout #ad-in-article,body#layout #post-follow-email,body#layout #ad-side-left,body#layout #ad-side-right{width:31.3%!important;border-top-color:#e37400!important}
+/* footer: grey */
+body#layout #ad-footer,body#layout #footer-1,body#layout #footer-copyright{clear:both!important}
+body#layout #footer-1,body#layout #footer-2,body#layout #footer-3{width:31.3%!important}
+body#layout #footer-copyright,body#layout #footer-menu{width:48%!important;min-height:130px}
 body#layout .cm-wall,body#layout .cm-skip{display:none}

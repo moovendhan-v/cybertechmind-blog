@@ -8,8 +8,8 @@ rd = lambda p: open(os.path.join(here, p), encoding='utf-8').read()
 VARS = [
  ("Brand", [
   ("brandName","Site name (blank = use the Blogger blog title automatically)","string",""),
-  ("tagline","Tagline (brand panel)","string","Practical guides on apps, Android, security and technology."),
-  ("logoImage","Logo image URL (blank = text logo)","string","https://profile.cybertechmind.com/apple-touch-icon.png"),
+  ("tagline","Tagline (brand panel)","string","Practical guides on AWS, security and backend development."),
+  ("logoImage","Logo image URL (blank = text logo)","string","https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh62PSQaKV_N07g8izc9d3qAjCtX2ReHxbLjs7o7e2CkcsVf-U5vrSHxMyjb50Kr8nkV_-wexELbdpfzxlx1Z8ikT5ZMzDpXDTMjmdCT-IB2EICI70_l-4XYL3XOOaWuXH6iRJZ6LmQX30quiCBgDTnBEz5k96IHaheHBtDa-S_NHHD103FQRryDfq2-9Oq/s96/ctm.jpg"),
   ("logoShape","Logo shape round or square","string","round"),
   ("faviconUrl","Favicon URL png or ico (blank = Blogger default)","string","https://profile.cybertechmind.com/favicon-32x32.png"),
   ("footerText","Footer text","string","All rights reserved."),
