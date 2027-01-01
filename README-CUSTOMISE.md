@@ -11,27 +11,21 @@ Blogger prints every post as plain, readable HTML through the **Blog Posts** gad
 The file is a modern Blogger *Layouts v3* theme (`b:layoutsVersion='3'`), so these gadgets are created on import: Hero (intro text + search box), Sidebar (Popular posts, Topics cloud), Footer 1 (About text), Footer 2 (Categories), Footer 3 (Quick links). Edit or remove them in **Layout** like any gadget.
 
 ## Layout areas (Blogger > Layout)
-Every area is a normal drag-and-drop gadget area, like a commercial theme:
 
-| Area | Put here | Shows on |
-|---|---|---|
-| Header logo | Image gadget (height 34px). Replaces the text logo | all pages |
-| Main menu | Link List gadget. Replaces the `menuLinks` variable | all pages |
-| Header ads - leaderboard | AdSense / HTML gadget | all pages |
-| Hero section (3 gadgets) | Image, Text / HTML, Search box. Title becomes the big heading | homepage |
-| Featured post | Featured Post gadget | homepage |
-| Home ads - below featured posts | HTML / AdSense | homepage |
-| Blog posts | filled automatically, do not add anything | all pages |
-| Sidebar | Popular Posts, Labels, Search, Follow, etc. Right column on lists; under the ad in the right rail on posts. Hidden when empty | all pages |
-| Post ads 1 | HTML / AdSense, before the post body | posts |
-| Post ads (inside content) | after paragraph N (`adParagraph`) | posts |
-| Post ads 2 | after the post body | posts |
-| Post page left / right rail - ads | sticky side ads (wide screens) | posts |
-| Post follow by email | Follow by Email gadget, after related posts | posts |
-| Footer 1, 2, 3 | up to 3 gadgets each (Labels, Contact Form, Popular Posts ...) | all pages |
-| Footer copyright | Text gadget, replaces the default credits line | all pages |
-| Footer menu | Link List gadget, replaces the `footerLinks` variable | all pages |
-| Footer ads | HTML / AdSense | all pages |
+Every box takes any gadget, and as many as you like. The Layout page shows them in the order of the page:
+
+| Row | Boxes |
+| --- | --- |
+| Theme settings | Columns and footer, Brand and intro, Community and profiles |
+| Header | Logo, Menu, Below the header |
+| Home page | Intro, Featured post, Below the latest post |
+| All pages | Posts, Sidebar, Left column |
+| Inside a post | Before, inside and after the text, Below related posts, Right column |
+| Footer | Above the footer, Columns 1 to 3, Copyright line, Menu |
+
+Gadgets with a crossed-out eye (ads, subscribe form, intro, search) are ready but hidden. Click the eye to show one.
+
+Two rules for `src/`: never use `maxwidgets` on a `b:section` and give every `b:widget` a `version='2'`, otherwise Blogger may print no gadget at all, not even the post. In `layout-mode.css` never use `calc()`: Blogger drops it.
 
 Empty areas take no space, and the defaults (text logo, variable menu, default credits) are used until you add a gadget.
 

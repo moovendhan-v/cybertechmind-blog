@@ -38,3 +38,9 @@
 - The font no longer holds back the first paint, and the post is requested while the page still arrives.
 - Links on dark are lighter (new `--link` colour), the page names its language, and the code window buttons have more room.
 - Gadget areas have no `maxwidgets` any more, and a hidden check gadget shows whether Blogger prints gadgets.
+
+## Layout page and footer
+- Blogger prints all gadgets, and so the whole post, since `maxwidgets` is gone and every gadget has a version.
+- Layout page: straight rows, short names, a colour per part of the page; logo and menu gadgets can be moved or removed.
+- Footer topics: the eight most used as chips, the others behind "Show all".
+- Old intro text and second search box on the home page start hidden; old texts about apps and Android are replaced.

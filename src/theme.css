@@ -766,3 +766,18 @@ body[data-logo-shape=square] .cm-sb-tile{border-radius:10px}
 .cm-article>.cm-crumbs{justify-content:flex-start;text-align:left}
 .cm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1240px){.cm-loading{min-height:130vh}} /* the side column waits below the screen, so nothing jumps when the text arrives */
+.cm-sidebar .Label .label-size:nth-child(n+21){display:none} /* a blog with many topics must not get an endless footer */
+/* footer topics: a few chips, the rest opens in a small scrolling box */
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cm-foot-col .cm-chips a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;color:var(--text);transition:border-color .15s,background .15s}
+.cm-foot-col .cm-chips a:hover{border-color:var(--link);color:var(--link);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.cm-foot-col .cm-chips .label-count{margin:0;font-size:.76rem;color:var(--muted);opacity:1}
+.cm-all{margin-top:12px}
+.cm-all summary{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;color:var(--link);font-size:.88rem;font-weight:600;list-style:none}
+.cm-all summary::-webkit-details-marker{display:none}
+.cm-all summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.cm-all[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.cm-all summary span+span,.cm-all[open] summary span:first-child{display:none}
+.cm-all[open] summary span+span{display:inline}
+.cm-all .cm-chips{max-height:220px;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.cm-foot-col .Text a{color:var(--link);text-decoration:underline;text-underline-offset:3px}

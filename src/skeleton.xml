@@ -60,8 +60,8 @@
   <a class='cm-skip' href='#cm-main'>Skip to content</a>
   <!-- THEME OPTIONS: paste or edit the JSON in the gadget below (Layout page). See README-CUSTOMISE.md for every key. -->
   <div class='cm-opts cm-lay'>
-    <b:section class='cm-opts-s' id='theme-options' name='Theme Options - Click Edit on a gadget to change settings (JSON)' showaddelement='yes'>
-      <b:widget id='HTML151' locked='true' title='Layout and Sidebars (JSON)' type='HTML' version='2' visible='true'>
+    <b:section class='cm-opts-s' id='theme-options' name='Theme settings' showaddelement='yes'>
+      <b:widget id='HTML151' locked='true' title='Columns and footer' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config">
 {
@@ -77,7 +77,7 @@
           <data:content/>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML152' locked='true' title='Brand, Logo and Hero (JSON)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML152' locked='true' title='Brand and intro' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-brand">
 {
@@ -91,7 +91,7 @@
           <data:content/>
         </b:includable>
       </b:widget>
-      <b:widget id='HTML153' locked='true' title='Community and SEO (JSON)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML153' locked='true' title='Community and profiles' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script type="application/json" id="cm-config-community">
 {
@@ -130,10 +130,10 @@
         <span><b:eval expr='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title'/></span>
       </a>
       <div class='cm-logo-sec cm-lay'>
-        <b:section class='cm-logo-s' id='header-logo' name='Header Logo - Click Edit to upload your logo, recommended height 34px' showaddelement='yes'>
-        <b:widget id='Image151' locked='true' title='' type='Image' version='2' visible='true'>
+        <b:section class='cm-logo-s' id='header-logo' name='Header: logo' showaddelement='yes'>
+        <b:widget id='Image151' locked='false' title='' type='Image' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='displayUrl'>https://profile.cybertechmind.com/apple-touch-icon.png</b:widget-setting>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh62PSQaKV_N07g8izc9d3qAjCtX2ReHxbLjs7o7e2CkcsVf-U5vrSHxMyjb50Kr8nkV_-wexELbdpfzxlx1Z8ikT5ZMzDpXDTMjmdCT-IB2EICI70_l-4XYL3XOOaWuXH6iRJZ6LmQX30quiCBgDTnBEz5k96IHaheHBtDa-S_NHHD103FQRryDfq2-9Oq/s96/ctm.jpg</b:widget-setting>
             <b:widget-setting name='displayHeight'>128</b:widget-setting>
             <b:widget-setting name='displayWidth'>128</b:widget-setting>
             <b:widget-setting name='sectionWidth'>128</b:widget-setting>
@@ -173,8 +173,8 @@
         </button>
         <nav aria-label='Topics' class='cm-mega-nav' id='cm-mega-nav'/>
         <nav aria-label='Primary' class='cm-nav cm-lay' id='cm-nav' expr:data-links='data:skin.vars.menuLinks'>
-          <b:section class='cm-menu-s' id='main-menu' name='Header Menu - Click Edit to add or reorder links' showaddelement='yes'>
-          <b:widget id='LinkList153' locked='true' title='Main menu' type='LinkList' version='2' visible='true'>
+          <b:section class='cm-menu-s' id='main-menu' name='Header: menu' showaddelement='yes'>
+          <b:widget id='LinkList153' locked='false' title='Main menu' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
               <b:widget-setting name='text-0'>Articles</b:widget-setting>
@@ -205,8 +205,8 @@
 
   <!-- AD SLOT: header leaderboard -->
   <div class='cm-ad cm-wrap cm-lay'>
-    <b:section class='cm-adsec' id='ad-header' name='Header Ads - Leaderboard below the header, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML161' locked='false' title='Header Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+    <b:section class='cm-adsec' id='ad-header' name='Below the header (all pages)' showaddelement='yes'>
+        <b:widget id='HTML161' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -228,17 +228,17 @@
     <!-- HOME ONLY: hero section + featured post gadgets -->
     <div class='cm-home-only cm-lay'>
       <div class='cm-hero-sec cm-lay'>
-        <b:section class='cm-hero-s' id='hero-section' name='Hero Section - Home page text and search box, click Edit on each' showaddelement='yes'>
-        <b:widget id='Text151' locked='false' title='Practical guides on apps, Android and security' type='Text' version='2' visible='true'>
+        <b:section class='cm-hero-s' id='hero-section' name='Home: intro' showaddelement='yes'>
+        <b:widget id='Text151' locked='false' title='Welcome' type='Text' version='2' visible='false'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[Tutorials, app reviews and tips for people who love technology.]]></b:widget-setting>
+            <b:widget-setting name='content'><![CDATA[Practical guides on AWS, security and backend development.]]></b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
             <b:include name='widget-title'/>
             <div class='widget-content'><data:content/></div>
           </b:includable>
         </b:widget>
-        <b:widget id='BlogSearch151' locked='false' title='Search the blog' type='BlogSearch' version='2' visible='true'>
+        <b:widget id='BlogSearch151' locked='false' title='Search the blog' type='BlogSearch' version='2' visible='false'>
           <b:includable id='main'>
             <div class='widget-content search-widget' role='search'>
               <form class='search-form' expr:action='data:blog.searchUrl'>
@@ -251,14 +251,14 @@
       </b:section>
       </div>
       <div class='cm-feat-sec cm-lay'>
-        <b:section class='cm-feat-s' id='featured-post' name='Featured Post - Add a Featured Post gadget and pick a post' showaddelement='yes'/>
+        <b:section class='cm-feat-s' id='featured-post' name='Home: featured post' showaddelement='yes'/>
       </div>
     </div>
 
     <!-- AD SLOT: below feature strip (homepage; moved by JS) -->
     <div class='cm-ad cm-ad-home cm-lay'>
-      <b:section class='cm-adsec' id='ad-home' name='Home Ads - Below the featured post, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML162' locked='false' title='Home Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='ad-home' name='Home: below the latest post' showaddelement='yes'>
+        <b:widget id='HTML162' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -272,7 +272,7 @@
     <!-- The posts as Blogger itself prints them. Do not remove this gadget: search engines and link previews read
            the article from here, and Blogger has to show a post itself to count a view. theme.js then replaces it
            with the designed version; if the feed fails, this one stays. -->
-    <b:section class='main' id='main' name='Main Posts'>
+    <b:section class='main' id='main' name='Posts'>
       <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='showDateHeader'>false</b:widget-setting>
@@ -330,7 +330,7 @@
     </b:section>
 
     <aside class='cm-sidebar cm-lay' id='cm-sidebar'>
-      <b:section class='cm-sidebar-s' id='sidebar' name='Sidebar - On all pages, add any gadgets' showaddelement='yes'>
+      <b:section class='cm-sidebar-s' id='sidebar' name='Sidebar' showaddelement='yes'>
         <b:widget id='PopularPosts151' locked='false' title='Popular posts' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
@@ -356,7 +356,7 @@
         </b:widget>
         <b:widget id='Label151' locked='false' title='Topics' type='Label' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+            <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
             <b:widget-setting name='display'>CLOUD</b:widget-setting>
             <b:widget-setting name='selectedLabelsList'/>
             <b:widget-setting name='showType'>ALL</b:widget-setting>
@@ -366,8 +366,7 @@
             <b:include name='widget-title'/>
             <div class='widget-content'>
               <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
-              <b:loop values='data:labels' var='label'>
-                <span class='label-size'><a class='label-name' expr:href='data:label.url'><data:label.name/><b:if cond='data:this.showFreqNumbers'><span class='label-count'><data:label.count/></span></b:if></a></span>
+              <b:loop index='i' values='data:labels' var='label'><b:if cond='data:i &lt; 20'><span class='label-size'><a class='label-name' expr:href='data:label.url'><data:label.name/><b:if cond='data:this.showFreqNumbers'><span class='label-count'><data:label.count/></span></b:if></a></span></b:if>
               </b:loop>
             </div>
           </b:includable>
@@ -377,8 +376,8 @@
 
     <!-- POST PAGE: ads before content / follow by email / sidebar -->
     <div class='cm-ad cm-ad-post cm-ad-pa1 cm-lay'>
-      <b:section class='cm-adsec' id='post-ads-1' name='Post Ads 1 - Before post content, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML163' locked='false' title='Post Ad 1 (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='post-ads-1' name='Post: before the text' showaddelement='yes'>
+        <b:widget id='HTML163' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -390,8 +389,8 @@
     </div>
     <!-- AD SLOT: end of post (moved above the tags by JS) -->
     <div class='cm-ad cm-ad-post cm-ad-end cm-lay'>
-      <b:section class='cm-adsec' id='ad-end-post' name='Post Ads 2 - After post content, click Edit and paste ad code' showaddelement='yes'>
-        <b:widget id='HTML164' locked='false' title='Post Ad 2 (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='ad-end-post' name='Post: after the text' showaddelement='yes'>
+        <b:widget id='HTML164' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -404,8 +403,8 @@
 
     <!-- AD SLOT: inside article (moved after paragraph N by JS) -->
     <div class='cm-ad cm-ad-post cm-ad-in cm-lay'>
-      <b:section class='cm-adsec' id='ad-in-article' name='Post Ads In Article - Inside the post after paragraph N' showaddelement='yes'>
-        <b:widget id='HTML165' locked='false' title='In-Article Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='ad-in-article' name='Post: inside the text' showaddelement='yes'>
+        <b:widget id='HTML165' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -416,8 +415,8 @@
       </b:section>
     </div>
     <div class='cm-pitem cm-pfe cm-lay'>
-      <b:section class='cm-pfe-s' id='post-follow-email' name='Post Follow By Email - After related posts, paste your subscribe form' showaddelement='yes'>
-        <b:widget id='HTML169' locked='false' title='Subscribe Form (HTML)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-pfe-s' id='post-follow-email' name='Post: below related posts' showaddelement='yes'>
+        <b:widget id='HTML169' locked='false' title='Subscribe form' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -430,8 +429,8 @@
 
     <!-- AD SLOTS: post page side rails (moved into the left / right rails by JS) -->
     <div class='cm-ad cm-ad-sl cm-lay'>
-      <b:section class='cm-adsec' id='ad-side-left' name='Left Sidebar Ads - Inside the left sidebar on all pages' showaddelement='yes'>
-        <b:widget id='HTML166' locked='false' title='Left Sidebar Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='ad-side-left' name='Left column (all pages)' showaddelement='yes'>
+        <b:widget id='HTML166' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -442,8 +441,8 @@
       </b:section>
     </div>
     <div class='cm-ad cm-ad-post cm-ad-sr cm-lay'>
-      <b:section class='cm-adsec' id='ad-side-right' name='Right Rail Ads - Beside posts' showaddelement='yes'>
-        <b:widget id='HTML167' locked='false' title='Right Rail Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+      <b:section class='cm-adsec' id='ad-side-right' name='Post: right column' showaddelement='yes'>
+        <b:widget id='HTML167' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -475,8 +474,8 @@
 
   <!-- AD SLOT: footer -->
   <div class='cm-ad cm-wrap cm-lay'>
-    <b:section class='cm-adsec' id='ad-footer' name='Footer Ads - Above the footer' showaddelement='yes'>
-        <b:widget id='HTML168' locked='false' title='Footer Ad (HTML/JavaScript)' type='HTML' version='2' visible='false'>
+    <b:section class='cm-adsec' id='ad-footer' name='Above the footer (all pages)' showaddelement='yes'>
+        <b:widget id='HTML168' locked='false' title='Ad' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<!-- Paste your code in this gadget (Edit). Leave empty to hide. -->]]></b:widget-setting>
           </b:widget-settings>
@@ -508,7 +507,7 @@
             </form>
           </b:if>
         </div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-1' name='Footer 1 - Up to 3 gadgets' showaddelement='yes'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-1' name='Footer: column 1' showaddelement='yes'>
           <b:widget id='LinkList151' locked='false' title='Quick links' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
@@ -531,10 +530,10 @@
             </b:includable>
           </b:widget>
           </b:section></div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-2' name='Footer 2 - Up to 3 gadgets' showaddelement='yes'>
-          <b:widget id='Label152' locked='false' title='Categories' type='Label' version='2' visible='true'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-2' name='Footer: column 2' showaddelement='yes'>
+          <b:widget id='Label152' locked='false' title='Popular topics' type='Label' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+              <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
               <b:widget-setting name='display'>LIST</b:widget-setting>
               <b:widget-setting name='selectedLabelsList'/>
               <b:widget-setting name='showType'>ALL</b:widget-setting>
@@ -542,20 +541,26 @@
             </b:widget-settings>
             <b:includable id='main' var='this'>
               <b:include name='widget-title'/>
-              <div class='widget-content'>
-                <ul>
-                  <b:loop values='data:labels' var='label'>
-                    <li><a class='label-name' expr:href='data:label.url'><data:label.name/><b:if cond='data:this.showFreqNumbers'><span class='label-count'><data:label.count/></span></b:if></a></li>
-                  </b:loop>
-                </ul>
+              <div class='widget-content cm-topics'>
+                <div class='cm-chips'>
+                  <b:loop index='i' values='data:labels' var='label'><b:if cond='data:i &lt; 8'><a class='label-name' expr:href='data:label.url'><data:label.name/> <span class='label-count'><data:label.count/></span></a></b:if></b:loop>
+                </div>
+                <b:if cond='data:labels.size &gt; 8'>
+                  <details class='cm-all'>
+                    <summary><span>Show all <b:eval expr='data:labels.size'/> topics</span><span>Show fewer</span></summary>
+                    <div class='cm-chips'>
+                      <b:loop index='i' values='data:labels' var='label'><b:if cond='data:i &gt; 7'><a class='label-name' expr:href='data:label.url'><data:label.name/> <span class='label-count'><data:label.count/></span></a></b:if></b:loop>
+                    </div>
+                  </details>
+                </b:if>
               </div>
             </b:includable>
           </b:widget>
           </b:section></div>
-        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-3' name='Footer 3 - Up to 3 gadgets' showaddelement='yes'>
+        <div class='cm-foot-col cm-lay'><b:section class='cm-foot-s' id='footer-3' name='Footer: column 3' showaddelement='yes'>
           <b:widget id='Text152' locked='false' title='Stay in touch' type='Text' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[Questions, feedback or app requests? Visit the Contact page and we will get back to you.]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[Did you find a mistake, or is there a topic you would like to read about? <a href="https://profile.cybertechmind.com">Write to me</a>.]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <b:include name='widget-title'/>
@@ -566,11 +571,11 @@
       </div>
       <div class='cm-foot-bottom cm-lay'>
         <div class='cm-copy cm-lay'>
-          <b:section class='cm-copy-s' id='footer-copyright' name='Footer Copyright - Add a Text gadget for custom credits' showaddelement='yes'/>
+          <b:section class='cm-copy-s' id='footer-copyright' name='Footer: copyright line' showaddelement='yes'/>
           <div class='cm-copy-default'>&#169; <b:eval expr='data:skin.vars.brandName != &quot;&quot; ? data:skin.vars.brandName : data:blog.title'/> &#183; <data:skin.vars.footerText/></div>
         </div>
         <nav aria-label='Footer' class='cm-footnav cm-lay' expr:data-links='data:skin.vars.footerLinks'>
-          <b:section class='cm-footmenu-s' id='footer-menu' name='Footer Menu - Add a Link List gadget for footer links' showaddelement='yes'/>
+          <b:section class='cm-footmenu-s' id='footer-menu' name='Footer: menu' showaddelement='yes'/>
           <ul class='cm-links'/>
         </nav>
         <div class='mini'>
@@ -587,13 +592,5 @@
 /*@@JS@@*/
     //]]>
   </script>
-  <!-- CHECK: one plain gadget without any options, to see whether Blogger prints gadgets in this theme -->
-  <div hidden='hidden'>
-    <b:section id='cm-check' name='Check (keep)'>
-      <b:widget id='HTML190' title='' type='HTML' version='2' visible='true'>
-        <b:widget-settings><b:widget-setting name='content'>gadgets-work</b:widget-setting></b:widget-settings>
-      </b:widget>
-    </b:section>
-  </div>
 </body>
 </html>
