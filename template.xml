@@ -2979,10 +2979,22 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   applyPrefs();
   function setThemeName(t) { root.setAttribute('data-theme', t); try { localStorage.setItem('cmTheme', t); } catch (e) {} }
 
-  /* ---------- focus mode ---------- */
+  /* ---------- focus mode: only the article, on the full screen (an iPhone has no full screen for pages, so there only the menus go) ---------- */
   var exitPill = null;
+  function fullEl() { return d.fullscreenElement || d.webkitFullscreenElement || null; }
+  function fullScreen(on) {
+    try {
+      var f = on ? root.requestFullscreen || root.webkitRequestFullscreen : d.exitFullscreen || d.webkitExitFullscreen;
+      if (!f || on === (fullEl() === root)) return;
+      var p = f.call(on ? root : d);
+      /* left again before the browser was ready */
+      if (p && p.then) p.then(function () { if (on && !root.classList.contains('focus')) fullScreen(false); }, function () {});
+    } catch (e) {}
+  }
+  /* Esc and the browser's own button end both */
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { d.addEventListener(n, function () { if (!fullEl() && root.classList.contains('focus')) setFocus(false); }); });
   function setFocus(on) {
-    root.classList.toggle('focus', on); LS.set('cmFocus', on ? 1 : 0);
+    root.classList.toggle('focus', on); fullScreen(on);
     if (on) {
       if (!exitPill) { exitPill = el('button', 'cm-focus-exit'); exitPill.type = 'button'; exitPill.appendChild(sico(SI2.focus)); exitPill.appendChild(el('span', '', 'Exit focus')); exitPill.addEventListener('click', function () { setFocus(false); }); d.body.appendChild(exitPill); }
       track('focus_mode', { on: 1 });
@@ -3139,7 +3151,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
       helpModal = el('div', 'cm-find'); helpModal.hidden = true; helpModal.setAttribute('role', 'dialog'); helpModal.setAttribute('aria-label', 'Keyboard shortcuts');
       var back = el('div', 'cm-find-back'), panel = el('div', 'cm-find-panel cm-help'); var top = el('div', 'cm-find-top'); top.appendChild(sico(SI2.keyboard)); top.appendChild(el('b', 'cm-sv-h', 'Keyboard shortcuts')); var x = el('button', 'cm-find-esc'); x.type = 'button'; x.appendChild(el('kbd', '', 'Esc')); top.appendChild(x); panel.appendChild(top);
       var g = el('div', 'cm-help-grid');
-      [['/', 'or', 'Ctrl/Cmd + K', 'Search'], ['B', '', '', 'Toggle sidebar'], ['F', '', '', 'Focus mode (reading)'], ['J', '', '', 'Next (older) post'], ['K', '', '', 'Previous (newer) post'], ['?', '', '', 'Show this help'], ['Esc', '', '', 'Close dialogs, exit focus']].forEach(function (r) {
+      [['/', 'or', 'Ctrl/Cmd + K', 'Search'], ['B', '', '', 'Toggle sidebar'], ['F', '', '', 'Focus mode (full screen)'], ['J', '', '', 'Next (older) post'], ['K', '', '', 'Previous (newer) post'], ['?', '', '', 'Show this help'], ['Esc', '', '', 'Close dialogs, exit focus']].forEach(function (r) {
         var row = el('div', 'cm-help-row'), k = el('span', 'cm-help-k'); k.appendChild(el('kbd', '', r[0])); if (r[2]) { k.appendChild(document.createTextNode(' ' + r[1] + ' ')); k.appendChild(el('kbd', '', r[2])); } row.appendChild(k); row.appendChild(el('span', '', r[3])); g.appendChild(row);
       });
       panel.appendChild(g); helpModal.appendChild(back); helpModal.appendChild(panel); d.body.appendChild(helpModal);
@@ -3182,7 +3194,6 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     var th = thumbOf(e);
     buildTools(art, e, th); buildHelpful(art); trackProgress(art, e, th);
     var cm = $('#comments'); if (cm) buildNextUp(art, cm, e, series);
-    if (LS.get('cmFocus', 0)) setFocus(true);
     $$('.cm-win-copy').forEach(function (b) { b.addEventListener('click', function () { track('code_copy', {}); }); });
   }
   window.cmRead = { markRead: markRead, posMap: posMap, readSet: readSet };
