@@ -12,8 +12,8 @@ I'm Moovendhan V, an AWS Cloud and Backend Engineer from Puducherry, India. I de
 
 - **2019 to 2022:** Bachelor of Computer Applications at Pondicherry University.
 - **2022:** Web engineering at Selfmade Ninja Academy.
-- **Since 2023:** Web developer at Meyicloud.
-- **Certificate:** AWS Certified Solutions Architect – Associate (SAA-C03).
+- **Since 2023:** MeyiCloud, where I am a Software Development Engineer.
+- **Certificates:** AWS Certified DevOps Engineer – Professional, and AWS Certified Solutions Architect – Associate (SAA-C03).
 
 I started with web development. Today I work where cloud infrastructure, security and automation meet.
 
@@ -70,6 +70,6 @@ Three things matter to me when I write:
 
 ## Get in touch
 
-Did you find a mistake, do you have a question, or is there a topic you would like me to explain? Write to me through [my profile](https://profile.cybertechmind.com). You can also find me on [GitHub](https://github.com/moovendhan-v), [LinkedIn](https://www.linkedin.com/in/moovendhanv) and [YouTube](https://www.youtube.com/@CyberTechMind).
+Did you find a mistake, do you have a question, or is there a topic you would like me to explain? Write to me through [my profile](https://profile.cybertechmind.com/about). You can also find me on [GitHub](https://github.com/moovendhan-v), [LinkedIn](https://www.linkedin.com/in/moovendhanv) and [YouTube](https://www.youtube.com/@CyberTechMind).
 
 Thank you for reading!
