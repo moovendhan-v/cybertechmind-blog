@@ -76,7 +76,7 @@
   "smoothScroll": true,
   "homeColumns": "none",
   "listColumns": "both",
-  "postColumns": "both",
+  "postColumns": "calm",
   "cardStyle": "cards",
   "cardsPerRow": 3,
   "homeOrder": "intro, latest, continue, start, ad, author, community, newsletter, series, articles"

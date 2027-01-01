@@ -66,3 +66,4 @@
 - Focus mode uses the full screen. Esc, F or "Exit focus" ends it, and a new page starts in the normal view.
 - New home page: one headline, the newest posts as big rows, whole pictures, and blocks that glide in while scrolling. The old one stays as `"homeStyle": "classic"`.
 - Fonts of Md2Magic (Archivo, Geist, Geist Mono) and its darker background. The home page has the portrait and the guide lines of the profile site (`heroImage` in `cm-config-brand`; blank = no portrait), and glides under the mouse wheel (`smoothScroll`).
+- Calm articles (`"postColumns": "calm"`): a centred column with larger text, only the table of contents beside it, the share buttons at the end, and a menu that leaves while reading.

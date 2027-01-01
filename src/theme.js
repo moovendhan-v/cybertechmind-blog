@@ -20,6 +20,7 @@
     R.classList.toggle('no-lsb', off(ds.showLsb)); R.classList.toggle('no-rrail', off(ds.showRrail)); R.classList.toggle('no-footer', off(ds.showFooter)); R.classList.toggle('no-subnav', off(ds.showSubnav));
     var kind = B.classList.contains('pt-item') ? 'post' : B.classList.contains('is-home') ? 'home' : B.classList.contains('pt-index') ? 'list' : 'page', cols = CFG[kind + 'Columns'];
     if (/^(left|right|none)$/.test(cols || '')) { R.classList.toggle('col-no-l', cols !== 'left'); R.classList.toggle('col-no-r', cols !== 'right'); }
+    R.classList.toggle('calm', cols === 'calm' && kind === 'post');
     if (/^(list|compact)$/.test(CFG.cardStyle || '')) R.setAttribute('data-cards', CFG.cardStyle);
     if (/^[24]$/.test(String(CFG.cardsPerRow))) R.setAttribute('data-per', CFG.cardsPerRow);
     var setText = function (sel, t) { $$(sel).forEach(function (n) { n.textContent = t; }); };
@@ -85,11 +86,13 @@
   /* ---------- Header, theme, search, menu ---------- */
   $$('.cm-logo img').forEach(function (i) { function gone() { i.style.display = 'none'; } if (i.complete && !i.naturalWidth) gone(); else i.addEventListener('error', gone); });
   var header = $('#cm-header'), nav = $('#cm-nav'), root = d.documentElement;
-  var wide = window.matchMedia('(min-width: 1241px)'), condensed = false;
+  var wide = window.matchMedia('(min-width: 1241px)'), condensed = false, calm = root.classList.contains('calm'), lastY = window.scrollY;
   function onScroll() {
     var y = window.scrollY; header.classList.toggle('is-scrolled', y > 8);
     var c = wide.matches && !root.classList.contains('no-subnav') && (condensed ? y > 50 : y > 130);
     if (c !== condensed) { condensed = c; header.classList.toggle('is-condensed', c); root.classList.toggle('is-condensed', c); }
+    /* an article: the menu leaves while reading on and returns on the way up */
+    if (calm && Math.abs(y - lastY) > 6) { root.classList.toggle('hdr-away', y > lastY && y > 260 && !header.querySelector(':focus-visible') && !B.classList.contains('sb-open')); lastY = y; }
   }
   if (wide.addEventListener) wide.addEventListener('change', onScroll);
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
@@ -567,15 +570,15 @@
       var wrap = el('div', 'cm-content'), art = el('article', 'cm-article'); art.setAttribute('data-post-id', ids.post);
       if (cats.length) { var tg = el('div', 'cm-topics'); cats.slice(0, 4).forEach(function (c) { var a = el('a', '', c); a.href = '/search/label/' + encodeURIComponent(c); tg.appendChild(a); }); art.appendChild(tg); }
       art.appendChild(el('h1', 'cm-title', e.title.$t));
-      if (ds.subtitle !== 'no') { var pl = leadText(content) || plain(content), sub = pl.slice(0, 150); if (sub) art.appendChild(el('p', 'cm-sub', sub + (pl.length > 150 ? '…' : ''))); }
+      if (ds.subtitle !== 'no' && !calm) { var pl = leadText(content) || plain(content), sub = pl.slice(0, 150); if (sub) art.appendChild(el('p', 'cm-sub', sub + (pl.length > 150 ? '…' : ''))); }
       var row = el('div', 'cm-byline'), au = el('div', 'cm-author'), av = el('span', 'av', an.charAt(0).toUpperCase()); av.setAttribute('aria-hidden', 'true');
       var ad = el('div'), nm = el('b', '', 'by ' + (an || 'Author')), mt = el('div', 'cm-meta');
       mt.appendChild(el('span', '', fmtDate(e.published.$t))); mt.appendChild(el('span', 'dot', ' ' + readMin(content) + ' min read'));
       if (new Date(e.updated.$t) - new Date(e.published.$t) > 864e5 * 2) mt.appendChild(el('span', 'dot cm-upd', ' Updated ' + fmtDate(e.updated.$t)));
       ad.appendChild(nm); ad.appendChild(mt); au.appendChild(av); au.appendChild(ad); row.appendChild(au);
       var sh = el('div', 'cm-share'); row.appendChild(sh); art.appendChild(row);
-      if (th && ds.heroImage !== 'no') { var fig = el('figure', 'cm-hero'), im = el('img'); im.src = bigImg(th, 1200, 675); im.alt = e.title.$t; im.width = 1200; im.height = 675; fig.appendChild(im); art.appendChild(fig); }
-      var body = el('div', 'cm-body post-content entry-content'); body.id = 'cm-body'; body.innerHTML = content; oneH1(body, e.title.$t); art.appendChild(body);
+      if (th && ds.heroImage !== 'no') { var fig = el('figure', 'cm-hero'), im = el('img'); im.src = calm ? wholeImg(th, 1200) : bigImg(th, 1200, 675); im.alt = e.title.$t; im.width = 1200; im.height = 675; fig.appendChild(im); art.appendChild(fig); }
+      var body = el('div', 'cm-body post-content entry-content'); body.id = 'cm-body'; body.innerHTML = content; oneH1(body, e.title.$t); art.appendChild(body); if (calm) art.appendChild(sh);
       if (ds.showSec !== 'no' && ds.secNotice && cats.some(function (c) { return /security|hack|pentest|exploit|ctf|malware|vuln|cve|red.?team|forensic/i.test(c); }) && !/authori[sz]ed/i.test(content)) {
         var bq = el('blockquote', '', '[!SECURITY] ' + ds.secNotice), pi = body.querySelector('.cm-pinfo');
         if (pi) pi.after(bq); else body.insertBefore(bq, body.firstChild);

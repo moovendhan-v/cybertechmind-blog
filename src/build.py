@@ -124,7 +124,7 @@ for g, items in VARS:
     out.append('</Group>\n')
 out.append("*/")
 s = rd('skeleton.xml')
-s = s.replace('/*@@VARS@@*/', ''.join(out)).replace('/*@@CSS@@*/', rd('theme.css') + rd('blocks.css') + rd('search.css') + rd('reading.css') + rd('landing.css'))
+s = s.replace('/*@@VARS@@*/', ''.join(out)).replace('/*@@CSS@@*/', rd('theme.css') + rd('blocks.css') + rd('search.css') + rd('reading.css') + rd('landing.css') + rd('calm.css'))
 s = s.replace('/*@@JS@@*/', rd('theme.js').replace('/*@@BLOCKS@@*/', rd('blocks.js')).replace('/*@@SEARCH@@*/', rd('search.js')).replace('/*@@READING@@*/', rd('reading.js')).replace('/*@@LINKS@@*/', rd('links.js')).replace('/*@@HOME@@*/', rd('home.js') + rd('landing.js')).replace('/*@@ADS@@*/', rd('ads.js')).replace('/*@@SEO@@*/', rd('seo.js'))).replace('/*@@LAYOUTCSS@@*/', rd('layout-mode.css'))
 inc = open(os.path.join(here, 'blog-includables.xml'), encoding='utf-8').read()
 w = rd('blog-widget.tpl.xml').replace('<!--@@INCLUDABLES@@-->', inc)
