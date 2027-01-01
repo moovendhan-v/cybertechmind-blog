@@ -37,11 +37,13 @@
   })();
   function words(html) { return (html || '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length; }
   function plain(html) { var t = new DOMParser().parseFromString((html || '').replace(/<(?:br|\/p|\/div|\/h[1-6]|\/li|\/td|\/th)\b/gi, ' $&'), 'text/html'); return (t.body.textContent || '').replace(/\s+/g, ' ').trim(); }
+  var YT_PIC = /(?:img\.youtube|ytimg)\.com/;
   function thumbOf(e) {
-    var t = e['media$thumbnail'] && e['media$thumbnail'].url;
-    if (t) return t;
+    /* Blogger only knows pictures kept at Google, and for a post with a video it takes the tiny one from YouTube */
+    var t = e['media$thumbnail'] && e['media$thumbnail'].url, yt = t && YT_PIC.test(t);
+    if (t && !yt) return t;
     var m = /<img[^>]+src=["']([^"']+)["']/i.exec((e.content && e.content.$t) || '');
-    return m ? m[1] : '';
+    return m ? m[1] : yt ? t.replace(/\/default\.jpg/, '/hqdefault.jpg') : '';
   }
   function leadText(html) {
     var dd = new DOMParser().parseFromString(html || '', 'text/html');
@@ -623,6 +625,7 @@
 
   function initArticle(art, e) {
     var body = $('#cm-body'), hero = $('.cm-hero img');
+    if (hero && body && YT_PIC.test(decodeURIComponent(hero.src)) && $('img', body)) { hero.closest('.cm-hero').remove(); hero = null; }
     var bar = el('div', 'cm-progress'); B.appendChild(bar);
     window.addEventListener('scroll', function () { var h = d.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, { passive: true });
     if (hero) {
