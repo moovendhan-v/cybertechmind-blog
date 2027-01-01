@@ -3,7 +3,6 @@ title: Architecture Diagram as Code: Draw AWS from Text
 labels: AWS, Developer Tools, Markdown
 description: Write a few lines of text and get an AWS architecture diagram with icons and numbered steps. Keep it in Git, and see what breaks when one part is off.
 image: ../images/md2arch-text-and-diagram.webp
-draft: true
 ---
 
 You move one service, and ten arrows are in the wrong place. So nobody updates the diagram, and after three months it shows a system that no longer exists.
