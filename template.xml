@@ -1586,7 +1586,8 @@ html.landing .cm-content{--g:color-mix(in srgb,var(--text) 24%,transparent);max-
 /* the headline stays dark in the light view too, as the portrait is */
 .cm-land{display:flex;align-items:center;min-height:540px;background:#000;color:#fafafa;isolation:isolate}
 .cm-land-tx{--text:#fafafa;--muted:#b4b4bd;--line:#34343a;--link:#b7a3ff;position:relative;display:grid;justify-items:start;gap:18px;width:min(650px,56%);padding:44px 0 44px 40px}
-.cm-land-pic{position:absolute;z-index:-1;right:0;bottom:0;width:min(800px,60%);height:100%;object-fit:cover;object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+/* a square photo at its own size, its edges faded into the black */
+.cm-land-pic{position:absolute;z-index:-1;right:5%;bottom:0;width:560px;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 16%);mask-composite:intersect}
 .cm-land h1{font-size:clamp(2rem,3.65vw,3.3rem);line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
 .cm-land .nb{white-space:nowrap}
 .cm-land-dot{color:#22cdee}
@@ -1643,7 +1644,7 @@ html.landing .cm-content>:is(.cm-connect,.cm-newsstrip,.cm-panel,.cm-ad){margin:
 @media print{.cm-glide{opacity:1;transform:none}}
 
 @media (max-width:1199px){
-  .cm-land-pic{width:56%;object-position:22% 50%}
+  .cm-land-pic{right:0;width:54%}
   .cm-land-tx{width:50%}
   .cm-land-t{min-height:118px}
 }
@@ -1657,8 +1658,8 @@ html.landing .cm-content>:is(.cm-connect,.cm-newsstrip,.cm-panel,.cm-ad){margin:
   /* phone: the portrait on top, the text over its dark lower edge, topics in one row to swipe */
   html.landing .cm-content{border:0}
   html.landing .cm-shell{padding-left:0;padding-right:0}
-  .cm-land.pic{display:block;min-height:0;margin:0 -16px;padding-top:min(63vw,335px)}
-  .cm-land-pic{top:0;bottom:auto;right:0;width:100%;height:min(66vw,350px);object-position:20% 20%;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .cm-land.pic{display:block;min-height:0;margin:0 -16px;padding-top:min(74vw,310px)}
+  .cm-land-pic{top:0;bottom:auto;right:calc(50% - min(42vw,175px));width:min(84vw,350px);height:min(84vw,350px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 10%,#000 66%,transparent 92%);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 10%,#000 66%,transparent 92%)}
   .cm-land-tx,.cm-land:not(.pic) .cm-land-tx{width:100%;gap:14px;padding:0 16px 30px}
   .cm-land-t{flex-wrap:nowrap;min-height:42px;max-width:none;width:calc(100% + 32px);margin:4px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
   .cm-land-t .cm-chip2{flex:none}
@@ -1753,7 +1754,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
   "logoShape": "round",
   "heroTitle": "Learn cybersecurity, AWS and full-stack by doing",
   "heroSub": "Practical, tested tutorials with copy-paste code, diagrams and cheat sheets.",
-  "heroImage": "https://cdn.jsdelivr.net/gh/moovendhan-v/cybertechmind-blog@main/assets/hero-1100.webp"
+  "heroImage": "https://cdn.jsdelivr.net/gh/moovendhan-v/cybertechmind-blog@main/assets/portrait.webp"
 }
 </script>]]></b:widget-setting>
         </b:widget-settings>
@@ -4004,8 +4005,7 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     if (heroNode) return heroNode;
     var pic = ds.heroImage || '', box = heroNode = el('section', 'cm-land' + (pic ? ' pic' : '')), s = el('div', 'cm-land-tx');
     if (pic) {
-      var im = el('img', 'cm-land-pic'); im.alt = ''; im.width = 1100; im.height = 681; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
-      if (/-1100\.webp$/.test(pic)) { im.sizes = '(min-width:1000px) 800px, 100vw'; im.srcset = pic.replace('-1100.', '-700.') + ' 700w, ' + pic + ' 1100w'; }
+      var im = el('img', 'cm-land-pic'); im.alt = ''; im.width = 600; im.height = 600; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high');
       im.src = pic; box.appendChild(im);
     }
     box.appendChild(s);
