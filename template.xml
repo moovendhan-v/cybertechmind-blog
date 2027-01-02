@@ -11,8 +11,8 @@
   </b:if>
   <!-- Who writes this blog, for search engines and AI tools that do not run scripts -->
   <meta content='Moovendhan V' name='author'/>
-  <link href='https://profile.cybertechmind.com/' rel='author'/>
-  <script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Person", "@id": "https://profile.cybertechmind.com/#person", "name": "Moovendhan V", "alternateName": ["Moovendhan", "CyberTechMind", "moovendhan-v"], "url": "https://profile.cybertechmind.com", "jobTitle": "AWS Cloud and Backend Engineer", "description": "Moovendhan V (CyberTechMind) is an AWS Cloud and Backend Engineer in Puducherry, India, who builds cloud infrastructure, APIs and developer tools.", "sameAs": ["https://profile.cybertechmind.com/", "https://github.com/moovendhan-v", "https://www.linkedin.com/in/moovendhanv", "https://www.youtube.com/@CyberTechMind", "https://www.cybertechmind.com/"]}</script>
+  <link href='https://profile.cybertechmind.com/about' rel='author'/>
+  <script data-cm-ld='1' id='cm-person-ld' type='application/ld+json'>{"@context": "https://schema.org", "@type": "Person", "@id": "https://profile.cybertechmind.com/#person", "name": "Moovendhan V", "alternateName": ["Moovendhan", "CyberTechMind", "moovendhan-v"], "url": "https://profile.cybertechmind.com/", "image": "https://profile.cybertechmind.com/images/hero.webp", "jobTitle": "AWS Cloud and Backend Engineer", "description": "Moovendhan V (CyberTechMind) is an AWS Cloud and Backend Engineer in Puducherry, India, who builds cloud infrastructure, APIs and developer tools.", "address": {"@type": "PostalAddress", "addressLocality": "Puducherry", "addressCountry": "IN"}, "homeLocation": {"@type": "Place", "name": "Puducherry, India"}, "worksFor": {"@type": "Organization", "name": "MeyiCloud"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Pondicherry University"}, "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "AWS Certified DevOps Engineer – Professional", "credentialCategory": "certification", "recognizedBy": {"@type": "Organization", "name": "Amazon Web Services"}}, {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Solutions Architect – Associate", "credentialCategory": "certification", "recognizedBy": {"@type": "Organization", "name": "Amazon Web Services"}}], "sameAs": ["https://github.com/moovendhan-v", "https://www.linkedin.com/in/moovendhanv", "https://www.youtube.com/@CyberTechMind", "https://www.cybertechmind.com/"]}</script>
 
   <!-- ===== SEO / HEAD =====
        Blogger's all-head-content already prints canonical, Open Graph, feeds and the
@@ -124,7 +124,7 @@
 <Variable name="authorRole" description="Author role or credentials" type="string" default="AWS Cloud and Backend Engineer" value="AWS Cloud and Backend Engineer"/>
 <Variable name="authorBio" description="Author bio one or two sentences" type="string" default="I build cloud infrastructure, APIs and developer tools." value="I build cloud infrastructure, APIs and developer tools."/>
 <Variable name="authorUrl" description="Author profile link" type="string" default="https://profile.cybertechmind.com" value="https://profile.cybertechmind.com"/>
-<Variable name="authorImage" description="Author photo URL" type="string" default="" value=""/>
+<Variable name="authorImage" description="Author photo URL" type="string" default="https://cdn.jsdelivr.net/gh/moovendhan-v/cybertechmind-blog@main/assets/portrait.webp" value="https://cdn.jsdelivr.net/gh/moovendhan-v/cybertechmind-blog@main/assets/portrait.webp"/>
 <Variable name="authorBanner" description="Author banner image URL wide 4 to 1 blank none" type="string" default="https://cdn.jsdelivr.net/gh/moovendhan-v/md2-slides@main/public/images/moovendhan_v_cybertechmind.png" value="https://cdn.jsdelivr.net/gh/moovendhan-v/md2-slides@main/public/images/moovendhan_v_cybertechmind.png"/>
 <Variable name="authorBannerLink" description="Author banner link blank author profile link" type="string" default="" value=""/>
 <Variable name="showBannerHome" description="Show the author banner on the home page yes or no" type="string" default="yes" value="yes"/>
@@ -156,11 +156,11 @@
 <Variable name="adParagraph" description="In article ad after paragraph number" type="string" default="3" value="3"/>
 </Group>
 <Group description="SEO analytics">
-<Variable name="shareImage" description="Default share image URL Open Graph" type="string" default="" value=""/>
+<Variable name="shareImage" description="Default share image URL Open Graph" type="string" default="https://profile.cybertechmind.com/og.jpg" value="https://profile.cybertechmind.com/og.jpg"/>
 <Variable name="gaId" description="Google Analytics 4 ID G XXXXXXX" type="string" default="" value=""/>
 <Variable name="twitter" description="Twitter or X handle without the at sign blank none" type="string" default="" value=""/>
-<Variable name="authorSameAs" description="Author profile links for SEO comma separated GitHub LinkedIn X" type="string" default="https://profile.cybertechmind.com,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind" value="https://profile.cybertechmind.com,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind"/>
-<Variable name="locale" description="Open Graph locale like en US" type="string" default="en_US" value="en_US"/>
+<Variable name="authorSameAs" description="Author profile links for SEO comma separated GitHub LinkedIn X" type="string" default="https://profile.cybertechmind.com/,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind,https://www.cybertechmind.com/" value="https://profile.cybertechmind.com/,https://github.com/moovendhan-v,https://www.linkedin.com/in/moovendhanv,https://www.youtube.com/@CyberTechMind,https://www.cybertechmind.com/"/>
+<Variable name="locale" description="Open Graph locale like en US" type="string" default="en_IN" value="en_IN"/>
 <Variable name="googleVerify" description="Google Search Console verification code" type="string" default="" value=""/>
 <Variable name="bingVerify" description="Bing Webmaster verification code" type="string" default="" value=""/>
 </Group>
@@ -4298,8 +4298,22 @@ body#layout .cm-wall,body#layout .cm-skip{display:none}
     var s = el('script'); s.type = 'application/ld+json'; s.setAttribute('data-cm-ld', '1'); s.text = JSON.stringify(list); d.head.appendChild(s);
   }
   function sameAs() { return (ds.authorSameAs || '').split(/[,\s]+/).filter(function (u) { return /^https?:\/\//.test(u); }); }
+  var basePerson = (function () {
+    try { var el0 = d.getElementById('cm-person-ld'); return el0 ? JSON.parse(el0.textContent) : null; } catch (e) { return null; }
+  })();
   function personLd() {
-    return { '@type': 'Person', '@id': ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/#person' : undefined, name: ds.authorName || siteName(), url: ds.authorUrl || undefined, jobTitle: ds.authorRole || undefined, image: ds.authorImage || undefined, sameAs: sameAs().length ? sameAs() : (ds.authorUrl ? [ds.authorUrl] : undefined) };
+    var out = Object.assign({}, basePerson || {});
+    delete out['@context'];
+    out['@type'] = 'Person';
+    out['@id'] = ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/#person' : out['@id'];
+    out.name = ds.authorName || out.name || siteName();
+    out.url = ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/' : out.url;
+    if (ds.authorRole) out.jobTitle = ds.authorRole;
+    if (ds.authorImage) out.image = ds.authorImage;
+    var sa = sameAs();
+    if (sa.length) out.sameAs = sa;
+    else if (!out.sameAs && ds.authorUrl) out.sameAs = [ds.authorUrl];
+    return out;
   }
   function orgLd() {
     return { '@type': 'Organization', name: siteName(), url: location.origin + '/', founder: ds.authorUrl ? { '@id': personLd()['@id'] } : undefined, logo: ds.logo ? { '@type': 'ImageObject', url: ds.logo } : undefined, sameAs: sameAs().length ? sameAs() : undefined };

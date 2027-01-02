@@ -1,5 +1,7 @@
 ---
 title: About Us
+description: CyberTechMind is written by Moovendhan V, an AWS Cloud & Backend Engineer in Puducherry, India covering AWS, security, backend dev, and Md2Magic.
+image: https://profile.cybertechmind.com/og.jpg
 url: /p/about-us.html
 imported: b9bb2db6e7848da0
 ---
