@@ -37,8 +37,22 @@
     var s = el('script'); s.type = 'application/ld+json'; s.setAttribute('data-cm-ld', '1'); s.text = JSON.stringify(list); d.head.appendChild(s);
   }
   function sameAs() { return (ds.authorSameAs || '').split(/[,\s]+/).filter(function (u) { return /^https?:\/\//.test(u); }); }
+  var basePerson = (function () {
+    try { var el0 = d.getElementById('cm-person-ld'); return el0 ? JSON.parse(el0.textContent) : null; } catch (e) { return null; }
+  })();
   function personLd() {
-    return { '@type': 'Person', '@id': ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/#person' : undefined, name: ds.authorName || siteName(), url: ds.authorUrl || undefined, jobTitle: ds.authorRole || undefined, image: ds.authorImage || undefined, sameAs: sameAs().length ? sameAs() : (ds.authorUrl ? [ds.authorUrl] : undefined) };
+    var out = Object.assign({}, basePerson || {});
+    delete out['@context'];
+    out['@type'] = 'Person';
+    out['@id'] = ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/#person' : out['@id'];
+    out.name = ds.authorName || out.name || siteName();
+    out.url = ds.authorUrl ? ds.authorUrl.replace(/\/$/, '') + '/' : out.url;
+    if (ds.authorRole) out.jobTitle = ds.authorRole;
+    if (ds.authorImage) out.image = ds.authorImage;
+    var sa = sameAs();
+    if (sa.length) out.sameAs = sa;
+    else if (!out.sameAs && ds.authorUrl) out.sameAs = [ds.authorUrl];
+    return out;
   }
   function orgLd() {
     return { '@type': 'Organization', name: siteName(), url: location.origin + '/', founder: ds.authorUrl ? { '@id': personLd()['@id'] } : undefined, logo: ds.logo ? { '@type': 'ImageObject', url: ds.logo } : undefined, sameAs: sameAs().length ? sameAs() : undefined };

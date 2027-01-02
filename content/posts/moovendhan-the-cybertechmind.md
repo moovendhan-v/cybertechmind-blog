@@ -1,5 +1,7 @@
 ---
-title: Who is Moovendhan the cybertechmind
+title: Who is Moovendhan V? AWS Engineer & CyberTechMind
+description: Meet Moovendhan V (CyberTechMind), an AWS Cloud & Backend Engineer in Puducherry, India building cloud infrastructure, Md2Magic, and TaskFlow.
+image: https://profile.cybertechmind.com/og.jpg
 url: /2025/02/moovendhan-the-cybertechmind.html
 imported: 7e48c1dc0b570ea6
 ---
